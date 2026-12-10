@@ -175,7 +175,7 @@ export const LuxuryFooter: React.FC = () => {
 
             <div className="pt-2">
               <p className="mb-2 font-technical text-[10px] uppercase tracking-[0.2em] text-[#D8CFC2]/60">
-                ¡Siguenos en Redes!
+                ¡Síguenos en Redes!
               </p>
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
                 <a
@@ -194,21 +194,26 @@ export const LuxuryFooter: React.FC = () => {
                 >
                   TikTok
                 </a>
-                <a
-                  href={SITE_METADATA.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/15 px-3 py-1.5 hover:border-[#C5A572] hover:text-[#C5A572] transition"
-                >
-                  Facebook
-                </a>
+                {SITE_METADATA.social.facebook && (
+                  <a
+                    href={SITE_METADATA.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/15 px-3 py-1.5 hover:border-[#C5A572] hover:text-[#C5A572] transition"
+                  >
+                    Facebook
+                  </a>
+                )}
               </div>
             </div>
           </div>
         </div>
 
         <div className="mt-10 sm:mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-xs text-[#D8CFC2]/60 md:flex-row md:text-left">
-          <p>{SITE_METADATA.copyright}</p>
+          <div className="space-y-1">
+            <p>{SITE_METADATA.copyright}</p>
+            <p className="text-[11px] text-[#D8CFC2]/45">{SITE_METADATA.tourismRegistryNote}</p>
+          </div>
           <p className="font-technical text-[10px] tracking-wider uppercase break-words">
             {SITE_METADATA.contact.coordinates}
           </p>

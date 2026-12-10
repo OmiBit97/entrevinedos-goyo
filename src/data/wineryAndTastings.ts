@@ -11,6 +11,9 @@ export interface WineRange {
   name: string;
   subtitle: string;
   description: string;
+  variety: string;
+  aging: string;
+  pairing: string;
   image: string;
 }
 
@@ -44,7 +47,7 @@ export const WINERY_DATA = {
     'Además de nuestra selección de vinos, ofrecemos visitas guiadas a nuestras bodegas para que nuestros invitados puedan aprender sobre la historia y la cultura de la región vinícola y disfrutar de una experiencia de cata única. También ofrecemos servicios de venta y envío de vinos a nivel nacional e internacional.',
     'En Bodegas Marcos, estamos comprometidos con la excelencia en cada paso del proceso de producción de nuestros vinos. Ya sea que esté buscando una botella para disfrutar en una cena especial o para agregar a su colección personal, nuestros vinos son la elección perfecta para los amantes del buen vino.',
   ],
-  characteristicsHeading: 'Caracteristicas',
+  characteristicsHeading: 'Características',
   terroirPillars: [
     {
       id: 'vendimia',
@@ -62,13 +65,13 @@ export const WINERY_DATA = {
         'Los suelos predominantes son los calcáreo pedregosos y algo de tierra arcillosa roja. Ideales para el cultivo de la vid que tanto destaca en nuestra Ribera del Duero, y en particular en Peñafiel.',
       ],
       image: '/media/Ux6VLLYuNPTiF8N11NNyQA7wqI.jpg',
-      imageAlt: 'Vino Marcos sobre terroir calcáreo pedregoso',
+      imageAlt: 'Vino Marcos sobre suelo calcáreo pedregoso',
     },
     {
       id: 'clima',
       title: 'El Clima',
       description: [
-        'La climatología se caracteriza por una pluviometría moderada baja de rigurosos inviernos fríos, veranos cálidos y secos, y amplios contrastes térmicos. Un clima perfecto para nuestros viñedos',
+        'La climatología se caracteriza por una pluviometría moderada baja de rigurosos inviernos fríos, veranos cálidos y secos, y amplios contrastes térmicos entre el día y la noche.',
       ],
       image: '/media/5PnL8cVRjrsR0q4UwR9NrvfpPs.jpeg',
       imageAlt: 'Clima continental extremo de la Ribera del Duero',
@@ -77,29 +80,29 @@ export const WINERY_DATA = {
       id: 'vinedos',
       title: 'Los Viñedos',
       description: [
-        'Nuestros viñedos están situados en una tierra excepcional para el nacimiento de unos vinos de extraordinaria calidad. Sus tierras son únicas con suaves laderas con largas horas de sol.',
-        'El equipo de enólogos se encarga de realizar un pormenorizado trabajo para conseguir un vino de excelencia que acompaña las catas y mesas de todo el mundo.',
+        'Nuestras parcelas están situadas en una tierra excepcional para el nacimiento de vinos de extraordinaria calidad, con suaves laderas y largas horas de insolación frente al Castillo de Peñafiel.',
+        'El equipo enológico cuida cada cepa durante todo el ciclo anual para lograr un vino honesto y elegante que acompaña las catas y mesas de todo el mundo.',
       ],
       image: '/media/a2CBYtwP5bzjstu7WYchp4a27pE.jpeg',
-      imageAlt: 'Viñedos en suaves laderas en Peñafiel',
+      imageAlt: 'Cepas en suaves laderas en Peñafiel',
     },
     {
       id: 'uva',
       title: 'La Uva',
       description: [
-        'La climatología se caracteriza por una pluviometría moderada baja de rigurosos inviernos fríos, veranos cálidos y secos, y amplios contrastes térmicos. Un clima perfecto para nuestros viñedos.',
+        'Cultivamos principalmente Tinta del País (Tempranillo), variedad reina de la Ribera del Duero, junto a cepas seleccionadas de bajo rendimiento que aportan concentración aromática, fruta negra madura, tanino sedoso y gran potencial de envejecimiento.',
       ],
       image: '/media/K2dd8LdnQXqBt6EjLM51be4Eps.jpg',
-      imageAlt: 'Selección de uva de Ribera del Duero',
+      imageAlt: 'Selección de racimos de Tinta del País en Ribera del Duero',
     },
   ] as TerroirPillar[],
   winesSection: {
-    eyebrow: 'Nuestra exclusiva variedad de vinos.',
+    eyebrow: 'Nuestra exclusiva selección enológica',
     title: 'Nuestros vinos',
     subtitle: 'Descubre todos nuestros vinos',
     summaryCardTitle: 'Vinos',
     summaryCardDescription:
-      'Disfruta de nuestra gama de vinos de reserva, crianza y vendimia seleccionada.',
+      'Disfruta de nuestra gama de vinos de Reserva, Crianza y Vendimia Seleccionada.',
     summaryImage: '/media/psqLXGaeWGbaRFAKxOZDmCYT0.jpg',
     ranges: [
       {
@@ -107,7 +110,10 @@ export const WINERY_DATA = {
         name: 'Reserva',
         subtitle: 'Envejecimiento mínimo 36 meses',
         description:
-          'Mínimo 36 meses de envejecimiento, con 12 en barrica. Complejidad, estructura y una evolución sedosa. Un clásico de la Ribera del Duero.',
+          'Mínimo 36 meses de envejecimiento entre barrica de roble y reposo en botella. Complejidad, estructura profunda y una evolución sedosa: un clásico atemporal de la Ribera del Duero.',
+        variety: '100 % Tinta del País (Tempranillo)',
+        aging: '12+ meses en roble y afinado en botella hasta 36 meses',
+        pairing: 'Lechazo asado al horno de leña, carnes rojas y quesos curados',
         image: '/media/EZ48KDSbsk3dTH23cpmrOtRdQQ.jpeg',
       },
       {
@@ -115,21 +121,27 @@ export const WINERY_DATA = {
         name: 'Crianza',
         subtitle: 'Mínimo 12 meses en barrica',
         description:
-          'Mínimo 12 meses en barrica. Intensidad afrutada y notas especiadas de roble. Ideal para un disfrute joven y elegante.',
+          'Equilibrio vibrante entre la intensidad de la fruta negra madura y las notas especiadas y tostadas del roble. Versátil, redondo y muy expresivo en copa.',
+        variety: '100 % Tinta del País (Tempranillo)',
+        aging: 'Mínimo 12 meses en barrica de roble y reposo en bodega',
+        pairing: 'Ibéricos, brasas de sarmiento, guisos castellanos y tapas',
         image: '/media/kvJVk6jFv0B9eQThh9SML8V2Psw.jpeg',
       },
       {
         id: 'vendimia-seleccionada',
         name: 'Vendimia Seleccionada',
-        subtitle: 'Máxima expresión del terruño',
+        subtitle: 'Máxima expresión del suelo calcáreo',
         description:
-          'Vinos que provienen de uvas de la mejor calidad de una añada destacada. Máxima expresión del terruño y potencial de guarda.',
+          'Elaborado a partir de racimos seleccionados manualmente de nuestras parcelas más singulares en añadas destacadas. Gran carácter, finura mineral y largo recuerdo.',
+        variety: 'Tinta del País de parcelas seleccionadas',
+        aging: 'Crianza selectiva en barricas de grano fino',
+        pairing: 'Caza mayor, chuletón a la brasa y alta gastronomía',
         image: '/media/qZVi9IFrYXLeODAKsEhSiTNeTw.jpeg',
       },
     ] as WineRange[],
   },
   galleryTitle: 'Nuestra bodega',
-  gallerySubtitle: 'En esta galería podras conocer nuestra Bodega de una forma más gráfica.',
+  gallerySubtitle: 'En esta galería podrás conocer nuestra bodega de una forma más gráfica.',
   galleryImages: [
     '/media/EZ48KDSbsk3dTH23cpmrOtRdQQ.jpeg',
     '/media/YJrPE13zo8MwsS1bYRolj97VlaY.png',
@@ -154,15 +166,15 @@ export const TASTINGS_DATA = {
   steps: [
     {
       number: '1',
-      title: '1- Paseo entre viñedos:',
+      title: '1- Paseo a pie de cepa:',
       description:
-        'Comenzamos con una caminata relajada por nuestras viñas, donde descubrirás el estado fenológico actual de las cepas y curiosidades sobre su cuidado.',
+        'Comenzamos con una caminata relajada por la finca, donde descubrirás el estado fenológico actual de las cepas, el suelo calcáreo de Peñafiel y curiosidades sobre su cultivo.',
     },
     {
       number: '2',
       title: '2- Visita guiada a la bodega + espectáculo de magia en directo:',
       description:
-        'Te contamos de forma cercana y entretenida cómo elaboramos nuestros vinos blancos, rosados y tintos... mientras un mago profesional convierte la visita en un show divertido, original y totalmente participativo. Una cata con magia única en Ribera del Duero.',
+        'Te contamos de forma cercana y entretenida cómo elaboramos nuestros vinos blancos, rosados y tintos... mientras un mago profesional convierte la visita en un show divertido, original y totalmente participativo. Una cata con magia única en la Ribera del Duero.',
     },
     {
       number: '3',
@@ -176,7 +188,7 @@ export const TASTINGS_DATA = {
     description:
       'También son bienvenidos. Disfrutarán del show de magia, formarán parte de él y brindarán con su propio "vino especial" (mosto).',
   },
-  closingCallout: 'Reserva tu cata con magia y vive Ribera del Duero de una forma diferente.',
+  closingCallout: 'Reserva tu cata con magia y vive la Ribera del Duero de una forma diferente.',
   ctaLabel: 'Reserva tu Cata Aquí',
   narrativeBlocks: [
     {
@@ -204,15 +216,15 @@ export const TASTINGS_DATA = {
       subtitle: 'De barrica a la copa',
       title: 'La Magia de la Cata',
       paragraphs: [
-        'Durante la cata probamos vinos directamente desde barrica, acompañados de explicaciones claras y ligeras que permiten entender la evolución del vino sin tecnicismos. Cada copa abre una conversación y invita a mirar el vino con otros ojos.',
+        'Durante la cata probamos vinos directamente desde barrica, acompañados de explicaciones claras y ligeras que permiten entender la evolución del vino sin tecnicismos. Cada copa abre una conversación e invita a mirar el vino con otros ojos.',
         'Y porque nos gusta sorprender, en medio de la experiencia aparecen momentos inesperados que rompen el guion y hacen que la visita no solo se recuerde por el vino, sino por la emoción compartida en grupo.',
       ],
       image: '/media/M0PMg5TnIMsQoigZqOQQTxxzkFw.jpeg',
     },
   ] as TastingNarrativeBlock[],
-  galleryTitle: 'Galeria de Imagenes',
+  galleryTitle: 'Galería de Imágenes',
   gallerySubtitle:
-    'En esta galería podras conocer mejor la dinámica de nuestras catas con magia únicas en la Ribera del Duero',
+    'En esta galería podrás conocer mejor la dinámica de nuestras catas con magia únicas en la Ribera del Duero.',
   galleryImages: [
     '/media/juaV1gPjRWa02jhsUkrwHPsiv8A.jpeg',
     '/media/HQ9qrXOymzYasS7b1PmVQTYOJ4.jpeg',

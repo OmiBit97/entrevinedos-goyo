@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   MapPin,
   Maximize2,
+  MessageCircle,
   Phone,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import {
@@ -316,7 +318,7 @@ export const AccommodationDetailPage: React.FC = () => {
               <div className="flex items-end justify-between">
                 <div>
                   <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#1A1615]">
-                    Galeria de fotos
+                    Galería de fotos
                   </h2>
                   <p className="mt-1 text-sm text-[#5C5349]">
                     Pulsa cualquier fotografía para ampliar en alta resolución.
@@ -341,17 +343,39 @@ export const AccommodationDetailPage: React.FC = () => {
           {/* Columna Derecha: Tarjeta Sticky de Reserva Directa */}
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28 rounded-2xl border border-[#D8CFC2] bg-[#141110] p-5 sm:p-7 text-[#F6F3EE] shadow-2xl">
-              <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#C5A572]">
-                Reserva Directa Garantizada
-              </p>
-              <h3 className="mt-2 font-editorial text-3xl font-medium">{accommodation.name}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#D8CFC2]/80">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#C5A572]">
+                    Reserva Directa Garantizada
+                  </p>
+                  <h3 className="mt-1.5 font-editorial text-3xl font-medium">
+                    {accommodation.name}
+                  </h3>
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-[#C5A572]/35 bg-[#1B1715] px-4 py-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-technical text-[10px] uppercase tracking-[0.16em] text-[#D8CFC2]/70">
+                    Tarifa orientativa
+                  </span>
+                  <p className="font-editorial text-2xl font-semibold text-[#C5A572]">
+                    Desde {accommodation.startingPrice} €
+                    <span className="font-sans text-xs font-normal text-[#D8CFC2]/75"> / noche</span>
+                  </p>
+                </div>
+                <p className="mt-1 text-[11px] text-[#D8CFC2]/65">
+                  Mejor precio directo sin comisiones · Varía según temporada y ocupación.
+                </p>
+              </div>
+
+              <p className="mt-4 text-xs leading-relaxed text-[#D8CFC2]/80">
                 {accommodation.location === 'muralla'
-                  ? 'Alojamiento en el casco histórico de Peñafiel con capacidad conjunta Muralla I y II hasta 16 personas.'
-                  : 'Estancia entre viñedos en Finca Entreviñedos con piscina en temporada y vistas al Castillo de Peñafiel.'}
+                  ? 'Alojamiento en pleno casco histórico de Peñafiel. Reservando La Muralla I y II conjuntamente se alcanzan hasta 16 plazas.'
+                  : 'Estancia en Finca Entreviñedos con acceso a piscina de temporada, jardines, merenderos y vistas al Castillo de Peñafiel.'}
               </p>
 
-              <div className="my-6 space-y-2.5 border-y border-white/15 py-5 text-xs">
+              <div className="my-5 space-y-2.5 border-y border-white/15 py-4 text-xs">
                 <div className="flex justify-between">
                   <span className="text-[#D8CFC2]/70">Superficie</span>
                   <span className="font-technical text-[#F6F3EE]">{accommodation.areaLabel}</span>
@@ -372,6 +396,13 @@ export const AccommodationDetailPage: React.FC = () => {
                 </div>
               </div>
 
+              <div className="mb-5 space-y-1.5 text-[11px] text-[#D8CFC2]/75">
+                <p className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#C5A572]" />
+                  <span>Cuna gratuita (&lt; 2 años) bajo petición · Mascotas consultar</span>
+                </p>
+              </div>
+
               <Link
                 to={`${accommodation.bookingRoute}?casa=${accommodation.slug}`}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4A1521] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
@@ -382,18 +413,27 @@ export const AccommodationDetailPage: React.FC = () => {
 
               <Link
                 to="/catas"
-                className="mt-3 flex w-full items-center justify-center rounded-full border border-[#C5A572]/45 px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#C5A572] transition hover:bg-[#C5A572] hover:text-[#141110]"
+                className="mt-2.5 flex w-full items-center justify-center rounded-full border border-[#C5A572]/45 px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#C5A572] transition hover:bg-[#C5A572] hover:text-[#141110]"
               >
                 Añadir Cata con Magia (25€/pers.)
               </Link>
 
-              <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#D8CFC2]/75">
-                <Phone className="h-3.5 w-3.5 text-[#C5A572]" />
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-[#D8CFC2]/80">
                 <a
                   href={`tel:${SITE_METADATA.contact.primaryPhone}`}
-                  className="hover:text-[#C5A572]"
+                  className="inline-flex items-center gap-1.5 hover:text-[#C5A572]"
                 >
+                  <Phone className="h-3.5 w-3.5 text-[#C5A572]" />
                   {SITE_METADATA.contact.primaryPhoneFormatted}
+                </a>
+                <a
+                  href={`https://wa.me/${SITE_METADATA.contact.whatsappNumber}?text=${encodeURIComponent(`Hola, me gustaría consultar disponibilidad para el alojamiento ${accommodation.name} en Finca Entreviñedos.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#C5A572] hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp directo
                 </a>
               </div>
             </div>
@@ -410,7 +450,7 @@ export const AccommodationDetailPage: React.FC = () => {
                 Descubre nuestra finca
               </h2>
               <p className="mt-1 text-sm text-[#5C5349]">
-                Aquí podrás ver todo de lo que puedes disfrutar en Finca Entreviñedos
+                Aquí podrás ver todo lo que puedes disfrutar en Finca Entreviñedos.
               </p>
             </div>
             <Link
@@ -485,7 +525,7 @@ export const AccommodationDetailPage: React.FC = () => {
           >
             <div className="lg:col-span-6 space-y-2.5">
               <span className="font-technical text-[11px] uppercase tracking-[0.24em] text-[#C5A572]">
-                Siguiente Estancia · {nextHouse.location === 'muralla' ? 'Casco Histórico' : 'Finca entre Viñedos'}
+                Siguiente Estancia · {nextHouse.location === 'muralla' ? 'Casco Histórico' : 'Finca Entreviñedos'}
               </span>
               <h2 className="font-editorial text-4xl sm:text-5xl font-medium text-[#F6F3EE] group-hover:text-[#C5A572] transition-colors">
                 {nextHouse.name.replace(/^\d+\.\s*/, '')}

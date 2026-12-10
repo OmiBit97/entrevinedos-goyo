@@ -1,13 +1,37 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { EVENTS_DATA } from '../data/estateAndEvents';
 import { SITE_METADATA } from '../data/siteMetadata';
 import { LightboxGallery } from '../components/accommodations/LightboxGallery';
 import { OptimizedImage } from '../components/ui/OptimizedImage';
+import {
+  buildInquiryLinks,
+  submitInquiryRequest,
+  type InquiryPayload,
+} from '../utils/inquirySubmission';
 
 export const EventsPage: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('Bodas y celebraciones');
+  const [message, setMessage] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<InquiryPayload | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const payload: InquiryPayload = {
+      source: 'Eventos y Bodas',
+      name,
+      email,
+      subject,
+      message,
+    };
+    setSubmittedPayload(payload);
+    await submitInquiryRequest(payload);
+  };
+
+  const followUpLinks = submittedPayload ? buildInquiryLinks(submittedPayload) : null;
 
   return (
     <main className="bg-[#F6F3EE] text-[#1A1615]">
@@ -203,30 +227,46 @@ export const EventsPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7 rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-8 shadow-sm">
-              {submitted ? (
-                <div className="rounded-xl bg-[#EAE3D9]/60 p-6">
-                  <h3 className="font-editorial text-2xl font-medium text-[#4A1521]">
-                    Consulta enviada
-                  </h3>
-                  <p className="mt-2 text-sm text-[#5C5349]">
-                    Gracias por contactar con Finca Entreviñedos. Nuestro equipo te responderá a la
-                    mayor brevedad posible.
-                  </p>
+              {submittedPayload && followUpLinks ? (
+                <div className="rounded-xl border border-[#4A1521]/25 bg-[#EAE3D9]/60 p-6 space-y-4">
+                  <div>
+                    <h3 className="font-editorial text-2xl font-medium text-[#4A1521]">
+                      Consulta registrada, {submittedPayload.name}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#5C5349]">
+                      Gracias por contactar con Finca Entreviñedos. Puedes confirmar los detalles de
+                      tu evento directamente con nuestro equipo por WhatsApp o correo:
+                    </p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+                    <a
+                      href={followUpLinks.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#4A1521] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
+                    >
+                      <MessageCircle className="h-4 w-4 text-[#C5A572]" />
+                      Enviar por WhatsApp
+                    </a>
+                    <a
+                      href={followUpLinks.mailtoUrl}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1A1615] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1615] transition hover:bg-[#1A1615] hover:text-[#F6F3EE]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Enviar copia por Email
+                    </a>
+                  </div>
                 </div>
               ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setSubmitted(true);
-                  }}
-                  className="space-y-4"
-                >
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-1 block text-xs font-medium">Nombre</span>
                       <input
                         required
                         type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         placeholder="Escribe tu nombre"
                         className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                       />
@@ -236,6 +276,8 @@ export const EventsPage: React.FC = () => {
                       <input
                         required
                         type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="Introduce tu email"
                         className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                       />
@@ -244,14 +286,15 @@ export const EventsPage: React.FC = () => {
                   <label className="block">
                     <span className="mb-1 block text-xs font-medium">Asunto</span>
                     <select
-                      defaultValue="Eventos y celebraciones"
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
                       className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                     >
-                      <option value="Eventos y celebraciones">Eventos y celebraciones</option>
-                      <option value="Alojamientos">Alojamientos</option>
-                      <option value="Catas">Catas</option>
+                      <option value="Bodas y celebraciones">Bodas y celebraciones</option>
+                      <option value="Evento corporativo / Grupo">Evento corporativo / Grupo</option>
+                      <option value="Servicio de Catering">Servicio de Catering</option>
+                      <option value="Alquiler de Bicicletas">Alquiler de Bicicletas</option>
                       <option value="Peticiones especiales">Peticiones especiales</option>
-                      <option value="Deja un comentario">Deja un comentario</option>
                     </select>
                   </label>
                   <label className="block">
@@ -259,6 +302,8 @@ export const EventsPage: React.FC = () => {
                     <textarea
                       required
                       rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
                       placeholder="Cuéntanos detalles del evento, fecha estimada y número de invitados..."
                       className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                     />
@@ -267,7 +312,7 @@ export const EventsPage: React.FC = () => {
                     type="submit"
                     className="w-full rounded-full bg-[#4A1521] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F6F3EE] transition hover:bg-[#631D2C] cursor-pointer"
                   >
-                    Enviar
+                    Solicitar Presupuesto
                   </button>
                 </form>
               )}

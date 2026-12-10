@@ -5,6 +5,8 @@ import { EditionProvider } from './context/EditionContext';
 import { LuxuryHeader } from './components/layout/LuxuryHeader';
 import { LuxuryFooter } from './components/layout/LuxuryFooter';
 import { QuickBookingDrawer } from './components/layout/QuickBookingDrawer';
+import { RouteSeoManager } from './components/seo/RouteSeoManager';
+import { BotanicalSplashScreen } from './components/ui/BotanicalSplashScreen';
 import { HomePage } from './pages/HomePage';
 import { AccommodationsPage } from './pages/AccommodationsPage';
 import { AccommodationDetailPage } from './pages/AccommodationDetailPage';
@@ -14,6 +16,7 @@ import { TastingsPage } from './pages/TastingsPage';
 import { EventsPage } from './pages/EventsPage';
 import { ContactPage } from './pages/ContactPage';
 import { BookingPortalPage } from './pages/BookingPortalPage';
+import { MisterPlanConfirmationPage } from './pages/MisterPlanConfirmationPage';
 import { GuestConciergePage } from './pages/GuestConciergePage';
 import { LegalPage } from './pages/LegalPage';
 
@@ -62,11 +65,17 @@ const NotFoundPage: React.FC = () => (
 function AppContent() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const { pathname } = useLocation();
-  const isFullScreenMap = pathname === '/mapa-finca' || pathname === '/alojamientos/mapa';
+  const isStandaloneChrome =
+    pathname === '/mapa-finca' ||
+    pathname === '/alojamientos/mapa' ||
+    pathname === '/confirmacion' ||
+    pathname === '/confirmacion.html';
 
   return (
     <div className="flex min-h-screen flex-col">
-      {!isFullScreenMap && <LuxuryHeader onOpenBooking={() => setBookingOpen(true)} />}
+      <RouteSeoManager />
+      <BotanicalSplashScreen />
+      {!isStandaloneChrome && <LuxuryHeader onOpenBooking={() => setBookingOpen(true)} />}
       <div className="flex-1">
         <Routes>
           {/* Rutas Públicas Principales */}
@@ -110,8 +119,8 @@ function AppContent() {
           {/* Motor de Reservas y Confirmación */}
           <Route path="/reserva-finca" element={<BookingPortalPage mode="finca" />} />
           <Route path="/reserva-muralla" element={<BookingPortalPage mode="muralla" />} />
-          <Route path="/confirmacion.html" element={<BookingPortalPage mode="confirmacion" />} />
-          <Route path="/confirmacion" element={<BookingPortalPage mode="confirmacion" />} />
+          <Route path="/confirmacion.html" element={<MisterPlanConfirmationPage />} />
+          <Route path="/confirmacion" element={<MisterPlanConfirmationPage />} />
 
           {/* Portal Digital de Huéspedes (11 rutas descubiertas por REA) */}
           <Route path="/huespedes" element={<GuestConciergePage view="huespedes" />} />
@@ -134,7 +143,7 @@ function AppContent() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
-      {!isFullScreenMap && <LuxuryFooter />}
+      {!isStandaloneChrome && <LuxuryFooter />}
       <QuickBookingDrawer isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
     </div>
   );

@@ -52,7 +52,7 @@ export const AccommodationCard: React.FC<AccommodationCardProps> = ({
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3.5">
           <span className="rounded-full border border-white/25 bg-[#141110]/70 px-3 py-1 font-technical text-[10px] uppercase tracking-[0.16em] text-[#F6F3EE] backdrop-blur-md">
-            {accommodation.location === 'muralla' ? 'Casco Histórico' : 'Entre Viñedos'}
+            {accommodation.location === 'muralla' ? 'Casco Histórico' : 'Entreviñedos'}
           </span>
 
           {accommodation.isPmrAdapted && (
@@ -102,8 +102,8 @@ export const AccommodationCard: React.FC<AccommodationCardProps> = ({
             <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#1A1615] group-hover:text-[#4A1521] transition-colors">
               <Link to={`/alojamientos/${accommodation.slug}`}>{accommodation.name}</Link>
             </h3>
-            <span className="font-technical text-xs font-medium text-[#9A7B56]">
-              {accommodation.roomsLabel}
+            <span className="rounded-full bg-[#EAE3D9]/80 px-2.5 py-0.5 font-technical text-[11px] font-semibold text-[#4A1521]">
+              {accommodation.startingPriceLabel}
             </span>
           </div>
 

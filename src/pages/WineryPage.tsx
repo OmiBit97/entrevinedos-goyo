@@ -86,7 +86,7 @@ export const WineryPage: React.FC = () => {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-20 md:px-8">
         <div className="mb-8 sm:mb-12">
           <p className="font-technical text-[11px] uppercase tracking-[0.24em] text-[#C5A572]">
-            Terroir de Peñafiel
+            Tierra y Viñedos de Peñafiel
           </p>
           <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-medium text-[#F6F3EE] md:text-5xl">
             {WINERY_DATA.characteristicsHeading}
@@ -147,21 +147,61 @@ export const WineryPage: React.FC = () => {
             {WINERY_DATA.winesSection.ranges.map((wine) => (
               <div
                 key={wine.id}
-                className="overflow-hidden rounded-2xl border border-[#D8CFC2] bg-[#F6F3EE] shadow-sm"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D8CFC2] bg-[#F6F3EE] shadow-sm"
               >
-                <OptimizedImage
-                  src={wine.image}
-                  alt={wine.name}
-                  aspectClassName="aspect-[4/3]"
-                />
-                <div className="p-5 sm:p-6">
-                  <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#9A7B56]">
-                    {wine.subtitle}
-                  </span>
-                  <h3 className="mt-1 font-editorial text-2xl sm:text-3xl font-medium text-[#4A1521]">
-                    {wine.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C5349]">{wine.description}</p>
+                <div>
+                  <OptimizedImage
+                    src={wine.image}
+                    alt={wine.name}
+                    aspectClassName="aspect-[4/3]"
+                  />
+                  <div className="p-5 sm:p-6">
+                    <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#9A7B56]">
+                      {wine.subtitle}
+                    </span>
+                    <h3 className="mt-1 font-editorial text-2xl sm:text-3xl font-medium text-[#4A1521]">
+                      Bodegas Marcos · {wine.name}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#5C5349]">
+                      {wine.description}
+                    </p>
+
+                    <dl className="mt-4 space-y-2 border-t border-[#D8CFC2]/80 pt-3.5 text-xs">
+                      <div className="flex flex-col gap-0.5">
+                        <dt className="font-technical text-[10px] uppercase tracking-wider text-[#9A7B56]">
+                          Variedad
+                        </dt>
+                        <dd className="font-medium text-[#1A1615]">{wine.variety}</dd>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        <dt className="font-technical text-[10px] uppercase tracking-wider text-[#9A7B56]">
+                          Crianza
+                        </dt>
+                        <dd className="text-[#5C5349]">{wine.aging}</dd>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        <dt className="font-technical text-[10px] uppercase tracking-wider text-[#9A7B56]">
+                          Maridaje ideal
+                        </dt>
+                        <dd className="text-[#5C5349]">{wine.pairing}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+
+                <div className="border-t border-[#D8CFC2]/70 bg-white/60 px-5 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+                  <Link
+                    to="/catas"
+                    className="font-technical text-[11px] uppercase tracking-[0.14em] font-semibold text-[#4A1521] hover:underline"
+                  >
+                    Degustar en Cata →
+                  </Link>
+                  <Link
+                    to="/contacto"
+                    className="font-technical text-[10px] uppercase tracking-[0.14em] text-[#5C5349] hover:text-[#1A1615]"
+                  >
+                    Pedir Cajas
+                  </Link>
                 </div>
               </div>
             ))}

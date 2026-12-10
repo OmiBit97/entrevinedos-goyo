@@ -1,0 +1,401 @@
+/* ==========================================================================
+   MisterPlan (RuralGest) · Tema a medida Finca Entreviñedos
+   Sobrescribe únicamente dentro de .fev-mrplan-root y los popups que
+   MisterPlan inyecta en <body> (daterangepicker, selector de personas).
+   ========================================================================== */
+
+/* ---------- Tipografía base ---------- */
+.fev-mrplan-root,
+.fev-mrplan-root .rve_texto_base,
+.fev-mrplan-root .TSS_texto_base,
+.fev-mrplan-root .TSS8_texto_oscuro {
+  font-family: var(--font-sans) !important;
+  color: #1A1615;
+}
+
+/* ==========================================================================
+   1. CAPA BUSCADOR (rve_*_V12)
+   ========================================================================== */
+.fev-mrplan-root .rve_iniciowidget_V12 {
+  background: #F6F3EE !important;
+  border: 1px solid rgba(197, 165, 114, 0.45) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.fev-mrplan-root .rve_fila_fecha_V12 {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* Etiquetas Entrada / Salida */
+.fev-mrplan-root .rve_fila_fecha_texto_cabecera_V12 {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #9A7B56 !important;
+}
+
+/* Día grande */
+.fev-mrplan-root .rve_fila_fecha_texto_dia_V12 {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  color: #4A1521 !important;
+}
+
+/* Mes / año */
+.fev-mrplan-root .rve_fila_fecha_texto_mes_V12 {
+  font-family: var(--font-sans) !important;
+  color: #5C5349 !important;
+  text-transform: capitalize;
+}
+
+.fev-mrplan-root .rve_fila_fecha_bolo_desplegar_V12 svg,
+.fev-mrplan-root .rve_fila_fecha_bolo_desplegar_V12 path {
+  fill: #C5A572 !important;
+  stroke: #C5A572 !important;
+}
+
+/* Separadores verticales entre bloques */
+.fev-mrplan-root .rve_fila_fecha_fechas_V12,
+.fev-mrplan-root .rve_fila_fecha_personas_V12,
+.fev-mrplan-root .rve_fila_fecha_codigo_V12 {
+  border-color: #D8CFC2 !important;
+}
+
+/* Huéspedes */
+.fev-mrplan-root .wM12_numAdultos,
+.fev-mrplan-root .rve_capa_personas_V12 {
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  color: #1A1615 !important;
+}
+
+/* Código promocional */
+.fev-mrplan-root .rve_codigo_promocional_evnt {
+  font-family: var(--font-sans) !important;
+  background: transparent !important;
+  color: #1A1615 !important;
+  border: none !important;
+  resize: none !important;
+}
+.fev-mrplan-root .rve_codigo_promocional_evnt::placeholder {
+  color: #9A7B56 !important;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Botón Buscar */
+.fev-mrplan-root .rve_btn_buscar_V12 {
+  background: #4A1521 !important;
+  color: #F6F3EE !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 10px 24px rgba(74, 21, 33, 0.35) !important;
+  transition: background-color 0.25s ease, transform 0.25s ease !important;
+}
+.fev-mrplan-root .rve_btn_buscar_V12:hover {
+  background: #631D2C !important;
+  transform: translateY(-1px);
+}
+
+/* Noches + logo MisterPlan */
+.fev-mrplan-root .rve_n_noches_V12 {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #9A7B56 !important;
+}
+.fev-mrplan-root .rve_icono_mrplan_V12 {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+/* Valoraciones bajo el buscador: ya mostramos reseñas propias */
+.fev-mrplan-hero .rve_valoraciones_V11,
+.fev-mrplan-hero .rve_espacio_top_20 {
+  display: none !important;
+}
+.fev-mrplan-page .rve_rating_padre {
+  color: #4A1521 !important;
+  font-family: var(--font-serif) !important;
+}
+
+/* ==========================================================================
+   2. CAPA RESULTADOS (TSS*)
+   ========================================================================== */
+.fev-mrplan-root #TSS2_capa_padre {
+  background: transparent !important;
+}
+
+.fev-mrplan-root .TSS_capa_separador {
+  height: 14px !important;
+  background: transparent !important;
+}
+
+/* Tarjeta por alojamiento */
+.fev-mrplan-root .TSS8_capa_habitacion_padre {
+  background: #FFFFFF !important;
+  border: 1px solid #D8CFC2 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  margin-bottom: 18px !important;
+  box-shadow: 0 10px 30px rgba(26, 22, 21, 0.06) !important;
+}
+
+.fev-mrplan-root .TSS_capa_habitacion_cabecera,
+.fev-mrplan-root .TSS8_color_fondo_principal_07 {
+  background: #FFFFFF !important;
+}
+
+.fev-mrplan-root .TSS2_img_habitacion {
+  object-fit: cover !important;
+}
+
+/* Franja de nombre (antes naranja) */
+.fev-mrplan-root .TSS8_color_fondo_principal,
+.fev-mrplan-root .TSS_capa_habitacion_cabecera_info_nombre {
+  background: #141110 !important;
+  color: #F6F3EE !important;
+}
+.fev-mrplan-root .TSS_capa_habitacion_cabecera_info_nombre,
+.fev-mrplan-root .TSS8_color_texto_A {
+  font-family: var(--font-serif) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: capitalize !important;
+  color: #F6F3EE !important;
+}
+.fev-mrplan-root .TSS_capa_habitacion_cabecera_info_subtitulo,
+.fev-mrplan-root .TSS8_color_texto_C {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #C5A572 !important;
+}
+
+/* Descripción y chips de características */
+.fev-mrplan-root .TSS_capa_habitacion_cabecera_info_descripcion {
+  font-size: 13px !important;
+  color: #5C5349 !important;
+  line-height: 1.6 !important;
+}
+.fev-mrplan-root .om-chip {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 4px 6px 0 0 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: #F6F3EE !important;
+  border: 1px solid #EAE3D9 !important;
+  font-size: 11px !important;
+  color: #5C5349 !important;
+}
+
+/* Filas de tarifa */
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_fila,
+.fev-mrplan-root .TSS8_fondo_superclaro {
+  background: #FFFFFF !important;
+  border-top: 1px solid #EAE3D9 !important;
+}
+.fev-mrplan-root .TSS_tabla_separador {
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.fev-mrplan-root .TSS8_munecos_texto,
+.fev-mrplan-root .TSS8_capa_lineapersonas {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  color: #1A1615 !important;
+}
+.fev-mrplan-root .TSS8_img_munecos {
+  filter: sepia(0.6) hue-rotate(-20deg) saturate(1.2) brightness(0.55);
+}
+.fev-mrplan-root .TSS8_label_regimen {
+  font-size: 12px !important;
+  color: #5C5349 !important;
+}
+
+/* Precio */
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_txt1 {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #9A7B56 !important;
+}
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_txt2 {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  color: #4A1521 !important;
+}
+
+/* Columna selector + reservar */
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_reservar,
+.fev-mrplan-root .TSS8_fondo_claro,
+.fev-mrplan-root .TSS8_color_fondo_reservar {
+  background: #F6F3EE !important;
+  color: #1A1615 !important;
+}
+.fev-mrplan-root .TSS_set_cantidad_evnt {
+  appearance: auto;
+  min-height: 34px;
+  padding: 4px 10px !important;
+  border: 1px solid #D8CFC2 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  font-family: var(--font-sans) !important;
+  color: #1A1615 !important;
+}
+
+/* Estado seleccionado (antes naranja) */
+.fev-mrplan-root .TSS_fondo_modulo_activo,
+.fev-mrplan-root .TSS8_capa_padre_boton_reservar_evnt.TSS_fondo_modulo_activo {
+  background: #141110 !important;
+  color: #F6F3EE !important;
+}
+.fev-mrplan-root .TSS7_contenedor_precio_evnt,
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_total {
+  font-family: var(--font-serif) !important;
+  color: #C5A572 !important;
+}
+.fev-mrplan-root .TSS8_linea_importe_total_reserva,
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_parcial {
+  color: #F6F3EE !important;
+}
+
+/* Botón Reservar */
+.fev-mrplan-root .TSS_capa_reservar_individual,
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_reservar_txt1 {
+  background: #4A1521 !important;
+  color: #F6F3EE !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 8px 20px rgba(74, 21, 33, 0.35) !important;
+  transition: background-color 0.25s ease !important;
+}
+.fev-mrplan-root .TSS_capa_reservar_individual:hover {
+  background: #631D2C !important;
+}
+
+/* Mensajes de error / release */
+.fev-mrplan-root #TSS_capa_error,
+.fev-mrplan-root .TSS_fondo_btn_reservar {
+  background: #F6F3EE !important;
+  color: #4A1521 !important;
+  border: 1px solid rgba(74, 21, 33, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+/* ==========================================================================
+   3. POPUPS INYECTADOS EN <body> (calendario y selector de personas)
+   ========================================================================== */
+.daterangepicker {
+  font-family: var(--font-sans) !important;
+  border: 1px solid #D8CFC2 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(20, 17, 16, 0.25) !important;
+  background: #FFFFFF !important;
+  z-index: 60 !important;
+}
+.daterangepicker .calendar-table th.month {
+  font-family: var(--font-serif) !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #1A1615 !important;
+  text-transform: capitalize;
+}
+.daterangepicker td.available:hover,
+.daterangepicker th.available:hover {
+  background: #EAE3D9 !important;
+  color: #1A1615 !important;
+}
+.daterangepicker td.in-range {
+  background: rgba(197, 165, 114, 0.22) !important;
+  color: #1A1615 !important;
+}
+.daterangepicker td.active,
+.daterangepicker td.active:hover,
+.daterangepicker td.start-date,
+.daterangepicker td.end-date {
+  background: #4A1521 !important;
+  color: #F6F3EE !important;
+}
+.daterangepicker .applyBtn,
+.daterangepicker .btn-primary {
+  background: #4A1521 !important;
+  border-color: #4A1521 !important;
+  border-radius: 999px !important;
+  color: #F6F3EE !important;
+}
+.daterangepicker .cancelBtn {
+  border-radius: 999px !important;
+  color: #5C5349 !important;
+}
+
+.wM_filtro_personas {
+  font-family: var(--font-sans) !important;
+  border-radius: 16px !important;
+  border: 1px solid #D8CFC2 !important;
+  box-shadow: 0 20px 50px rgba(20, 17, 16, 0.22) !important;
+}
+.wM_filtro_personas button,
+.wM_filtro_personas [class*="btn"] {
+  border-color: #D8CFC2 !important;
+  color: #4A1521 !important;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE (75 % del tráfico es móvil)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .fev-mrplan-root .rve_fila_fecha_fechas_V12,
+  .fev-mrplan-root .rve_fila_fecha_personas_V12,
+  .fev-mrplan-root .rve_fila_fecha_codigo_V12,
+  .fev-mrplan-root .rve_fila_fecha_reservar_V12 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .fev-mrplan-root .rve_btn_buscar_V12 {
+    width: 100% !important;
+    min-height: 48px;
+  }
+  .fev-mrplan-root .TSS_capa_habitacion_cabecera_imagen,
+  .fev-mrplan-root .TSS_capa_habitacion_cabecera_info {
+    width: 100% !important;
+    float: none !important;
+  }
+  .fev-mrplan-root .TSS_capa_habitacion_cabecera_info_nombre,
+  .fev-mrplan-root .TSS8_color_texto_A {
+    font-size: 19px !important;
+  }
+  .daterangepicker {
+    max-width: calc(100vw - 16px) !important;
+    left: 8px !important;
+    right: 8px !important;
+  }
+}

@@ -101,20 +101,20 @@ export const USAGE_POLICIES: PolicyItem[] = [
   {
     id: 'fumadores',
     title: 'Política Fumadores',
-    paragraphs: ['Esta totalmente prohibido fumar dentro de las estancias.'],
+    paragraphs: ['Está totalmente prohibido fumar dentro de las estancias.'],
   },
 ];
 
 export const HOUSE_RULES = {
   title: 'NORMAS DEL ALOJAMIENTO',
-  subtitle: 'Guest Rules',
+  subtitle: 'Normas de Convivencia',
   intro:
     'Con el fin de garantizar una estancia segura, agradable y respetuosa para todos, agradecemos que tenga en cuenta las siguientes normas durante su visita:',
   rules: [
     {
       number: '1',
       title: '1. El horario de check-in y check-out:',
-      text: 'Es de 12:00 h a 12:00 h. Pasados 10 minutos sin autorización, el propietario se reserva el derecho de cobrar un día adicional, sin que ello otorgue derecho a pernoctación.',
+      text: 'La entrada (check-in) es de 12:00 a 14:00 h y de 17:00 a 22:00 h, y la salida (check-out) es hasta las 12:00 h. Pasados 10 minutos sin autorización, el propietario se reserva el derecho de cobrar un día adicional, sin que ello otorgue derecho a pernoctación.',
     },
     {
       number: '2',
@@ -215,7 +215,7 @@ export const PRIVACY_POLICY = {
     heading: 'Política de privacidad',
     paragraphs: [
       'A través de este sitio web no se recaban datos de carácter personal de las personas usuarias sin su conocimiento, ni se ceden a terceros.',
-      'Con la finalidad de ofrecerle el mejor servicio y con el objeto de facilitar el uso, se analizan el número de páginas visitadas, el número de visitas, así como la actividad de las persona visitantes y su frecuencia de utilización.',
+      'Con la finalidad de ofrecerle el mejor servicio y con el objeto de facilitar el uso, se analizan el número de páginas visitadas, el número de visitas, así como la actividad de las personas visitantes y su frecuencia de utilización.',
       'GREGORIO MARCOS MINGUEZ no utiliza cookies para recoger información de las personas usuarias, ni registra las direcciones IP de acceso. Únicamente se utilizan cookies propias, de sesión, con finalidad técnica (aquellas que permiten la navegación a través del sitio web y la utilización de las diferentes opciones y servicios que en ella existen).',
       'El portal del que es titular GREGORIO MARCOS MINGUEZ contiene enlaces a sitios web de terceros, cuyas políticas de privacidad son ajenas a la de GREGORIO MARCOS MINGUEZ. Al acceder a tales sitios web usted puede decidir si acepta sus políticas de privacidad y de cookies.',
     ],

@@ -1,20 +1,39 @@
 import React, { Suspense, lazy, useState } from 'react';
-import { ArrowRight, Clock, Sparkles, Wine } from 'lucide-react';
+import { ArrowRight, Clock, Mail, MessageCircle, Sparkles, Wine } from 'lucide-react';
 import { TASTINGS_DATA } from '../data/wineryAndTastings';
 import { SITE_METADATA } from '../data/siteMetadata';
 import { LightboxGallery } from '../components/accommodations/LightboxGallery';
 import { OptimizedImage } from '../components/ui/OptimizedImage';
+import {
+  buildInquiryLinks,
+  submitInquiryRequest,
+  type InquiryPayload,
+} from '../utils/inquirySubmission';
 
 const LiquidTerroirCanvas = lazy(() => import('../webgl/scenes/LiquidTerroirCanvas'));
 
 export const TastingsPage: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('Catas de Vino con Magia');
+  const [message, setMessage] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<InquiryPayload | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const payload: InquiryPayload = {
+      source: 'Catas con Magia',
+      name,
+      email,
+      subject,
+      message,
+    };
+    setSubmittedPayload(payload);
+    await submitInquiryRequest(payload);
   };
+
+  const followUpLinks = submittedPayload ? buildInquiryLinks(submittedPayload) : null;
 
   return (
     <main className="bg-[#F6F3EE] text-[#1A1615]">
@@ -175,21 +194,42 @@ export const TastingsPage: React.FC = () => {
             {TASTINGS_DATA.formHeading}
           </h3>
 
-          {submitted ? (
-            <div className="mt-6 rounded-xl border border-[#4A1521]/30 bg-[#EAE3D9]/60 p-6">
-              <p className="font-editorial text-2xl font-medium text-[#4A1521]">
-                Solicitud recibida
-              </p>
-              <p className="mt-2 text-sm text-[#5C5349]">
-                {TASTINGS_DATA.formDisclaimer} También puedes confirmar por teléfono en{' '}
+          {submittedPayload && followUpLinks ? (
+            <div className="mt-6 rounded-xl border border-[#4A1521]/30 bg-[#EAE3D9]/60 p-6 space-y-4">
+              <div>
+                <p className="font-editorial text-2xl font-medium text-[#4A1521]">
+                  Solicitud recibida, {submittedPayload.name}
+                </p>
+                <p className="mt-2 text-sm text-[#5C5349]">
+                  {TASTINGS_DATA.formDisclaimer} Si deseas agilizar tu reserva de cata, puedes
+                  confirmarla directamente por WhatsApp o teléfono en{' '}
+                  <a
+                    href={`tel:${SITE_METADATA.contact.primaryPhone}`}
+                    className="font-semibold text-[#4A1521] underline"
+                  >
+                    {SITE_METADATA.contact.primaryPhoneFormatted}
+                  </a>
+                  .
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
                 <a
-                  href={`tel:${SITE_METADATA.contact.primaryPhone}`}
-                  className="font-semibold text-[#4A1521] underline"
+                  href={followUpLinks.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#4A1521] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
                 >
-                  {SITE_METADATA.contact.primaryPhoneFormatted}
+                  <MessageCircle className="h-4 w-4 text-[#C5A572]" />
+                  Confirmar Cata por WhatsApp
                 </a>
-                .
-              </p>
+                <a
+                  href={followUpLinks.mailtoUrl}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1A1615] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1615] transition hover:bg-[#1A1615] hover:text-[#F6F3EE]"
+                >
+                  <Mail className="h-4 w-4" />
+                  Enviar copia por Email
+                </a>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -199,6 +239,8 @@ export const TastingsPage: React.FC = () => {
                   <input
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="Escribe tu nombre"
                     className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                   />
@@ -208,6 +250,8 @@ export const TastingsPage: React.FC = () => {
                   <input
                     required
                     type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Introduce tu email"
                     className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                   />
@@ -217,12 +261,13 @@ export const TastingsPage: React.FC = () => {
               <label className="block">
                 <span className="mb-1 block text-xs font-medium text-[#1A1615]">Asunto</span>
                 <select
-                  defaultValue="Catas"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                   className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                 >
-                  <option value="Catas">Catas</option>
-                  <option value="Alojamientos">Alojamientos</option>
-                  <option value="Eventos y celebraciones">Eventos y celebraciones</option>
+                  <option value="Catas de Vino con Magia">Catas de Vino con Magia</option>
+                  <option value="Cata + Alojamiento">Cata + Alojamiento</option>
+                  <option value="Cata privada para grupo">Cata privada para grupo</option>
                   <option value="Peticiones especiales">Peticiones especiales</option>
                   <option value="Otros">Otros</option>
                 </select>
@@ -233,6 +278,8 @@ export const TastingsPage: React.FC = () => {
                 <textarea
                   rows={4}
                   required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Indícanos fecha deseada, número de personas y si asisten niños..."
                   className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                 />

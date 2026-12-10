@@ -31,6 +31,9 @@ export interface DirectBookingEngineProps {
   defaultOpen?: boolean;
   initialEnvironment?: EnvironmentOption;
   initialHouseSlug?: string;
+  initialCheckIn?: string;
+  initialCheckOut?: string;
+  initialGuests?: number;
   variant?: 'hero' | 'page';
 }
 
@@ -64,19 +67,7 @@ function computeNights(inDate: string, outDate: string): number {
 }
 
 function getSimulatedNightlyRate(acc: Accommodation): number {
-  const ratesBySlug: Record<string, number> = {
-    malbec: 175,
-    merlot: 175,
-    'bodegas-marcos': 240,
-    tempranillo: 195,
-    verdejo: 130,
-    garnacha: 130,
-    'cabernet-sauvignon': 175,
-    albillo: 135,
-    'la-muralla-i': 225,
-    'la-muralla-ii': 280,
-  };
-  return ratesBySlug[acc.slug] ?? Math.max(130, Math.min(280, Math.round(acc.areaSqm * 2.4)));
+  return acc.startingPrice || Math.max(130, Math.min(280, Math.round(acc.areaSqm * 2.4)));
 }
 
 const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; detail: string }[] = [
@@ -101,12 +92,15 @@ export const DirectBookingEngine: React.FC<DirectBookingEngineProps> = ({
   defaultOpen = false,
   initialEnvironment = 'all',
   initialHouseSlug,
+  initialCheckIn,
+  initialCheckOut,
+  initialGuests,
   variant = 'hero',
 }) => {
   const defaults = useMemo(() => getDefaultDates(), []);
-  const [checkIn, setCheckIn] = useState(defaults.checkIn);
-  const [checkOut, setCheckOut] = useState(defaults.checkOut);
-  const [guests, setGuests] = useState<number>(4);
+  const [checkIn, setCheckIn] = useState(initialCheckIn || defaults.checkIn);
+  const [checkOut, setCheckOut] = useState(initialCheckOut || defaults.checkOut);
+  const [guests, setGuests] = useState<number>(initialGuests || 4);
   const [hasInfantCrib, setHasInfantCrib] = useState<boolean>(false);
   const [environment, setEnvironment] = useState<EnvironmentOption>(initialEnvironment);
 
@@ -135,6 +129,12 @@ export const DirectBookingEngine: React.FC<DirectBookingEngineProps> = ({
   useEffect(() => {
     setEnvironment(initialEnvironment);
   }, [initialEnvironment]);
+
+  useEffect(() => {
+    if (initialCheckIn) setCheckIn(initialCheckIn);
+    if (initialCheckOut) setCheckOut(initialCheckOut);
+    if (initialGuests && initialGuests >= 1) setGuests(initialGuests);
+  }, [initialCheckIn, initialCheckOut, initialGuests]);
 
   useEffect(() => {
     if (initialHouseSlug) {
@@ -282,7 +282,7 @@ export const DirectBookingEngine: React.FC<DirectBookingEngineProps> = ({
               className="mt-1 w-full bg-transparent font-technical text-xs sm:text-sm text-[#F6F3EE] focus:outline-none cursor-pointer [&>option]:bg-[#141110]"
             >
               <option value="all">Toda la Finca</option>
-              <option value="finca">Entre Viñedos</option>
+              <option value="finca">Entreviñedos</option>
               <option value="muralla">La Muralla</option>
             </select>
           </label>
@@ -491,7 +491,7 @@ export const DirectBookingEngine: React.FC<DirectBookingEngineProps> = ({
                             Cata de Vino con Magia · Bodegas Marcos
                           </span>
                           <p className="text-[11px] text-[#5C5349]">
-                            Paseo entre viñas + magia en directo + 3 vinos (25€/pers.)
+                            Recorrido por el viñedo + magia en directo + 3 vinos (25€/pers.)
                           </p>
                         </div>
                       </div>

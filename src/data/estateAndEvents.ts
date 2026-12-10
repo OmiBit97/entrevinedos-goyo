@@ -17,20 +17,20 @@ export interface EventServiceCard {
 export const HOME_CONTENT = {
   heroTitle: 'Bienvenidos a Finca Entreviñedos',
   heroSubtitle:
-    'En pleno corazón de la Ribera del Duero, te ofrecemos descanso rodeado de viñas, historia y experiencias únicas para vivir y recordar',
+    'En pleno corazón de la Ribera del Duero, te ofrecemos descanso bajo la silueta del Castillo de Peñafiel, historia viva y experiencias únicas para recordar.',
   heroCta: 'Explora nuestros alojamientos',
   heroScrollLabel: 'DESLIZA HACIA ABAJO',
   roomsSection: {
     eyebrow: 'Tu estancia, a tu manera',
     title: 'Nuestros alojamientos',
-    subtitle: 'Descubre todos nuestros alojamientos y elige el que mas se adapte a tí.',
+    subtitle: 'Descubre todos nuestros alojamientos y elige el que más se adapte a ti.',
     altTitle: 'Descansa con nosotros',
     altDescription:
-      'Desde acogedores alojamientos entre viñedos hasta estancias con vistas al imponente castillo de Peñafiel, cada espacio en Finca Entreviñedos está diseñado y pensado para combinar comodidad y encanto.',
+      'Desde acogedoras casas a pie de cepa hasta estancias con vistas al imponente Castillo de Peñafiel, cada rincón en Finca Entreviñedos está diseñado para combinar calma, comodidad y encanto.',
     cta: 'Ver todos los alojamientos',
   },
   gallerySection: {
-    eyebrow: 'Galeria de fotos',
+    eyebrow: 'Galería de fotos',
     title: 'Descubre la finca',
     images: [
       '/media/1kXoRxeI0J7G0f7OHBh2MJtTe34.jpg',
@@ -69,14 +69,14 @@ export const HOME_CONTENT = {
     eyebrow: 'Servicios & Comodidades',
     title: 'Descubre el encanto de Finca Entreviñedos',
     description:
-      'Todas nuestras instalaciones están pensadas y diseñadas para el disfrute de tu estancia en pleno corazón de la Ribera del Duero',
+      'Todas nuestras instalaciones están pensadas y diseñadas para el disfrute de tu estancia en pleno corazón de la Ribera del Duero.',
     cta: 'Ver todo',
     items: [
       {
         id: 'piscina',
         title: 'La Piscina',
         description:
-          'Disfruta de nuestra piscina descubierta con las impresionantes vistas al castillo de Peñafiel. *Disponibilidad según temporada',
+          'Disfruta de nuestra piscina descubierta con las impresionantes vistas al Castillo de Peñafiel. *Disponibilidad según temporada.',
         image: '/media/1kzgCRMyVvCusLSPzBgmiAvV4o.webp',
       },
       {
@@ -95,13 +95,13 @@ export const HOME_CONTENT = {
       {
         id: 'vistas',
         title: 'Impresionantes vistas',
-        description: 'Disfruta del imponente castillo de Peñafiel desde nuestros alojamientos',
+        description: 'Disfruta del imponente Castillo de Peñafiel desde nuestros alojamientos.',
         image: '/media/UGoXkNQ0uW02p00CM37vdt4vc.jpeg',
       },
       {
         id: 'vinos-catas',
         title: 'Vinos y Catas',
-        description: 'Disfruta de nuestros vinos en un entorno idilico',
+        description: 'Disfruta de nuestros vinos en un entorno idílico.',
         image: '/media/OeikHNEGSmRZ8LCkNHnM04EWx0.jpeg',
       },
     ],
@@ -115,7 +115,7 @@ export const HOME_CONTENT = {
       {
         id: 'bodas',
         title: 'Celebra tu boda',
-        description: 'Celebra el dia mas especial de tu vida en Finca Entreviñedos y disfruta.',
+        description: 'Celebra el día más especial de tu vida en Finca Entreviñedos y disfruta.',
         ctaLabel: 'Consultar presupuesto y disponibilidad',
         image: '/media/a0POn2fWeb0onhHABBmqm8BN054.jpg',
         link: '/eventos',
@@ -142,7 +142,7 @@ export const HOME_CONTENT = {
         id: 'catering',
         title: 'Catering para tus eventos',
         description:
-          'Contamos con servicio de catering profesional para cualquier tipo de celebración',
+          'Contamos con servicio de catering profesional para cualquier tipo de celebración.',
         ctaLabel: 'Consultar condiciones con Finca Entreviñedos',
         image: '/media/76rm4z5Dl6mKodPumrQZNPRHY4.jpg',
         link: '/eventos#catering',
@@ -171,7 +171,7 @@ export const LA_FINCA_DATA = {
       id: 'barbacoas',
       title: 'Barbacoas',
       paragraphs: [
-        'Disponemos de áreas de barbacoa y merenderos integradas en el paisaje, ideales para compartir una comida al aire libre con familia o amigos. Son espacios amplios y cómodos donde disfrutar de un rato agradable en un entorno natural',
+        'Disponemos de áreas de barbacoa y merenderos integradas en el paisaje, ideales para compartir una comida al aire libre con familia o amigos. Son espacios amplios y cómodos donde disfrutar de un rato agradable en un entorno natural.',
       ],
       image: '/media/EmjftXZZPS1lClW3Xoi7XTIQQg.jpg',
     },
@@ -209,8 +209,8 @@ export const LA_FINCA_DATA = {
       image: '/media/TJGZZvLn5ev3UkjjnRWPLawSteo.jpg',
     },
   ] as EstateSpace[],
-  galleryTitle: 'Imagenes de Finca Entreviñedos',
-  gallerySubtitle: 'En esta galería podras conocer nuestra finca en profundidad',
+  galleryTitle: 'Imágenes de Finca Entreviñedos',
+  gallerySubtitle: 'En esta galería podrás conocer nuestra finca en profundidad.',
   galleryImages: [
     '/media/j4NdMvUzHXu4AMgfi5shZ4D8qVM.jpg',
     '/media/UVRsFuOnBKlJIsOjqBKldLqXd4.jpg',
@@ -240,14 +240,14 @@ export const EVENTS_DATA = {
       id: 'bodas',
       title: 'Bodas',
       description:
-        'Celebra tu boda rodeado de viñedos, en un entorno natural y elegante. Ceremonia, banquete y fiesta en un mismo lugar, con todo cuidado al detalle. Vive un día único entre naturaleza, vino y atardeceres inolvidables.',
+        'Celebra tu boda en un enclave privado único en la Ribera del Duero, frente al Castillo de Peñafiel. Ceremonia, banquete y fiesta en un mismo lugar, con todo cuidado al detalle entre naturaleza, buen vino y atardeceres inolvidables.',
       image: '/media/2Oh0NEx0setgoKKAPZRxHcYeW4.jpg',
     },
     {
       id: 'celebraciones',
       title: 'Fiestas y celebraciones',
       description:
-        'Cumpleaños, aniversarios o reuniones familiares: cualquier ocasión es especial en nuestra finca. Espacios interiores y exteriores, ambiente relajado y vistas entre viñedos para disfrutar y brindar.',
+        'Cumpleaños, aniversarios o reuniones familiares: cualquier ocasión es especial en nuestra finca. Espacios interiores y exteriores, ambiente relajado y vistas directas al paisaje de Peñafiel para disfrutar y brindar.',
       image: '/media/p45AgoXOUsy97RLLD9fzaC04M.jpg',
     },
     {
@@ -263,8 +263,8 @@ export const EVENTS_DATA = {
       image: '/media/76rm4z5Dl6mKodPumrQZNPRHY4.jpg',
     },
   ],
-  galleryTitle: 'Galeria de Eventos',
-  gallerySubtitle: 'Descubre los eventos celebrados en Finca Entreviñedos',
+  galleryTitle: 'Galería de Eventos',
+  gallerySubtitle: 'Descubre los eventos celebrados en Finca Entreviñedos.',
   galleryImages: [
     '/media/twueIzSpzDpCMv1WKEkON3w6Zyw.webp',
     '/media/RytQENLRzC33Eq7dLsPb4YuCqw.webp',
@@ -275,7 +275,7 @@ export const EVENTS_DATA = {
   ],
   servicesTitle: 'Servicios',
   servicesSubtitle:
-    'Todas nuestras instalaciones están pensadas y diseñadas para el disfrute de tu estancia en pleno corazón de la Ribera del Duero',
+    'Todas nuestras instalaciones están pensadas y diseñadas para el disfrute de tu estancia en pleno corazón de la Ribera del Duero.',
   cateringDetail: {
     title: 'Servicio de Catering',
     blocks: [
@@ -300,7 +300,7 @@ export const EVENTS_DATA = {
     eyebrow: 'Alquiler de bicicletas',
     title: 'Alquiler de Bicicletas',
     description:
-      'Alquila tu bicicleta y sumérgete en el paisaje de la Ribera del Duero. Te ofrecemos la libertad total para explorar los viñedos, castillos y rutas de Peñafiel a tu propio ritmo. Elige tu modelo y empieza a disfrutar.',
+      'Alquila tu bicicleta y sumérgete en el paisaje de la Ribera del Duero. Te ofrecemos libertad total para recorrer las sendas del Duero, el castillo y los caminos rurales de Peñafiel a tu propio ritmo. Elige tu modelo y empieza a disfrutar.',
     image: '/media/gJmuiJ3pWiiXeyfJ2ufe29uKnGM.jpg',
   },
   contactHeading: 'Contacta para tu evento',

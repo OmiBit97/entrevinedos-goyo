@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, MapPin, Phone, Users, X } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, MessageCircle, Phone, Users, X } from 'lucide-react';
 import { ACCOMMODATIONS } from '../../data/accommodations';
 import { SITE_METADATA } from '../../data/siteMetadata';
 import { OptimizedImage } from '../ui/OptimizedImage';
@@ -23,6 +23,16 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
       return guests >= 1 && guests <= acc.maxGuests;
     });
   }, [guests, zone]);
+
+  const buildBookingUrl = (baseRoute: string, slug?: string) => {
+    const params = new URLSearchParams();
+    if (slug) params.set('casa', slug);
+    if (checkIn) params.set('entrada', checkIn);
+    if (checkOut) params.set('salida', checkOut);
+    if (guests) params.set('huespedes', String(guests));
+    const qs = params.toString();
+    return qs ? `${baseRoute}?${qs}` : baseRoute;
+  };
 
   if (!isOpen) return null;
 
@@ -123,7 +133,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { id: 'all', label: 'Todas' },
-                  { id: 'finca', label: 'Finca Viñedos' },
+                  { id: 'finca', label: 'Entreviñedos' },
                   { id: 'muralla', label: 'La Muralla' },
                 ].map((opt) => (
                   <button
@@ -159,9 +169,14 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
                   aspectClassName="h-20 w-20 sm:w-24 shrink-0 rounded-lg"
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-editorial text-lg font-semibold text-[#1A1615]">
-                    {house.name}
-                  </h3>
+                  <div className="flex flex-wrap items-baseline justify-between gap-1.5">
+                    <h3 className="font-editorial text-lg font-semibold text-[#1A1615]">
+                      {house.name}
+                    </h3>
+                    <span className="font-technical text-[10px] font-semibold text-[#4A1521]">
+                      Desde {house.startingPrice} €/noche
+                    </span>
+                  </div>
                   <p className="font-technical text-[11px] text-[#9A7B56]">
                     {house.areaLabel} · {house.capacityLabel} · {house.roomsLabel}
                   </p>
@@ -174,7 +189,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
                       Ver ficha
                     </Link>
                     <Link
-                      to={`${house.bookingRoute}?casa=${house.slug}`}
+                      to={buildBookingUrl(house.bookingRoute, house.slug)}
                       onClick={onClose}
                       className="inline-flex items-center gap-1 rounded-full bg-[#4A1521] px-3 py-1.5 text-[11px] font-medium text-[#F6F3EE] hover:bg-[#631D2C]"
                     >
@@ -192,7 +207,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
         <div className="border-t border-[#D8CFC2] bg-[#EAE3D9]/70 p-4 sm:p-6 space-y-3">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <Link
-              to="/reserva-finca"
+              to={buildBookingUrl('/reserva-finca')}
               onClick={onClose}
               className="flex items-center justify-center gap-2 rounded-full bg-[#4A1521] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
             >
@@ -200,7 +215,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
-              to="/reserva-muralla"
+              to={buildBookingUrl('/reserva-muralla')}
               onClick={onClose}
               className="flex items-center justify-center gap-2 rounded-full border border-[#1A1615] bg-[#F6F3EE] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1615] transition hover:bg-[#1A1615] hover:text-[#F6F3EE]"
             >
@@ -208,16 +223,24 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <a
-            href={`tel:${SITE_METADATA.contact.primaryPhone}`}
-            className="flex flex-wrap items-center justify-center gap-2 text-center text-xs text-[#5C5349] hover:text-[#4A1521]"
-          >
-            <Phone className="h-3.5 w-3.5 shrink-0" />
-            <span>
-              Atención directa: {SITE_METADATA.contact.primaryPhoneFormatted} |{' '}
-              {SITE_METADATA.contact.secondaryPhoneFormatted}
-            </span>
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-[#5C5349]">
+            <a
+              href={`tel:${SITE_METADATA.contact.primaryPhone}`}
+              className="inline-flex items-center gap-1.5 hover:text-[#4A1521]"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0" />
+              <span>{SITE_METADATA.contact.primaryPhoneFormatted}</span>
+            </a>
+            <a
+              href={`https://wa.me/${SITE_METADATA.contact.whatsappNumber}?text=${encodeURIComponent(`Hola Finca Entreviñedos, consulto disponibilidad para ${guests} personas${checkIn ? ` del ${checkIn} al ${checkOut || '...'}` : ''}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#4A1521] hover:underline"
+            >
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+              <span>WhatsApp directo</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

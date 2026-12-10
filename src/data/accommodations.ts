@@ -9,6 +9,8 @@ export interface Accommodation {
   shortDescription: string;
   location: 'finca' | 'muralla';
   locationLabel: string;
+  startingPrice: number;
+  startingPriceLabel: string;
   areaSqm: number;
   areaLabel: string;
   bedsLabel: string;
@@ -62,9 +64,9 @@ export const ALOJAMIENTOS_PAGE_COPY = {
     '/media/DpXHyZgJ905Zcp8xse7K7wsqc.webp',
   ],
   introParagraphs: [
-    'En Finca Entreviñedos disponemos de un conjunto de 9 estancias que originalmente se han creado para su descanso y para que nuestros huéspedes puedan tener una toma de contacto con el campo y la vid tan típica de Peñafiel, en la Ribera del Duero.',
-    'Asimismo, disponemos de 2 alojamientos en pleno casco histórico de Peñafiel llamados Muralla I y Muralla II, con capacidad total para 16 personas.',
-    'Los alojamientos cuentan con una localización entre viñedos con vistas al imponente castillo de Peñefiel. Las estancias disponen de zonas comunes de piscina, en temporada de verano, barbacoas y zona de juego.',
+    'En Finca Entreviñedos disponemos de un conjunto de 8 estancias en nuestra propia finca, concebidas para el descanso tranquilo y el contacto directo con la cultura del vino y la tierra de Peñafiel, en pleno corazón de la Ribera del Duero.',
+    'Asimismo, completamos la colección con 2 amplios alojamientos en pleno casco histórico de Peñafiel —La Muralla I y La Muralla II—, alcanzando un total de 10 casas rurales y una capacidad conjunta en el centro histórico de hasta 16 personas.',
+    'Las casas de la finca gozan de un enclave natural privilegiado con vistas abiertas al imponente Castillo de Peñafiel, piscina exterior en temporada de verano, jardines, merenderos con barbacoa y zona infantil.',
   ],
   reserveFincaLabel: 'Reserva en la Finca',
   reserveMurallaLabel: 'Reserva en La Muralla',
@@ -85,10 +87,12 @@ export const ACCOMMODATIONS: Accommodation[] = [
     shortDescription:
       'Casa Malbec: alojamiento para 4-6 personas con dos habitaciones, cocina americana totalmente equipada, salón con TV y baño privado.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 175,
+    startingPriceLabel: 'Desde 175 € / noche',
     areaSqm: 60,
-    areaLabel: '60m²',
-    bedsLabel: 'x1 Cama de Matrimonio | x2 Individuales',
+    areaLabel: '60 m²',
+    bedsLabel: 'x1 Cama Matrimonio | x2 Individuales',
     capacityLabel: '4 a 6 Personas',
     minGuests: 4,
     maxGuests: 6,
@@ -124,10 +128,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con la casa Merlot con mesas y sillas, jardín, terraza, columpios y vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento cuenta con parking exterior gratuito, zona de barbacoa compartida con la casa Merlot con mesas y sillas, jardín, porche, columpios y vistas abiertas a las cepas y al Castillo de Peñafiel. La piscina exterior, disponible en temporada estival, es de uso compartido para los huéspedes de la finca.',
       ],
       includedServices: [
-        'Se ofrece WIFI gratuito y barbacoa de uso compartido con Merlot. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Se ofrece WIFI gratuito, ropa de cama, toallas, menaje completo y acceso a barbacoa exterior compartida con Merlot.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -159,7 +163,9 @@ export const ACCOMMODATIONS: Accommodation[] = [
     shortDescription:
       'Casa Merlot: alojamiento para 4-6 personas con dos habitaciones, cocina equipada, salón con TV y baño completo.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 175,
+    startingPriceLabel: 'Desde 175 € / noche',
     areaSqm: 60,
     areaLabel: '60 m²',
     bedsLabel: 'x1 Cama Matrimonio | x2 Individuales',
@@ -201,10 +207,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con la casa Malbec con mesas y sillas, jardín, terraza, columpios y vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con la casa Malbec con mesas y sillas, jardín, terraza, zona infantil y panorámica directa de la fortaleza de Peñafiel. La piscina exterior de temporada es de uso compartido para toda la finca.',
       ],
       includedServices: [
-        'Se ofrece WIFI gratuito y barbacoa de uso compartido con Malbec. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Se ofrece WIFI gratuito, lencería completa y barbacoa exterior compartida con Malbec. La estancia está equipada para garantizar una experiencia cómoda y completa.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -234,9 +240,11 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'bodegas-marcos',
     name: '3. Bodegas Marcos',
     shortDescription:
-      'Casa Bodegas Marcos: alojamiento para 6-8 personas con tres habitaciones, cocina equipada, salón con TV y dos baños completos.',
+      'Casa Bodegas Marcos: alojamiento principal en la finca para 6-8 personas con tres habitaciones, cocina equipada, salón con TV y dos baños completos.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 240,
+    startingPriceLabel: 'Desde 240 € / noche',
     areaSqm: 95,
     areaLabel: '95 m²',
     bedsLabel: 'x2 Camas Matrimonio | x2 Individuales',
@@ -247,7 +255,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: false,
     hasDishwasher: true,
     bathroomsCount: 2,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/R7nhY68ntsW3gfKwtNj1bFDlfQM.webp',
@@ -282,10 +290,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavavajillas, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento dispone de parking exterior gratuito, acceso a los merenderos con barbacoa de la finca, amplias zonas ajardinadas, columpios y vistas despejadas al paisaje de la Ribera y al Castillo de Peñafiel. La piscina exterior está disponible en temporada de verano.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, lavavajillas, ropa de cama, toallas y acceso a las áreas de barbacoa y piscina de temporada de la finca.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -316,12 +324,14 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'tempranillo',
     name: '4. Tempranillo',
     shortDescription:
-      'Casa Tempranillo: alojamiento para 4-6 personas con dos habitaciones, cocina equipada, salón con sofá-cama y dos baños completos.',
+      'Casa Tempranillo: alojamiento para 4-6 personas con dos habitaciones, cocina equipada, salón con sofá cama y dos baños completos.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 195,
+    startingPriceLabel: 'Desde 195 € / noche',
     areaSqm: 70,
     areaLabel: '70 m²',
-    bedsLabel: 'x1 Matrimonio | x2 Individuales',
+    bedsLabel: 'x1 Cama Matrimonio | x2 Individuales',
     capacityLabel: '4 a 6 Personas',
     minGuests: 4,
     maxGuests: 6,
@@ -329,7 +339,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: false,
     hasDishwasher: true,
     bathroomsCount: 2,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/fMSXekPSapH8BlQk1GksdUKGY.webp',
@@ -360,10 +370,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora, campana extractora y lavavajillas.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento cuenta con parking exterior gratuito, merendero exterior con barbacoa compartida, jardín, terraza, columpios y bellas vistas a la finca y al Castillo de Peñafiel. La piscina exterior de temporada es de uso compartido.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, dos baños completos, lavavajillas, menaje y acceso a piscina de temporada y merenderos con barbacoa.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -394,9 +404,11 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'verdejo',
     name: '5. Verdejo',
     shortDescription:
-      'Casa Verdejo: apartamento diáfano para 2-4 personas con una habitación doble, cocina equipada, salón con TV y baño completo.',
+      'Casa Verdejo: estudio diáfano adaptado PMR para 2-4 personas con dos camas individuales, cocina equipada, salón con TV y baño accesible.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 130,
+    startingPriceLabel: 'Desde 130 € / noche',
     areaSqm: 40,
     areaLabel: '40 m²',
     bedsLabel: 'x2 Camas Individuales',
@@ -407,7 +419,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: true,
     hasDishwasher: false,
     bathroomsCount: 1,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/vnYchDI1tOqK4SB437SnQ91XTw.webp',
@@ -435,10 +447,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento dispone de acceso cómodo sin barreras, parking exterior gratuito, zona de barbacoa compartida con mesas y sillas, jardín, columpios y vistas abiertas al Castillo de Peñafiel. Piscina exterior compartida en temporada de verano.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, accesibilidad PMR integral, lencería completa y acceso a piscina de temporada y merenderos.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -469,12 +481,14 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'garnacha',
     name: '6. Garnacha',
     shortDescription:
-      'Casa Garnacha: apartamento diafano para 2-4 personas con una cama de matrimonio, cocina equipada, salón con TV y baño completo.',
+      'Casa Garnacha: apartamento diáfano para 2-4 personas con cama de matrimonio, cocina equipada, salón con TV y baño completo.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 130,
+    startingPriceLabel: 'Desde 130 € / noche',
     areaSqm: 30,
     areaLabel: '30 m²',
-    bedsLabel: 'x1 Cama de Matrimonio',
+    bedsLabel: 'x1 Cama Matrimonio',
     capacityLabel: '2 a 4 Personas',
     minGuests: 2,
     maxGuests: 4,
@@ -482,7 +496,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: false,
     hasDishwasher: false,
     bathroomsCount: 1,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/98FLXBjj9BJtuK2zP1kFyjHZqRk.webp',
@@ -509,10 +523,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento dispone de parking exterior gratuito, merenderos con barbacoa compartida, jardín, terraza, columpios y vistas serenas al entorno rural y al Castillo de Peñafiel. Piscina exterior compartida en temporada estival.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, ropa de cama, toallas, cocina equipada y acceso a piscina de temporada y zona de barbacoas.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -544,10 +558,12 @@ export const ACCOMMODATIONS: Accommodation[] = [
     shortDescription:
       'Casa Cabernet Sauvignon: alojamiento para 4-6 personas con dos habitaciones, cocina equipada, salón con TV y dos baños completos.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 175,
+    startingPriceLabel: 'Desde 175 € / noche',
     areaSqm: 60,
     areaLabel: '60 m²',
-    bedsLabel: 'x1 Matrimonio | x2 Individuales',
+    bedsLabel: 'x1 Cama Matrimonio | x2 Individuales',
     capacityLabel: '4 a 6 Personas',
     minGuests: 4,
     maxGuests: 6,
@@ -555,7 +571,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: false,
     hasDishwasher: true,
     bathroomsCount: 2,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/7Egmi5AcRtkR92lu6rFDotSeVhw.webp',
@@ -579,17 +595,17 @@ export const ACCOMMODATIONS: Accommodation[] = [
     ],
     sections: {
       capacityAndDistribution: [
-        'Cavernet Sauvignon cuenta con una capacidad para 4 a 6 personas. Dispone de dos habitaciones: una habitación con cama de matrimonio de 1,35 y una habitación doble con dos camas individuales de 90. En el salón se incluye sofá cama, televisión y calefacción para asegurar confort durante toda la estancia.',
+        'Cabernet Sauvignon cuenta con una capacidad para 4 a 6 personas. Dispone de dos habitaciones: una habitación con cama de matrimonio de 1,35 y una habitación doble con dos camas individuales de 90. En el salón se incluye sofá cama, televisión y calefacción para asegurar confort durante toda la estancia.',
         'Dispone de dos cuartos de baño, uno de ellos en suite. Ambos disponen de secador de pelo, artículos de aseo gratuitos, toallas y ropa de cama.',
       ],
       kitchenAndInterior: [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora, campana extractora y lavavajillas.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento cuenta con parking exterior gratuito, zona de barbacoa compartida con mesas y sillas, jardín, terraza, columpios y panorámica directa al Castillo de Peñafiel. La piscina exterior de temporada es de uso compartido.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, dos baños completos, lavavajillas, lencería y acceso a piscina de temporada y merenderos.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -620,9 +636,11 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'albillo',
     name: '8. Albillo',
     shortDescription:
-      'Casa Albillo: apartemento diáfano para 2-4 personas con una cama de matrimonio, cocina equipada, salón con TV y baño completo.',
+      'Casa Albillo: apartamento diáfano para 2-4 personas con cama de matrimonio, cocina equipada, salón con TV y baño completo.',
     location: 'finca',
-    locationLabel: 'Finca entre Viñedos · Peñafiel',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 135,
+    startingPriceLabel: 'Desde 135 € / noche',
     areaSqm: 30,
     areaLabel: '30 m²',
     bedsLabel: 'x1 Cama Matrimonio',
@@ -633,7 +651,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     isPmrAdapted: false,
     hasDishwasher: false,
     bathroomsCount: 1,
-    hasPrivateBarbecue: true,
+    hasPrivateBarbecue: false,
     hasPoolAccess: true,
     bookingRoute: '/reserva-finca',
     heroImage: '/media/ZmmcVbqhjEpxR8nn3loOGjlSs2U.webp',
@@ -661,10 +679,10 @@ export const ACCOMMODATIONS: Accommodation[] = [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora y campana extractora.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso compartido con mesas y sillas, jardín, terraza, columpios, vistas a los viñedos y al castillo de Peñafiel. La piscina, disponible en temporada, es de uso compartido con el resto de alojamientos.',
+        'El alojamiento dispone de parking exterior gratuito, merenderos con barbacoa compartida, jardín, terraza, columpios y luminosas vistas a la finca y a la fortaleza de Peñafiel. Piscina exterior compartida en temporada de verano.',
       ],
       includedServices: [
-        'En todas las casas se ofrece WIFI gratuito y barbacoa de uso privado. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, lencería completa, menaje de cocina y acceso a piscina de temporada y zona de barbacoas.',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
@@ -694,12 +712,14 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'la-muralla-i',
     name: 'La Muralla I',
     shortDescription:
-      'Casa Muralla I: alojamiento para 6-8 personas con tres habitaciones, cocina equipada, salón con TV y dos baños completos (1 en suite).',
+      'Casa Muralla I: alojamiento en el casco histórico de Peñafiel para 6-8 personas con tres habitaciones, cocina equipada, salón con TV y dos baños completos (1 en suite).',
     location: 'muralla',
     locationLabel: 'Casco Histórico · Peñafiel',
+    startingPrice: 225,
+    startingPriceLabel: 'Desde 225 € / noche',
     areaSqm: 80,
     areaLabel: '80 m²',
-    bedsLabel: 'x2 Matrimonio | x2 Individuales',
+    bedsLabel: 'x2 Camas Matrimonio | x2 Individuales',
     capacityLabel: '6 a 8 Personas',
     minGuests: 6,
     maxGuests: 8,
@@ -730,21 +750,27 @@ export const ACCOMMODATIONS: Accommodation[] = [
     ],
     sections: {
       capacityAndDistribution: [
-        'La Muralla I cuenta con una capacidad para 6 a 8 personas. Dispone de tres habitaciones: dos habitaciones tienen cama de matrimonio de 1,35 y la otra habitación es doble con dos camas individuales de 90. En el salón se incluye sofá cama, televisión y calefacción para asegurar confort durante toda la estancia.',
-        'Los dos cuartos de baño disponen de secador de pelo, artículos de aseo gratuitos, toallas y ropa de cama.',
+        'La Muralla I cuenta con una capacidad para 6 a 8 personas en pleno casco histórico de Peñafiel (junto a La Muralla II permite alojar grupos de hasta 16 personas). Dispone de tres habitaciones: dos habitaciones con cama de matrimonio de 1,35 y una habitación doble con dos camas individuales de 90. En el salón se incluye sofá cama, televisión y calefacción.',
+        'Los dos cuartos de baño (uno en suite) disponen de secador de pelo, artículos de aseo gratuitos, toallas y ropa de cama.',
       ],
       kitchenAndInterior: [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora, campana extractora y lavavajillas.',
       ],
-      exteriorsAndCommonAreas: ['El alojamiento cuenta con parking exterior gratuito.'],
+      exteriorsAndCommonAreas: [
+        'Ubicada en el centro histórico de Peñafiel, a pocos minutos a pie de la Plaza del Coso y de la subida al Castillo, con zona de aparcamiento exterior gratuito. (No incluye acceso a la piscina de Finca Entreviñedos).',
+      ],
+      includedServices: [
+        'Conexión WIFI gratuita, lavavajillas, ropa de cama, toallas y equipamiento completo para grupos y familias.',
+      ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
         'Sofá Cama disponible bajo petición y con suplemento.',
         'Niños menores de 2 años se alojan gratis.',
-        'Nota: El alojamiento Verdejo está totalmente adaptado para personas con movilidad reducida (PMR).',
+        'Nota: El alojamiento Verdejo (en la finca) está totalmente adaptado para personas con movilidad reducida (PMR).',
       ],
     },
     amenities: [
+      { label: 'WIFI Gratuito', iconUrl: AMENITY_ICONS.wifi },
       { label: 'x2 Camas Matrimonio | x2 Individuales', iconUrl: AMENITY_ICONS.beds },
       { label: 'x2 Baños (1 en suite)', iconUrl: AMENITY_ICONS.bath },
       { label: 'Sofá Cama', iconUrl: AMENITY_ICONS.sofaBed },
@@ -763,9 +789,11 @@ export const ACCOMMODATIONS: Accommodation[] = [
     slug: 'la-muralla-ii',
     name: 'La Muralla II',
     shortDescription:
-      'Casa Muralla II: alojamiento para 6-8 personas con tres habitaciones, cocina equipada, salón con TV y dos baños completos.',
+      'Casa Muralla II: amplio alojamiento en el casco histórico de Peñafiel para 6-8 personas con tres habitaciones, patio con barbacoa privada y dos baños completos.',
     location: 'muralla',
     locationLabel: 'Casco Histórico · Peñafiel',
+    startingPrice: 280,
+    startingPriceLabel: 'Desde 280 € / noche',
     areaSqm: 120,
     areaLabel: '120 m²',
     bedsLabel: 'x5 Camas Matrimonio',
@@ -805,26 +833,27 @@ export const ACCOMMODATIONS: Accommodation[] = [
     ],
     sections: {
       capacityAndDistribution: [
-        'La Muralla II cuenta con una capacidad para 6 a 8 personas. Dispone de tres habitaciones: una habitación tiene cama de matrimonio de 1,50 y las otras dos habitaciones tienen dos camas de matrimonio de 1,50. En el salón se incluye sofá cama, televisión y calefacción para asegurar confort durante toda la estancia.',
-        'Dispone de dos cuartos de baño. Ambos disponen de secador de pelo, artículos de aseo gratuitos, toallas y ropa de cama.',
+        'La Muralla II cuenta con 120 m² y capacidad para 6 a 8 personas en el casco histórico de Peñafiel (combinada con La Muralla I aloja hasta 16 personas). Dispone de tres habitaciones: una habitación con cama de matrimonio de 1,50 y dos habitaciones con dos camas de matrimonio de 1,50 cada una. En el salón se incluye sofá cama, televisión y calefacción.',
+        'Dispone de dos cuartos de baño completos con secador de pelo, artículos de aseo gratuitos, toallas y ropa de cama.',
       ],
       kitchenAndInterior: [
         'El alojamiento ofrece una cocina americana completamente equipada con menaje, lavadora, cafetera italiana, microondas, placa de inducción, frigorífico, tostadora, campana extractora y lavavajillas.',
       ],
       exteriorsAndCommonAreas: [
-        'El alojamiento cuenta con parking exterior gratuito, barbacoa de uso privado con mesas y sillas, terraza y patio.',
+        'El alojamiento cuenta con terraza y patio privado con barbacoa de uso exclusivo, mesas y sillas, además de zona de parking exterior gratuito en el casco histórico.',
       ],
       includedServices: [
-        'El alojamiento Muralla II cuenta con barbacoa de uso privado y piscina desmontable en temporada de verano. La estancia está equipada para garantizar una experiencia cómoda y completa.',
+        'Conexión WIFI gratuita, patio con barbacoa de uso privado y piscina desmontable propia en temporada estival (sin acceso a la piscina principal de Finca Entreviñedos).',
       ],
       conditionsAndSupplements: [
         'Mascotas permitidas con suplemento.',
         'Sofá Cama disponible bajo petición y con suplemento.',
         'Niños menores de 2 años se alojan gratis.',
-        'Nota: El alojamiento Verdejo está totalmente adaptado para personas con movilidad reducida (PMR).',
+        'Nota: El alojamiento Verdejo (en la finca) está totalmente adaptado para personas con movilidad reducida (PMR).',
       ],
     },
     amenities: [
+      { label: 'WIFI Gratuito', iconUrl: AMENITY_ICONS.wifi },
       { label: 'x5 Camas Matrimonio', iconUrl: AMENITY_ICONS.beds },
       { label: 'x2 Baños', iconUrl: AMENITY_ICONS.bath },
       { label: 'Sofá Cama', iconUrl: AMENITY_ICONS.sofaBed },

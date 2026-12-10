@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Compass, MapPin } from 'lucide-react';
 import { ALOJAMIENTOS_PAGE_COPY } from '../data/accommodations';
 import { OptimizedImage } from '../components/ui/OptimizedImage';
+import { VerifiedReviewsSection } from '../components/ui/VerifiedReviewsSection';
 import { AwwwardsAccommodationShowcase } from '../components/awwwards/AwwwardsAccommodationShowcase';
 
 export const AccommodationsPage: React.FC = () => {
@@ -51,9 +52,9 @@ export const AccommodationsPage: React.FC = () => {
             </div>
             <div className="min-w-0">
               <p className="font-technical text-[10px] uppercase tracking-widest text-[#C5A572]">
-                Canal
+                Tarifas
               </p>
-              <p className="font-editorial text-xl sm:text-2xl font-medium">Reserva Directa</p>
+              <p className="font-editorial text-xl sm:text-2xl font-medium">Desde 130 €/noche</p>
             </div>
           </div>
 
@@ -107,6 +108,32 @@ export const AccommodationsPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Guía rápida de los 2 enclaves para elegir sin dudas */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6">
+            <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#4A1521]">
+              Enclave 01 · Naturaleza &amp; Piscina
+            </span>
+            <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#1A1615]">
+              Finca Entreviñedos (8 Casas · 2 a 8 plazas)
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#5C5349]">
+              Casas 1 a 8 (Malbec, Merlot, Bodegas Marcos, Tempranillo, Verdejo PMR, Garnacha, Cabernet Sauvignon y Albillo). A 1,8 km del centro de Peñafiel, con vistas abiertas al Castillo, piscina exterior de temporada, jardines, columpios y merenderos con barbacoa.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6">
+            <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#9A7B56]">
+              Enclave 02 · Centro Urbano &amp; Grupos
+            </span>
+            <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#1A1615]">
+              Casco Histórico · La Muralla I y II (Hasta 16 plazas)
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#5C5349]">
+              Dos amplias casas de 3 habitaciones situadas en pleno centro histórico de Peñafiel, a pocos pasos de la Plaza del Coso. Ideales para familias numerosas o grupos de amigos (6–8 plazas cada una, o hasta 16 reservándolas juntas).
+            </p>
+          </div>
+        </div>
+
         {/* Cartografía Espacial 3D Dedicada */}
         <div className="mt-10 sm:mt-12 rounded-2xl border border-[#C5A572]/40 bg-[#141110] p-6 sm:p-8 text-[#F6F3EE] shadow-xl">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -132,10 +159,12 @@ export const AccommodationsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-14 pb-12">
+        <div className="mt-10 sm:mt-14 pb-8">
           <AwwwardsAccommodationShowcase />
         </div>
       </section>
+
+      <VerifiedReviewsSection />
     </main>
   );
 };
