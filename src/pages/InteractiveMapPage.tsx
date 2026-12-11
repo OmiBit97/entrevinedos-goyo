@@ -1,16 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {
   ArrowLeft,
   ArrowUpRight,
   BedDouble,
   CalendarCheck,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   Compass,
+  Copy,
   Layers,
   List,
   Maximize2,
@@ -21,7 +25,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   Sun,
-  Sunrise,
   Sunset,
   Users,
   Wine,
@@ -35,7 +38,7 @@ import { TASTINGS_DATA } from '../data/wineryAndTastings';
 import { OptimizedImage } from '../components/ui/OptimizedImage';
 
 type MapCategory = 'all' | 'finca' | 'muralla' | 'zonas';
-type AtmosphereId = 'amanecer' | 'mediodia' | 'atardecer' | 'noche';
+type AtmosphereId = 'dia' | 'atardecer' | 'noche';
 
 interface MapNode {
   id: string;
@@ -74,38 +77,21 @@ interface AtmospherePreset {
 }
 
 const ATMOSPHERES: Record<AtmosphereId, AtmospherePreset> = {
-  amanecer: {
-    id: 'amanecer',
-    label: 'Amanecer',
-    skyHex: 0x2a1f24,
-    fogHex: 0x2d2126,
-    fogDensity: 0.036,
-    ambientHex: 0xf7dfd4,
-    ambientIntensity: 0.85,
-    sunHex: 0xf4a27e,
-    sunIntensity: 1.9,
-    sunPos: [9, 4.5, -5],
-    rimHex: 0xc5a572,
-    rimIntensity: 1.5,
-    groundHex: 0x241c18,
-    windowGlowIntensity: 0.65,
-    poolHex: 0x3b7b8c,
-  },
-  mediodia: {
-    id: 'mediodia',
-    label: 'Mediodía',
-    skyHex: 0x23262b,
-    fogHex: 0x22252a,
-    fogDensity: 0.026,
-    ambientHex: 0xf6f3ee,
-    ambientIntensity: 1.15,
-    sunHex: 0xfff3dc,
-    sunIntensity: 2.3,
-    sunPos: [2, 12, 5],
+  dia: {
+    id: 'dia',
+    label: 'Día',
+    skyHex: 0x262a30,
+    fogHex: 0x25292f,
+    fogDensity: 0.024,
+    ambientHex: 0xf8f5ef,
+    ambientIntensity: 1.25,
+    sunHex: 0xfff8eb,
+    sunIntensity: 2.55,
+    sunPos: [0, 22, 0.35],
     rimHex: 0xc5a572,
     rimIntensity: 0.9,
-    groundHex: 0x27231e,
-    windowGlowIntensity: 0.2,
+    groundHex: 0x2a2520,
+    windowGlowIntensity: 0.08,
     poolHex: 0x2a95b3,
   },
   atardecer: {
@@ -115,10 +101,10 @@ const ATMOSPHERES: Record<AtmosphereId, AtmospherePreset> = {
     fogHex: 0x171211,
     fogDensity: 0.038,
     ambientHex: 0xf5e5d3,
-    ambientIntensity: 0.72,
+    ambientIntensity: 1.7,
     sunHex: 0xd9a15b,
-    sunIntensity: 2.1,
-    sunPos: [-9, 4.2, 5],
+    sunIntensity: 5.1,
+    sunPos: [14.86, 10.97, 9.02],
     rimHex: 0x8c233a,
     rimIntensity: 2.4,
     groundHex: 0x1f1916,
@@ -161,11 +147,55 @@ const ACCOMMODATION_LAYOUT: Record<
 };
 
 const ATMOSPHERE_ICONS: Record<AtmosphereId, React.ReactNode> = {
-  amanecer: <Sunrise className="h-3.5 w-3.5" />,
-  mediodia: <Sun className="h-3.5 w-3.5" />,
+  dia: <Sun className="h-3.5 w-3.5" />,
   atardecer: <Sunset className="h-3.5 w-3.5" />,
   noche: <Moon className="h-3.5 w-3.5" />,
 };
+
+interface SunControlValues {
+  intensity: number;
+  azimuthDeg: number;
+  elevationDeg: number;
+  ambientIntensity: number;
+}
+
+const DEFAULT_SUN_CONTROLS: Record<AtmosphereId, SunControlValues> = {
+  dia: {
+    intensity: 2.55,
+    azimuthDeg: 0,
+    elevationDeg: 90,
+    ambientIntensity: 1.25,
+  },
+  atardecer: {
+    intensity: 5.1,
+    azimuthDeg: 60,
+    elevationDeg: 29,
+    ambientIntensity: 1.7,
+  },
+  noche: {
+    intensity: 1.25,
+    azimuthDeg: 215,
+    elevationDeg: 49,
+    ambientIntensity: 0.75,
+  },
+};
+
+const SUN_TARGET_POINT: [number, number, number] = [-1.8, 0.3, -0.6];
+
+function computeSunWorldPosition(
+  azimuthDeg: number,
+  elevationDeg: number,
+  distance = 22,
+): [number, number, number] {
+  const safeElevRad = THREE.MathUtils.degToRad(THREE.MathUtils.clamp(elevationDeg, 2, 89.4));
+  const azimRad = THREE.MathUtils.degToRad(azimuthDeg);
+  const horiz = distance * Math.cos(safeElevRad);
+  return [
+    SUN_TARGET_POINT[0] + horiz * Math.sin(azimRad),
+    SUN_TARGET_POINT[1] + distance * Math.sin(safeElevRad),
+    SUN_TARGET_POINT[2] + horiz * Math.cos(azimRad),
+  ];
+}
 
 export const InteractiveMapPage: React.FC = () => {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -180,8 +210,25 @@ export const InteractiveMapPage: React.FC = () => {
   );
   const [drawerListOpen, setDrawerListOpen] = useState(false);
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
+  const [sunEditorOpen, setSunEditorOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
+  const [sunControlsByMode, setSunControlsByMode] = useState<Record<AtmosphereId, SunControlValues>>(
+    () => ({
+      dia: { ...DEFAULT_SUN_CONTROLS.dia },
+      atardecer: { ...DEFAULT_SUN_CONTROLS.atardecer },
+      noche: { ...DEFAULT_SUN_CONTROLS.noche },
+    }),
+  );
+  const [sunCopied, setSunCopied] = useState(false);
   const [glSupported, setGlSupported] = useState(true);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [glbLoadedInfo, setGlbLoadedInfo] = useState<{
+    loaded: boolean;
+    windowCount: number;
+  }>({ loaded: false, windowCount: 0 });
+  const atmosphereRef = useRef<AtmosphereId>(atmosphere);
+  atmosphereRef.current = atmosphere;
 
   // Construimos las 14 ubicaciones reales a partir de nuestros datos verificados
   const nodes: MapNode[] = useMemo(() => {
@@ -347,10 +394,10 @@ export const InteractiveMapPage: React.FC = () => {
     scene: THREE.Scene;
     ambient: THREE.AmbientLight;
     sun: THREE.DirectionalLight;
-    rim: THREE.PointLight;
     groundMat: THREE.MeshStandardMaterial;
     poolMat: THREE.MeshStandardMaterial;
     windowMats: THREE.MeshStandardMaterial[];
+    cristalVentanaMats: THREE.MeshStandardMaterial[];
   } | null>(null);
 
   // Enfocar cámara hacia un nodo concreto
@@ -404,7 +451,7 @@ export const InteractiveMapPage: React.FC = () => {
 
   const adjustZoom = (delta: number) => {
     const o = orbitRef.current;
-    o.targetRadius = THREE.MathUtils.clamp(o.targetRadius + delta, 3.8, 17.5);
+    o.targetRadius = THREE.MathUtils.clamp(o.targetRadius + delta, 1.5, 17.5);
   };
 
   const stepTour = (dir: 1 | -1) => {
@@ -444,20 +491,72 @@ export const InteractiveMapPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category]);
 
-  // Aplicar atmósfera dinámica cuando el usuario cambia entre Amanecer/Mediodía/Atardecer/Noche
+  const applyCristalVentanaAtmosphere = (
+    mats: THREE.MeshStandardMaterial[],
+    atm: AtmosphereId,
+  ) => {
+    const isNight = atm === 'noche';
+    const isDusk = atm === 'atardecer';
+
+    const baseHex = isNight ? 0xffe6b3 : isDusk ? 0xffd596 : 0x1e2730;
+    const glowHex = isNight ? 0xffb84d : isDusk ? 0xffa83e : 0x24180e;
+    const glowIntensity = isNight ? 3.8 : isDusk ? 1.7 : 0.04;
+
+    for (const mat of mats) {
+      if (!mat.map) {
+        mat.color.setHex(baseHex);
+      }
+      mat.emissive.setHex(glowHex);
+      mat.emissiveIntensity = glowIntensity;
+      mat.roughness = isNight ? 0.16 : 0.08;
+      mat.metalness = isNight ? 0.05 : 0.42;
+      mat.needsUpdate = true;
+    }
+  };
+
+  const currentSun = sunControlsByMode[atmosphere];
+
+  const updateCurrentSun = (patch: Partial<SunControlValues>) => {
+    setSunControlsByMode((prev) => ({
+      ...prev,
+      [atmosphere]: {
+        ...prev[atmosphere],
+        ...patch,
+      },
+    }));
+  };
+
+  const resetCurrentSun = () => {
+    setSunControlsByMode((prev) => ({
+      ...prev,
+      [atmosphere]: { ...DEFAULT_SUN_CONTROLS[atmosphere] },
+    }));
+  };
+
+  const copyCurrentSunValues = () => {
+    const label = ATMOSPHERES[atmosphere].label;
+    const summary = `${label} -> Intensidad Sol: ${currentSun.intensity.toFixed(2)} | Perspectiva: ${Math.round(currentSun.azimuthDeg)}° | Elevación: ${Math.round(currentSun.elevationDeg)}° | Luz Ambiental: ${currentSun.ambientIntensity.toFixed(2)}`;
+    navigator.clipboard?.writeText(summary).catch(() => {});
+    setSunCopied(true);
+    window.setTimeout(() => setSunCopied(false), 1800);
+  };
+
+  // Aplicar atmósfera dinámica y controles en tiempo real del sol
   useEffect(() => {
     const ctrl = sceneControllersRef.current;
     if (!ctrl) return;
     const preset = ATMOSPHERES[atmosphere];
+    const sunCfg = sunControlsByMode[atmosphere];
+    const computedPos = computeSunWorldPosition(sunCfg.azimuthDeg, sunCfg.elevationDeg);
+
     ctrl.scene.background = new THREE.Color(preset.skyHex);
     ctrl.scene.fog = new THREE.FogExp2(preset.fogHex, preset.fogDensity);
     ctrl.ambient.color.setHex(preset.ambientHex);
-    ctrl.ambient.intensity = preset.ambientIntensity;
+    ctrl.ambient.intensity = sunCfg.ambientIntensity;
     ctrl.sun.color.setHex(preset.sunHex);
-    ctrl.sun.intensity = preset.sunIntensity;
-    ctrl.sun.position.set(...preset.sunPos);
-    ctrl.rim.color.setHex(preset.rimHex);
-    ctrl.rim.intensity = preset.rimIntensity;
+    ctrl.sun.intensity = sunCfg.intensity;
+    ctrl.sun.position.set(...computedPos);
+    ctrl.sun.target.updateMatrixWorld();
     ctrl.groundMat.color.setHex(preset.groundHex);
     ctrl.poolMat.color.setHex(preset.poolHex);
     ctrl.poolMat.emissive.setHex(preset.poolHex);
@@ -465,7 +564,8 @@ export const InteractiveMapPage: React.FC = () => {
     for (const mat of ctrl.windowMats) {
       mat.emissiveIntensity = preset.windowGlowIntensity;
     }
-  }, [atmosphere]);
+    applyCristalVentanaAtmosphere(ctrl.cristalVentanaMats, atmosphere);
+  }, [atmosphere, sunControlsByMode]);
 
   // Inicialización de escena Three.js interactiva y proyección 3D->2D de marcadores
   useEffect(() => {
@@ -498,19 +598,29 @@ export const InteractiveMapPage: React.FC = () => {
     renderer.setSize(initialW, initialH);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     // Iluminación del Terroir
-    const ambient = new THREE.AmbientLight(preset.ambientHex, preset.ambientIntensity);
+    const initSunCfg = sunControlsByMode[atmosphere];
+    const ambient = new THREE.AmbientLight(preset.ambientHex, initSunCfg.ambientIntensity);
     scene.add(ambient);
 
-    const sun = new THREE.DirectionalLight(preset.sunHex, preset.sunIntensity);
-    sun.position.set(...preset.sunPos);
+    const sun = new THREE.DirectionalLight(preset.sunHex, initSunCfg.intensity);
+    sun.position.set(...computeSunWorldPosition(initSunCfg.azimuthDeg, initSunCfg.elevationDeg));
+    sun.target.position.set(...SUN_TARGET_POINT);
+    scene.add(sun.target);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 0.5;
+    sun.shadow.camera.far = 44;
+    sun.shadow.camera.left = -9;
+    sun.shadow.camera.right = 9;
+    sun.shadow.camera.top = 9;
+    sun.shadow.camera.bottom = -9;
+    sun.shadow.bias = -0.0006;
     scene.add(sun);
-
-    const rim = new THREE.PointLight(preset.rimHex, preset.rimIntensity, 18);
-    rim.position.set(1.5, 2.2, -3.5);
-    scene.add(rim);
 
     // Base Topográfica Ribera del Duero
     const groundGeo = new THREE.PlaneGeometry(34, 28, 72, 60);
@@ -532,6 +642,7 @@ export const InteractiveMapPage: React.FC = () => {
     });
     const groundMesh = new THREE.Mesh(groundGeo, groundMat);
     groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.receiveShadow = true;
     scene.add(groundMesh);
 
     // Curvas topográficas sutiles en dorado
@@ -641,11 +752,17 @@ export const InteractiveMapPage: React.FC = () => {
         water.position.y = 0.01;
         grp.add(deck, water);
       } else {
+        const placeholderGroup = new THREE.Group();
+        placeholderGroup.name = 'placeholder-arch';
+
         const body = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), wallMat);
         body.position.y = bh / 2 - 0.12;
+        body.castShadow = true;
+        body.receiveShadow = true;
         const roofMat = new THREE.MeshStandardMaterial({ color: node.roofColor, roughness: 0.5 });
         const roof = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.08, 0.09, bd + 0.08), roofMat);
         roof.position.y = bh - 0.09;
+        roof.castShadow = true;
 
         const wMat = new THREE.MeshStandardMaterial({
           color: 0xffd79b,
@@ -657,7 +774,8 @@ export const InteractiveMapPage: React.FC = () => {
         const winBand = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.62, bh * 0.28, bd + 0.025), wMat);
         winBand.position.y = bh * 0.42 - 0.1;
 
-        grp.add(body, roof, winBand);
+        placeholderGroup.add(body, roof, winBand);
+        grp.add(placeholderGroup);
       }
 
       // Halo circular en suelo para resaltar el nodo activo
@@ -679,15 +797,203 @@ export const InteractiveMapPage: React.FC = () => {
       nodeMeshes.set(node.id, grp);
     });
 
+    const cristalVentanaMats: THREE.MeshStandardMaterial[] = [];
+
     sceneControllersRef.current = {
       scene,
       ambient,
       sun,
-      rim,
       groundMat,
       poolMat,
       windowMats,
+      cristalVentanaMats,
     };
+
+    // Carga automática de /models/casa.glb (prueba de 3 casas juntas con material/textura CristalVentana)
+    let isDisposed = false;
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const CRISTAL_VENTANA_REGEX = /cristal[\s_-]*ventana|ventana[\s_-]*cristal|cristalventana/i;
+
+    const getTerrainElevation = (wx: number, wz: number) => {
+      const planeY = -wz;
+      const hillRidge = Math.max(0, -planeY - 1.2) * 0.24;
+      const castleMound = Math.exp(-((wx - 1.2) ** 2 + (planeY - 4.3) ** 2) * 0.22) * 1.45;
+      const undulation = Math.sin(wx * 0.42) * 0.14 + Math.cos(planeY * 0.36) * 0.11;
+      return hillRidge * 0.3 + castleMound + undulation;
+    };
+
+    fetch('/models/casa.glb', { method: 'HEAD' })
+      .then((res) => {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || ct.includes('text/html')) return;
+
+        gltfLoader.load(
+          '/models/casa.glb',
+          (gltf) => {
+            if (isDisposed) return;
+
+            const modelRoot = gltf.scene;
+            const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+            const matchedWindowSet = new Set<THREE.MeshStandardMaterial>();
+
+            // Normalizamos escala y apoyamos la base exactamente sobre la cota de la finca
+            const rawBox = new THREE.Box3().setFromObject(modelRoot);
+            const rawSize = new THREE.Vector3();
+            const rawCenter = new THREE.Vector3();
+            rawBox.getSize(rawSize);
+            rawBox.getCenter(rawCenter);
+
+            const maxHorizSpan = Math.max(rawSize.x, rawSize.z, 0.001);
+            const targetSpan = 3.95; // Escala proporcionada para el bloque de las 3 casas unidas
+            const uniformScale = targetSpan / maxHorizSpan;
+
+            const anchorX = -2.85;
+            const anchorZ = -0.85;
+            const groundY = getTerrainElevation(anchorX, anchorZ);
+
+            const holder = new THREE.Group();
+            holder.name = 'casa-glb-ensemble';
+            modelRoot.scale.setScalar(uniformScale);
+            modelRoot.position.set(
+              -rawCenter.x * uniformScale,
+              -rawBox.min.y * uniformScale,
+              -rawCenter.z * uniformScale,
+            );
+            holder.position.set(anchorX, groundY + 0.015, anchorZ);
+            holder.add(modelRoot);
+
+            modelRoot.traverse((child) => {
+              if (!(child instanceof THREE.Mesh)) return;
+              child.castShadow = true;
+              child.receiveShadow = true;
+
+              const materials = Array.isArray(child.material) ? child.material : [child.material];
+              const nextMaterials = materials.map((origMat) => {
+                if (!origMat) return origMat;
+
+                const stdCandidate = origMat as THREE.MeshStandardMaterial;
+                const texNames = [
+                  stdCandidate.map?.name,
+                  stdCandidate.emissiveMap?.name,
+                  stdCandidate.roughnessMap?.name,
+                  stdCandidate.normalMap?.name,
+                  (stdCandidate.map?.source?.data as { src?: string } | undefined)?.src,
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+
+                const combinedLabel = `${origMat.name || ''} ${child.name || ''} ${child.parent?.name || ''} ${texNames}`;
+                const isCristalVentana = CRISTAL_VENTANA_REGEX.test(combinedLabel);
+
+                if (stdCandidate.map) {
+                  stdCandidate.map.colorSpace = THREE.SRGBColorSpace;
+                  stdCandidate.map.anisotropy = maxAniso;
+                }
+                if (stdCandidate.normalMap) {
+                  stdCandidate.normalMap.anisotropy = maxAniso;
+                }
+                if (stdCandidate.roughnessMap) {
+                  stdCandidate.roughnessMap.anisotropy = maxAniso;
+                }
+
+                if (!isCristalVentana) return origMat;
+
+                let winMat: THREE.MeshStandardMaterial;
+                if (origMat instanceof THREE.MeshStandardMaterial) {
+                  winMat = origMat.clone();
+                } else {
+                  const basicColor =
+                    (origMat as THREE.MeshBasicMaterial).color?.clone() ?? new THREE.Color(0xffe1a8);
+                  winMat = new THREE.MeshStandardMaterial({
+                    name: origMat.name || 'CristalVentana',
+                    color: basicColor,
+                    map: (origMat as THREE.MeshBasicMaterial).map ?? null,
+                  });
+                }
+
+                // Si CristalVentana trae textura, la usamos también como emissiveMap para que la propia textura luzca de noche sin lavarse
+                if (winMat.map && !winMat.emissiveMap) {
+                  winMat.emissiveMap = winMat.map;
+                }
+
+                matchedWindowSet.add(winMat);
+
+                return winMat;
+              });
+
+              child.material = Array.isArray(child.material) ? nextMaterials : nextMaterials[0];
+            });
+
+            scene.add(holder);
+
+            // Ocultamos los 3 cubos procedurales de las casas 1-3 y alineamos sus pines sobre cada una de las 3 casas del .glb
+            const houseOffsets: Array<[string, number]> = [
+              ['malbec', -1.28],
+              ['merlot', 0],
+              ['bodegas-marcos', 1.28],
+            ];
+            for (const [replacedSlug, dx] of houseOffsets) {
+              const targetNode = nodesRef.current.find((n) => n.id === replacedSlug);
+              const nx = anchorX + dx;
+              const nz = anchorZ;
+              const ny = getTerrainElevation(nx, nz) + 0.16;
+              if (targetNode) {
+                targetNode.coords = [nx, ny, nz];
+              }
+              const nodeGrp = nodeMeshes.get(replacedSlug);
+              if (nodeGrp) {
+                nodeGrp.position.set(nx, ny, nz);
+                const placeholder = nodeGrp.getObjectByName('placeholder-arch');
+                if (placeholder) placeholder.visible = false;
+              }
+            }
+
+            // Despejamos la explanada frontal ante las 3 casas 3D para que ningún bloque provisional tape la fachada
+            const courtyardAdjustments: Array<[string, number, number]> = [
+              ['tempranillo', -3.6, 2.25],
+              ['verdejo', -1.85, 2.25],
+              ['garnacha', -0.25, 2.25],
+              ['cabernet-sauvignon', 0.85, -1.05],
+              ['albillo', 0.95, 0.45],
+            ];
+            for (const [adjSlug, ax, az] of courtyardAdjustments) {
+              const adjNode = nodesRef.current.find((n) => n.id === adjSlug);
+              const ay = getTerrainElevation(ax, az) + 0.16;
+              if (adjNode) adjNode.coords = [ax, ay, az];
+              const adjGrp = nodeMeshes.get(adjSlug);
+              if (adjGrp) adjGrp.position.set(ax, ay, az);
+            }
+
+            matchedWindowSet.forEach((m) => cristalVentanaMats.push(m));
+
+            applyCristalVentanaAtmosphere(cristalVentanaMats, atmosphereRef.current);
+
+            setGlbLoadedInfo({
+              loaded: true,
+              windowCount: matchedWindowSet.size,
+            });
+
+            // Encuadramos suavemente hacia la fachada frontal (+Z) del conjunto 3D recién cargado
+            const o = orbitRef.current;
+            o.targetLookAt.set(anchorX, groundY + 0.38, anchorZ);
+            o.targetAzimuth = 0.22;
+            o.targetRadius = initialW < 768 ? 5.6 : 3.9;
+            o.targetPolar = 1.02;
+          },
+          undefined,
+          () => {
+            // Si el archivo está corrupto o aún escribiéndose, mantenemos la maqueta base sin romper la escena
+          },
+        );
+      })
+      .catch(() => {
+        // Sin casa.glb todavía: funciona la maqueta arquitectónica por defecto
+      });
 
     // Controles táctiles + puntero (Orbit 1 dedo/mouse + Pinch 2 dedos + Wheel zoom)
     const el = renderer.domElement;
@@ -732,7 +1038,7 @@ export const InteractiveMapPage: React.FC = () => {
           const delta = lastPinchDist - dist;
           orbitRef.current.targetRadius = THREE.MathUtils.clamp(
             orbitRef.current.targetRadius + delta * 0.032,
-            3.8,
+            1.5,
             17.5,
           );
         }
@@ -751,7 +1057,7 @@ export const InteractiveMapPage: React.FC = () => {
       setIsAutoTour(false);
       orbitRef.current.targetRadius = THREE.MathUtils.clamp(
         orbitRef.current.targetRadius + e.deltaY * 0.006,
-        3.8,
+        1.5,
         17.5,
       );
     };
@@ -878,6 +1184,8 @@ export const InteractiveMapPage: React.FC = () => {
     animate();
 
     return () => {
+      isDisposed = true;
+      dracoLoader.dispose();
       cancelAnimationFrame(animId);
       resizeObserver.disconnect();
       el.removeEventListener('pointerdown', onPointerDown);
@@ -1000,6 +1308,26 @@ export const InteractiveMapPage: React.FC = () => {
                 Finca Entreviñedos &amp; La Muralla ({nodes.length} enclaves)
               </span>
             </div>
+
+            {glbLoadedInfo.loaded && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAutoTour(false);
+                  setIsTopDown(false);
+                  const o = orbitRef.current;
+                  o.targetLookAt.set(-2.85, 0.45, -0.85);
+                  o.targetAzimuth = 0.18;
+                  o.targetRadius = window.innerWidth < 768 ? 5.2 : 3.75;
+                  o.targetPolar = 1.04;
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C5A572]/50 bg-[#4A1521]/85 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F6F3EE] backdrop-blur-xl transition hover:border-[#C5A572] cursor-pointer"
+                title="Acercar cámara a las 3 casas 3D (casa.glb)"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#C5A572]" />
+                <span>3D Casas Activo</span>
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -1079,32 +1407,196 @@ export const InteractiveMapPage: React.FC = () => {
             })}
           </div>
 
-          <div className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#F6F3EE]/12 bg-[#141110]/80 p-1 backdrop-blur-xl">
-            {(Object.values(ATMOSPHERES) as AtmospherePreset[]).map((preset) => {
-              const active = atmosphere === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => setAtmosphere(preset.id)}
-                  aria-label={`Iluminación ${preset.label}`}
-                  title={`Iluminación ${preset.label}`}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.13em] transition cursor-pointer ${
-                    active
-                      ? 'bg-[#4A1521] text-[#F6F3EE] border border-[#C5A572]/60'
-                      : 'text-[#D8CFC2] hover:bg-[#241E1C]'
-                  }`}
-                >
-                  <span className={active ? 'text-[#C5A572]' : 'text-[#8C8175]'}>
-                    {ATMOSPHERE_ICONS[preset.id]}
-                  </span>
-                  <span>{preset.label}</span>
-                </button>
-              );
-            })}
+          <div className="flex items-center gap-2">
+            <div className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#F6F3EE]/12 bg-[#141110]/80 p-1 backdrop-blur-xl">
+              {(Object.values(ATMOSPHERES) as AtmospherePreset[]).map((preset) => {
+                const active = atmosphere === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => setAtmosphere(preset.id)}
+                    aria-label={`Iluminación ${preset.label}`}
+                    title={`Iluminación ${preset.label}`}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.13em] transition cursor-pointer ${
+                      active
+                        ? 'bg-[#4A1521] text-[#F6F3EE] border border-[#C5A572]/60'
+                        : 'text-[#D8CFC2] hover:bg-[#241E1C]'
+                    }`}
+                  >
+                    <span className={active ? 'text-[#C5A572]' : 'text-[#8C8175]'}>
+                      {ATMOSPHERE_ICONS[preset.id]}
+                    </span>
+                    <span>{preset.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerListOpen(false);
+                setSunEditorOpen((v) => !v);
+              }}
+              aria-expanded={sunEditorOpen}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
+                sunEditorOpen
+                  ? 'border-[#C5A572] bg-[#C5A572] text-[#141110]'
+                  : 'border-[#C5A572]/40 bg-[#141110]/85 text-[#F6F3EE] hover:border-[#C5A572]'
+              }`}
+            >
+              <Sun className="h-3.5 w-3.5" />
+              <span>Editor Sol</span>
+            </button>
           </div>
         </div>
       </header>
+
+      {/* =========================================================================
+          EDITOR DE SOL EN TIEMPO REAl (INTENSIDAD, PERSPECTIVA Y ELEVACIÓN)
+          ========================================================================= */}
+      {sunEditorOpen && !drawerListOpen && (
+        <aside
+          aria-label="Editor del sol en tiempo real"
+          className="pointer-events-auto absolute right-3 top-16 md:right-5 md:top-[112px] z-30 w-[min(19.5rem,calc(100vw-1.5rem))] rounded-2xl border border-[#C5A572]/40 bg-[#181413]/94 p-3.5 shadow-2xl backdrop-blur-xl space-y-3"
+        >
+          <div className="flex items-center justify-between border-b border-[#F6F3EE]/10 pb-2">
+            <div className="flex items-center gap-1.5">
+              <Sun className="h-3.5 w-3.5 text-[#C5A572]" />
+              <span className="font-technical text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A572]">
+                Sol en vivo · {ATMOSPHERES[atmosphere].label}
+              </span>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={resetCurrentSun}
+                title="Restablecer valores de este modo"
+                className="flex h-6 items-center gap-1 rounded-full bg-[#241E1C] px-2 text-[9px] font-semibold uppercase tracking-wider text-[#D8CFC2] hover:text-[#F6F3EE] cursor-pointer"
+              >
+                <RotateCcw className="h-2.5 w-2.5 text-[#C5A572]" />
+                <span>Reset</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSunEditorOpen(false)}
+                aria-label="Cerrar editor de sol"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-[#241E1C] text-[#D8CFC2] hover:text-[#F6F3EE] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            {/* 1. Intensidad Solar */}
+            <label className="block space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-[#E6DDD0]">Intensidad Sol</span>
+                <span className="font-technical text-[#C5A572]">
+                  {currentSun.intensity.toFixed(2)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={6}
+                step={0.05}
+                value={currentSun.intensity}
+                onChange={(e) => updateCurrentSun({ intensity: parseFloat(e.target.value) })}
+                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
+              />
+            </label>
+
+            {/* 2. Perspectiva / Orientación Horizontal (Azimut 0-360°) */}
+            <label className="block space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-[#E6DDD0]">Perspectiva (Giro)</span>
+                <span className="font-technical text-[#C5A572]">
+                  {Math.round(currentSun.azimuthDeg)}°
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={360}
+                step={1}
+                value={currentSun.azimuthDeg}
+                onChange={(e) => updateCurrentSun({ azimuthDeg: parseFloat(e.target.value) })}
+                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
+              />
+              <div className="flex justify-between text-[9px] font-technical uppercase tracking-wider text-[#8C8175]">
+                <span>0° Frente</span>
+                <span>90° Este</span>
+                <span>180° Norte</span>
+                <span>270° Oeste</span>
+              </div>
+            </label>
+
+            {/* 3. Elevación Solar (2°-90°) */}
+            <label className="block space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-[#E6DDD0]">Elevación</span>
+                <span className="font-technical text-[#C5A572]">
+                  {Math.round(currentSun.elevationDeg)}°
+                </span>
+              </div>
+              <input
+                type="range"
+                min={2}
+                max={90}
+                step={1}
+                value={currentSun.elevationDeg}
+                onChange={(e) => updateCurrentSun({ elevationDeg: parseFloat(e.target.value) })}
+                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
+              />
+              <div className="flex justify-between text-[9px] font-technical uppercase tracking-wider text-[#8C8175]">
+                <span>2° Rasante</span>
+                <span>45° Media</span>
+                <span>90° Cenital</span>
+              </div>
+            </label>
+
+            {/* 4. Luz Ambiental (contraste de sombras) */}
+            <label className="block space-y-1 pt-0.5">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-[#E6DDD0]">Luz Ambiental</span>
+                <span className="font-technical text-[#C5A572]">
+                  {currentSun.ambientIntensity.toFixed(2)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={3}
+                step={0.05}
+                value={currentSun.ambientIntensity}
+                onChange={(e) => updateCurrentSun({ ambientIntensity: parseFloat(e.target.value) })}
+                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
+              />
+            </label>
+          </div>
+
+          <button
+            type="button"
+            onClick={copyCurrentSunValues}
+            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-xl border border-[#C5A572]/40 bg-[#241E1C] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:border-[#C5A572] hover:bg-[#2F2724] cursor-pointer"
+          >
+            {sunCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#C5A572]" />
+                <span>Valores copiados</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5 text-[#C5A572]" />
+                <span>Copiar valores para fijarlos</span>
+              </>
+            )}
+          </button>
+        </aside>
+      )}
 
       {/* =========================================================================
           POPOVER MINIMALISTA DE CONTROLES "VISTA" EN MÓVIL (< md)
@@ -1185,7 +1677,7 @@ export const InteractiveMapPage: React.FC = () => {
               <p className="font-technical text-[10px] uppercase tracking-[0.16em] text-[#D8CFC2]/75">
                 Iluminación Solar
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5">
                 {(Object.values(ATMOSPHERES) as AtmospherePreset[]).map((preset) => {
                   const active = atmosphere === preset.id;
                   return (
