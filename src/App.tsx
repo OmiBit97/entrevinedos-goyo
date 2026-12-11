@@ -7,6 +7,7 @@ import { LuxuryFooter } from './components/layout/LuxuryFooter';
 import { QuickBookingDrawer } from './components/layout/QuickBookingDrawer';
 import { RouteSeoManager } from './components/seo/RouteSeoManager';
 import { BotanicalSplashScreen } from './components/ui/BotanicalSplashScreen';
+import { CookieConsentBanner } from './components/ui/CookieConsentBanner';
 import { HomePage } from './pages/HomePage';
 import { AccommodationsPage } from './pages/AccommodationsPage';
 import { AccommodationDetailPage } from './pages/AccommodationDetailPage';
@@ -144,6 +145,7 @@ function AppContent() {
         </Routes>
       </div>
       {!isStandaloneChrome && <LuxuryFooter />}
+      {!isStandaloneChrome && <CookieConsentBanner />}
       <QuickBookingDrawer isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
     </div>
   );

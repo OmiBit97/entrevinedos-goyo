@@ -3,12 +3,29 @@ import { useLocation } from 'react-router-dom';
 import { ACCOMMODATIONS } from '../../data/accommodations';
 import { SITE_METADATA } from '../../data/siteMetadata';
 
+const PRIVATE_NOINDEX_PATHS = new Set([
+  '/huespedes',
+  '/muralla',
+  '/check-in',
+  '/normas',
+  '/clave-wifi',
+  '/restauracion',
+  '/tiendas',
+  '/transporte',
+  '/penafiel',
+  '/catas-marcos',
+  '/catering',
+  '/confirmacion',
+  '/confirmacion.html',
+]);
+
 export function RouteSeoManager(): null {
   const { pathname } = useLocation();
 
   useEffect(() => {
     let title: string = SITE_METADATA.fullTitle;
     let description: string = SITE_METADATA.metaDescription;
+    const isPrivate = PRIVATE_NOINDEX_PATHS.has(pathname);
 
     if (pathname === '/alojamientos') {
       title = 'Alojamientos Rurales en Peñafiel (10 Casas) | Finca Entreviñedos';
@@ -56,6 +73,13 @@ export function RouteSeoManager(): null {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', description);
+    }
+    const metaRobots = document.querySelector('meta[name="robots"]');
+    if (metaRobots) {
+      metaRobots.setAttribute(
+        'content',
+        isPrivate ? 'noindex, nofollow' : 'max-image-preview:large',
+      );
     }
   }, [pathname]);
 

@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Mail, MessageCircle, Sparkles, Wine } from 'lucide-react';
 import { TASTINGS_DATA } from '../data/wineryAndTastings';
 import { SITE_METADATA } from '../data/siteMetadata';
@@ -283,6 +284,24 @@ export const TastingsPage: React.FC = () => {
                   placeholder="Indícanos fecha deseada, número de personas y si asisten niños..."
                   className="w-full rounded-xl border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-3 text-sm focus:border-[#4A1521] focus:outline-none"
                 />
+              </label>
+
+              <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5C5349] cursor-pointer">
+                <input
+                  required
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#4A1521]"
+                />
+                <span>
+                  He leído y acepto la{' '}
+                  <Link
+                    to="/politica-privacidad"
+                    className="font-semibold text-[#4A1521] underline underline-offset-2"
+                  >
+                    Política de Privacidad
+                  </Link>{' '}
+                  para gestionar mi solicitud de cata.
+                </span>
               </label>
 
               <p className="text-xs leading-relaxed text-[#5C5349]">

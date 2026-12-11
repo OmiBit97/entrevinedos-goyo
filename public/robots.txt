@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Bloqueo estricto del portal privado de huéspedes y rutas de confirmación de pago
+Disallow: /huespedes
+Disallow: /muralla
+Disallow: /check-in
+Disallow: /normas
+Disallow: /clave-wifi
+Disallow: /restauracion
+Disallow: /tiendas
+Disallow: /transporte
+Disallow: /penafiel
+Disallow: /catas-marcos
+Disallow: /catering
+Disallow: /confirmacion
+Disallow: /confirmacion.html
+
+Sitemap: https://www.fincaentrevinedos.com/sitemap.xml

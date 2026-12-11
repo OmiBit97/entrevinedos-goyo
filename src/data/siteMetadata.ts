@@ -58,7 +58,6 @@ export const SITE_METADATA = {
     heroPosterUrl: '/media/titIlvNrxS25w9xOdGKE6grl3O0.jpeg',
     contactVideoUrl: '/media/Cgs02RKEjqVSmK0I9SjjWd7Q.mp4',
     contactPosterUrl: '/media/veDLongWQIsyhFxWhRrLm1jnVOg.webp',
-    framerFormEndpoint: 'https://api.framer.com/forms/v1/forms/4331d561-4930-45f8-a12d-5ca23fb170a3/submit',
   },
   bookingWidget: {
     idCasa: '584391',
