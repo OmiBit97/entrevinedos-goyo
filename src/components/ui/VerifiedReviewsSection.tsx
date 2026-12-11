@@ -48,15 +48,20 @@ export const VerifiedReviewsSection: React.FC<VerifiedReviewsSectionProps> = ({
           </div>
         </div>
 
+        <p className="mb-3 flex items-center justify-between font-technical text-[10px] uppercase tracking-[0.18em] text-[#9A7B56] md:hidden">
+          <span>Reseñas verificadas</span>
+          <span>Desliza →</span>
+        </p>
+
         <div
-          className={`grid grid-cols-1 gap-4 sm:gap-5 ${
+          className={`flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 no-scrollbar md:grid md:overflow-visible md:pb-0 md:gap-5 ${
             compact ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-2 lg:grid-cols-4'
           }`}
         >
           {VERIFIED_GUEST_REVIEWS.map((rev) => (
             <article
               key={rev.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6 shadow-sm transition hover:border-[#9A7B56]"
+              className="flex w-[82vw] max-w-[305px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink flex-col justify-between rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6 shadow-sm transition hover:border-[#9A7B56]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

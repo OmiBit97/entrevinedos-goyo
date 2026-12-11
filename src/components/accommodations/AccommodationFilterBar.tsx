@@ -26,9 +26,9 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
     filters.twoBathroomsOnly;
 
   return (
-    <div className="flex flex-col gap-3.5 border-b border-[#D8CFC2]/80 pb-5 lg:flex-row lg:items-center lg:justify-between">
-      {/* Pestañas sutiles de entorno */}
-      <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-col gap-2.5 sm:gap-3.5 border-b border-[#D8CFC2]/80 pb-4 sm:pb-5 lg:flex-row lg:items-center lg:justify-between">
+      {/* Pestañas sutiles de entorno (1 sola línea deslizable en móvil) */}
+      <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
         {[
           { id: 'all', label: 'Todas (10)' },
           { id: 'finca', label: 'Entreviñedos (8)' },
@@ -45,7 +45,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
                   location: opt.id as AccommodationFilters['location'],
                 })
               }
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 sm:px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
                 active
                   ? 'bg-[#4A1521] text-[#F6F3EE] shadow-sm'
                   : 'bg-[#EAE3D9]/55 text-[#5C5349] hover:bg-[#EAE3D9] hover:text-[#1A1615]'
@@ -57,10 +57,10 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
         })}
       </div>
 
-      {/* Filtros secundarios discretos: capacidad + atributos */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      {/* Filtros secundarios discretos: 1 sola fila táctil en móvil */}
+      <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
         {[
-          { id: 'all', label: 'Todas las capacidades' },
+          { id: 'all', label: 'Capacidades' },
           { id: '2-4', label: '2–4 pers.' },
           { id: '4-6', label: '4–6 pers.' },
           { id: '6-8', label: '6–8 pers.' },
@@ -76,7 +76,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
                   guests: opt.id as AccommodationFilters['guests'],
                 })
               }
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
                 active
                   ? 'border-[#1A1615] bg-[#1A1615] text-[#F6F3EE]'
                   : 'border-[#D8CFC2] bg-white/80 text-[#5C5349] hover:border-[#9A7B56] hover:text-[#1A1615]'
@@ -92,7 +92,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
         <button
           type="button"
           onClick={() => onChange({ ...filters, pmrOnly: !filters.pmrOnly })}
-          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
+          className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
             filters.pmrOnly
               ? 'border-[#4A1521] bg-[#4A1521] text-[#F6F3EE]'
               : 'border-[#D8CFC2] bg-white/80 text-[#5C5349] hover:border-[#9A7B56] hover:text-[#1A1615]'
@@ -107,7 +107,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
           onClick={() =>
             onChange({ ...filters, twoBathroomsOnly: !filters.twoBathroomsOnly })
           }
-          className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
+          className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
             filters.twoBathroomsOnly
               ? 'border-[#4A1521] bg-[#4A1521] text-[#F6F3EE]'
               : 'border-[#D8CFC2] bg-white/80 text-[#5C5349] hover:border-[#9A7B56] hover:text-[#1A1615]'
@@ -128,7 +128,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
               })
             }
             title={`Mostrando ${totalMatching} estancias · Limpiar filtros`}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-medium text-[#4A1521] hover:bg-[#EAE3D9]/60 cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-medium text-[#4A1521] hover:bg-[#EAE3D9]/60 cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             Limpiar

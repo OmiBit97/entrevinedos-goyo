@@ -45,7 +45,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
       onClick={onClose}
     >
       <div
-        className="flex h-dvh w-full max-w-xl flex-col justify-between overflow-y-auto bg-[#F6F3EE] text-[#1A1615] shadow-2xl"
+        className="flex h-dvh w-full max-w-2xl flex-col justify-between overflow-y-auto bg-[#F6F3EE] text-[#1A1615] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
@@ -153,53 +153,64 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
             </div>
           </div>
 
-          {/* Listado Recomendado */}
-          <div className="p-4 sm:p-6 space-y-3">
+          {/* Cuadrícula de Tarjetas Grandes Recomendadas */}
+          <div className="p-4 sm:p-6 space-y-3.5">
             <p className="font-technical text-[11px] uppercase tracking-[0.18em] text-[#5C5349]">
               Estancias recomendadas ({matchingHouses.length})
             </p>
-            {matchingHouses.map((house) => (
-              <div
-                key={house.slug}
-                className="flex items-start sm:items-center gap-3 sm:gap-4 rounded-xl border border-[#D8CFC2] bg-white p-3 transition hover:border-[#9A7B56]"
-              >
-                <OptimizedImage
-                  src={house.heroImage}
-                  alt={house.name}
-                  aspectClassName="h-20 w-20 sm:w-24 shrink-0 rounded-lg"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-1.5">
-                    <h3 className="font-editorial text-lg font-semibold text-[#1A1615]">
-                      {house.name}
-                    </h3>
-                    <span className="font-technical text-[10px] font-semibold text-[#4A1521]">
-                      Desde {house.startingPrice} €/noche
-                    </span>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {matchingHouses.map((house) => {
+                const cleanName = house.name.replace(/^\d+\.\s*/, '');
+                return (
+                  <div
+                    key={house.slug}
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D8CFC2] bg-white shadow-sm transition hover:border-[#9A7B56] hover:shadow-md"
+                  >
+                    <div>
+                      <Link to={`/alojamientos/${house.slug}`} onClick={onClose} className="block">
+                        <OptimizedImage
+                          src={house.heroImage}
+                          alt={cleanName}
+                          aspectClassName="aspect-[16/10]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                      <div className="p-4">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 className="font-editorial text-xl font-semibold text-[#1A1615]">
+                            {cleanName}
+                          </h3>
+                          <span className="font-technical text-[11px] font-semibold text-[#4A1521]">
+                            Desde {house.startingPrice} €
+                          </span>
+                        </div>
+                        <p className="mt-1 font-technical text-[11px] text-[#9A7B56]">
+                          {house.areaLabel} · {house.capacityLabel} · {house.roomsLabel}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 border-t border-[#EAE3D9] px-4 py-3">
+                      <Link
+                        to={`/alojamientos/${house.slug}`}
+                        onClick={onClose}
+                        className="flex-1 rounded-full border border-[#1A1615] px-3 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A1615] transition hover:bg-[#1A1615] hover:text-[#F6F3EE]"
+                      >
+                        Ver ficha
+                      </Link>
+                      <Link
+                        to={buildBookingUrl(house.bookingRoute, house.slug)}
+                        onClick={onClose}
+                        className="flex-1 inline-flex items-center justify-center gap-1 rounded-full bg-[#4A1521] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
+                      >
+                        Reservar
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
                   </div>
-                  <p className="font-technical text-[11px] text-[#9A7B56]">
-                    {house.areaLabel} · {house.capacityLabel} · {house.roomsLabel}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                    <Link
-                      to={`/alojamientos/${house.slug}`}
-                      onClick={onClose}
-                      className="text-xs font-medium text-[#1A1615] underline underline-offset-4 hover:text-[#4A1521]"
-                    >
-                      Ver ficha
-                    </Link>
-                    <Link
-                      to={buildBookingUrl(house.bookingRoute, house.slug)}
-                      onClick={onClose}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#4A1521] px-3 py-1.5 text-[11px] font-medium text-[#F6F3EE] hover:bg-[#631D2C]"
-                    >
-                      Reservar
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
+                );
+              })}
+            </div>
           </div>
         </div>
 

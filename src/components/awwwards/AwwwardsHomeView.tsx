@@ -75,7 +75,7 @@ export const AwwwardsHomeView: React.FC<AwwwardsHomeViewProps> = ({ onOpenBookin
       {/* =========================================================================
           00 · HERO EDITORIAL CENTRADO CON MOTOR DE RESERVA DIRECTO INTEGRADO
           ========================================================================= */}
-      <section className="relative min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#141110] pt-28 sm:pt-36 pb-10 sm:pb-12 text-[#F6F3EE]">
+      <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#141110] pt-20 sm:pt-36 pb-7 sm:pb-12 text-[#F6F3EE]">
         <div className="absolute inset-0 z-0">
           <video
             autoPlay
@@ -99,31 +99,31 @@ export const AwwwardsHomeView: React.FC<AwwwardsHomeViewProps> = ({ onOpenBookin
         </div>
 
         {/* Contenido Totalmente Centrado + Motor Interno Directo */}
-        <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 text-center">
-          <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#C5A572]/45 bg-[#141110]/65 px-4 py-1.5 backdrop-blur-md">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C5A572]" />
-              <span className="font-technical text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#C5A572]">
+        <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-3.5 sm:px-6 md:px-8 text-center">
+          <div className="mx-auto max-w-4xl space-y-3.5 sm:space-y-6">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-[#C5A572]/45 bg-[#141110]/65 px-3 sm:px-4 py-1 sm:py-1.5 backdrop-blur-md">
+              <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#C5A572]" />
+              <span className="font-technical text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#C5A572]">
                 Peñafiel · Ribera del Duero · Bodegas Marcos
               </span>
             </div>
 
-            <div className="space-y-2">
-              <p className="font-editorial text-xl sm:text-2xl italic text-[#C5A572]/95">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="font-editorial text-lg sm:text-2xl italic text-[#C5A572]/95">
                 El Arte de Habitar el Viñedo
               </p>
-              <h1 className="font-editorial text-4xl font-medium tracking-tight text-[#F6F3EE] sm:text-6xl lg:text-[5rem] xl:text-[5.75rem] leading-[0.98]">
+              <h1 className="font-editorial text-[2.2rem] font-medium tracking-tight text-[#F6F3EE] sm:text-6xl lg:text-[5rem] xl:text-[5.75rem] leading-[1.02] sm:leading-[0.98]">
                 {HOME_CONTENT.heroTitle}
               </h1>
             </div>
 
-            <p className="mx-auto max-w-2xl text-sm sm:text-base md:text-lg font-light leading-relaxed text-[#EAE3D9]/90">
+            <p className="mx-auto max-w-2xl text-[13px] sm:text-base md:text-lg font-light leading-relaxed text-[#EAE3D9]/90">
               {HOME_CONTENT.heroSubtitle}
             </p>
           </div>
 
           {/* Motor Oficial de Reserva Directa MisterPlan Integrado */}
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-5 sm:mt-10">
             <MisterPlanEngine variant="hero" />
           </div>
         </div>
@@ -178,7 +178,7 @@ export const AwwwardsHomeView: React.FC<AwwwardsHomeViewProps> = ({ onOpenBookin
           </div>
         </div>
 
-        <AwwwardsAccommodationShowcase />
+        <AwwwardsAccommodationShowcase initialDesktopLimit={6} />
       </section>
 
       {/* =========================================================================

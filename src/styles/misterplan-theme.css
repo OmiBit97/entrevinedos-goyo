@@ -4,11 +4,25 @@
    MisterPlan inyecta en <body> (daterangepicker, selector de personas).
    ========================================================================== */
 
+/* ---------- Contención de floats (MisterPlan usa float:left extensivamente) ---------- */
+.fev-mrplan-search-host,
+.fev-mrplan-results-shell,
+.fev-mrplan-results-host,
+.fev-mrplan-confirmation-wrapper,
+.fev-mrplan-root #TEwsBuscadorB-1-1-584391-,
+.fev-mrplan-root #TEwsResultCoreSearch-1-1-584391-,
+.fev-mrplan-confirmation-wrapper .elp_Contenido {
+  display: flow-root !important;
+  width: 100%;
+}
+
 /* ---------- Tipografía base ---------- */
 .fev-mrplan-root,
 .fev-mrplan-root .rve_texto_base,
 .fev-mrplan-root .TSS_texto_base,
-.fev-mrplan-root .TSS8_texto_oscuro {
+.fev-mrplan-root .TSS8_texto_oscuro,
+.fev-mrplan-confirmation-wrapper,
+.fev-mrplan-confirmation-wrapper .TCCompleta {
   font-family: var(--font-sans) !important;
   color: #1A1615;
 }
@@ -16,7 +30,16 @@
 /* ==========================================================================
    1. CAPA BUSCADOR (rve_*_V12)
    ========================================================================== */
+.fev-mrplan-root .rve_iniciowidget_V12,
+.fev-mrplan-root .rve_iniciowidget_V12 * {
+  box-sizing: border-box !important;
+}
+
 .fev-mrplan-root .rve_iniciowidget_V12 {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 12px 14px !important;
   background: #F6F3EE !important;
   border: 1px solid rgba(197, 165, 114, 0.45) !important;
   border-radius: 18px !important;
@@ -26,9 +49,59 @@
 
 .fev-mrplan-root .rve_fila_fecha_V12 {
   display: flex !important;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+.fev-mrplan-root .rve_fila_fecha_fechas_V12 {
+  flex: 1.35 1 235px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  border: 1px solid #EAE3D9 !important;
+  border-radius: 12px !important;
+}
+
+.fev-mrplan-root .rve_fila_fecha_personas_V12 {
+  flex: 0.9 1 160px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  border: 1px solid #EAE3D9 !important;
+  border-radius: 12px !important;
+}
+
+.fev-mrplan-root .rve_fila_fecha_codigo_V12 {
+  flex: 0.8 1 140px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  border: 1px solid #EAE3D9 !important;
+  border-radius: 12px !important;
+}
+
+.fev-mrplan-root .rve_fila_fecha_reservar_V12 {
+  flex: 0 0 175px !important;
+  width: 175px !important;
+  float: none !important;
+}
+
+/* Iconos SVG de huéspedes y código promocional en bronce noble (antes naranja) */
+.fev-mrplan-root .rve_fila_fecha_personas_V12 svg,
+.fev-mrplan-root .rve_fila_fecha_personas_V12 svg path,
+.fev-mrplan-root .rve_fila_fecha_codigo_V12 svg,
+.fev-mrplan-root .rve_fila_fecha_codigo_V12 svg path {
+  fill: #9A7B56 !important;
+}
+.fev-mrplan-root .rve_fila_fecha_personas_V12 svg {
+  width: 26px !important;
+  height: 26px !important;
+  flex-shrink: 0;
+}
+.fev-mrplan-root .rve_fila_fecha_codigo_V12 svg {
+  width: 24px !important;
+  height: 24px !important;
+  flex-shrink: 0;
 }
 
 /* Etiquetas Entrada / Salida */
@@ -263,23 +336,27 @@
   color: #1A1615 !important;
 }
 
-/* Estado seleccionado (antes naranja) */
+/* Estado seleccionado (antes naranja): fondo travertino cálido con máximo contraste */
 .fev-mrplan-root .TSS_fondo_modulo_activo,
 .fev-mrplan-root .TSS8_capa_padre_boton_reservar_evnt.TSS_fondo_modulo_activo {
-  background: #141110 !important;
-  color: #F6F3EE !important;
+  background: #EFE8DC !important;
+  color: #1A1615 !important;
+}
+.fev-mrplan-root .TSS_capa_habitacion_comportamientos_fila.TSS_fondo_modulo_activo {
+  box-shadow: inset 4px 0 0 #4A1521 !important;
 }
 .fev-mrplan-root .TSS7_contenedor_precio_evnt,
 .fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_total {
   font-family: var(--font-serif) !important;
-  color: #C5A572 !important;
+  font-weight: 700 !important;
+  color: #4A1521 !important;
 }
 .fev-mrplan-root .TSS8_linea_importe_total_reserva,
 .fev-mrplan-root .TSS_capa_habitacion_comportamientos_importe_parcial {
-  color: #F6F3EE !important;
+  color: #1A1615 !important;
 }
 
-/* Botón Reservar */
+/* Botón Reservar burdeos Ribera del Duero con máximo contraste */
 .fev-mrplan-root .TSS_capa_reservar_individual,
 .fev-mrplan-root .TSS_capa_habitacion_comportamientos_reservar_txt1 {
   background: #4A1521 !important;
@@ -288,14 +365,15 @@
   border-radius: 999px !important;
   font-family: var(--font-sans) !important;
   font-size: 11px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  box-shadow: 0 8px 20px rgba(74, 21, 33, 0.35) !important;
-  transition: background-color 0.25s ease !important;
+  box-shadow: 0 8px 20px rgba(74, 21, 33, 0.28) !important;
+  transition: background-color 0.25s ease, transform 0.2s ease !important;
 }
 .fev-mrplan-root .TSS_capa_reservar_individual:hover {
   background: #631D2C !important;
+  transform: translateY(-1px);
 }
 
 /* Mensajes de error / release */
@@ -370,13 +448,55 @@
 }
 
 /* ==========================================================================
-   4. RESPONSIVE (75 % del tráfico es móvil)
+   4. PÁGINA DE CONFIRMACIÓN OFICIAL (/confirmacion · TBudgetV2Inc)
+   ========================================================================== */
+.fev-mrplan-confirmation-wrapper h1,
+.fev-mrplan-confirmation-wrapper h2,
+.fev-mrplan-confirmation-wrapper h3,
+.fev-mrplan-confirmation-wrapper .TCCompleta h1,
+.fev-mrplan-confirmation-wrapper .TCCompleta h2,
+.fev-mrplan-confirmation-wrapper .TCCompleta h3 {
+  font-family: var(--font-serif) !important;
+  color: #1A1615 !important;
+}
+
+.fev-mrplan-confirmation-wrapper .btn-primary,
+.fev-mrplan-confirmation-wrapper .btn-success,
+.fev-mrplan-confirmation-wrapper .btn-warning,
+.fev-mrplan-confirmation-wrapper [class*="btn_confirmar"],
+.fev-mrplan-confirmation-wrapper [class*="btn_pagar"] {
+  background-color: #4A1521 !important;
+  border-color: #4A1521 !important;
+  color: #F6F3EE !important;
+  border-radius: 999px !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.fev-mrplan-confirmation-wrapper input[type="text"],
+.fev-mrplan-confirmation-wrapper input[type="email"],
+.fev-mrplan-confirmation-wrapper input[type="tel"],
+.fev-mrplan-confirmation-wrapper select,
+.fev-mrplan-confirmation-wrapper textarea {
+  border-radius: 10px !important;
+  border-color: #D8CFC2 !important;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE (75 % del tráfico es móvil)
    ========================================================================== */
 @media (max-width: 768px) {
+  .fev-mrplan-root .rve_fila_fecha_V12 {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
   .fev-mrplan-root .rve_fila_fecha_fechas_V12,
   .fev-mrplan-root .rve_fila_fecha_personas_V12,
   .fev-mrplan-root .rve_fila_fecha_codigo_V12,
   .fev-mrplan-root .rve_fila_fecha_reservar_V12 {
+    flex: 1 1 auto !important;
     width: 100% !important;
     max-width: 100% !important;
   }
@@ -397,5 +517,40 @@
     max-width: calc(100vw - 16px) !important;
     left: 8px !important;
     right: 8px !important;
+  }
+
+  /* Blindaje responsive móvil para /confirmacion (TBudgetV2Inc) */
+  .fev-mrplan-confirmation-wrapper {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+  .fev-mrplan-confirmation-wrapper * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .fev-mrplan-confirmation-wrapper .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .fev-mrplan-confirmation-wrapper [class*="col-"] {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .fev-mrplan-confirmation-wrapper label {
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .fev-mrplan-confirmation-wrapper input[type="text"],
+  .fev-mrplan-confirmation-wrapper input[type="email"],
+  .fev-mrplan-confirmation-wrapper input[type="tel"],
+  .fev-mrplan-confirmation-wrapper select,
+  .fev-mrplan-confirmation-wrapper textarea {
+    font-size: 16px !important;
+    width: 100% !important;
+  }
+  .fev-mrplan-confirmation-wrapper table {
+    display: block;
+    width: 100% !important;
+    overflow-x: auto;
   }
 }

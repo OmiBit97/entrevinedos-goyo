@@ -11,6 +11,8 @@ declare global {
   }
 }
 
+const MRPLAN_CONFIRM_SCRIPT_ID = 'fev-mrplan-confirm-loader';
+
 export const MisterPlanConfirmationPage: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -18,33 +20,39 @@ export const MisterPlanConfirmationPage: React.FC = () => {
     const host = containerRef.current;
     if (!host) return;
 
-    host.innerHTML = '';
-    // Reiniciamos la instancia global Budget por si el usuario llega por navegación SPA
-    window.Budget = null;
+    // Si ya veníamos de otra vista SPA con TindexDB cargado, forzamos carga limpia única
+    if (
+      typeof (window as unknown as Record<string, unknown>).TindexDB !== 'undefined' &&
+      !document.getElementById(MRPLAN_CONFIRM_SCRIPT_ID)
+    ) {
+      window.location.reload();
+      return;
+    }
 
-    if (typeof window.BDG2_startBudgetV2 === 'function') {
-      try {
-        window.BDG2_startBudgetV2();
-      } catch {
-        // fallback al script oficial
+    if (document.getElementById(MRPLAN_CONFIRM_SCRIPT_ID)) {
+      if (typeof window.BDG2_startBudgetV2 === 'function') {
+        window.Budget = null;
+        try {
+          window.BDG2_startBudgetV2();
+        } catch {
+          // ignore
+        }
       }
       return;
     }
 
+    window.Budget = null;
     const script = document.createElement('script');
+    script.id = MRPLAN_CONFIRM_SCRIPT_ID;
     script.type = 'text/javascript';
     script.src = SITE_METADATA.bookingWidget.confirmBudgetScriptUrl;
     script.async = true;
     host.appendChild(script);
-
-    return () => {
-      host.innerHTML = '';
-    };
   }, []);
 
   return (
-    <main className="min-h-screen bg-white text-[#1A1615]">
-      {/* Barra superior limpia y sin interferencias para la página en blanco de confirmación */}
+    <main className="min-h-screen bg-[#F6F3EE] text-[#1A1615]">
+      {/* Barra superior limpia y sin interferencias para la página oficial de confirmación */}
       <header className="border-b border-[#EAE3D9] bg-[#141110] px-4 py-3.5 text-[#F6F3EE] sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
@@ -65,7 +73,7 @@ export const MisterPlanConfirmationPage: React.FC = () => {
           <div className="flex items-center gap-4 text-xs text-[#D8CFC2]/85">
             <span className="hidden md:inline-flex items-center gap-1.5 text-[#C5A572]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Pasarela Oficial Segura · Reserva Directa
+              Paso 2 · Confirmación y Pago Oficial Seguro
             </span>
             <a
               href={`tel:${SITE_METADATA.contact.primaryPhone}`}
@@ -78,12 +86,28 @@ export const MisterPlanConfirmationPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Capa oficial exigida por MisterPlan: elp_Contenido TBudgetV2Inc_Confirmacion_evnt */}
-      <div className="fev-mrplan-confirmation-wrapper mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
-        <div
-          ref={containerRef}
-          className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full"
-        />
+      {/* Capa oficial exigida por MisterPlan enmarcada en tarjeta editorial limpia */}
+      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9A7B56]">
+              Finca Entreviñedos · Bodegas Marcos
+            </p>
+            <h1 className="mt-1 font-editorial text-3xl sm:text-4xl font-medium text-[#1A1615]">
+              Finaliza tu reserva directa
+            </h1>
+          </div>
+          <span className="font-technical text-[11px] text-[#5C5349]">
+            Conexión cifrada oficial · Sin comisiones
+          </span>
+        </div>
+
+        <div className="fev-mrplan-confirmation-wrapper rounded-3xl border border-[#D8CFC2] bg-white p-4 sm:p-7 shadow-xl">
+          <div
+            ref={containerRef}
+            className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full"
+          />
+        </div>
       </div>
     </main>
   );

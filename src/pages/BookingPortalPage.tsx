@@ -109,12 +109,15 @@ export const BookingPortalPage: React.FC<BookingPortalPageProps> = ({ mode }) =>
           ))}
         </div>
 
-        {/* Motor Oficial MisterPlan (Capa Buscador + Capa Resultados CoreSearch) */}
+        {/* Motor Oficial MisterPlan (Interfaz Boutique Propia + Puente Oficial) */}
         <div className="mt-6 sm:mt-8">
           <MisterPlanEngine
             variant="page"
             autoLoadResults
+            initialEnvironment={isMuralla ? 'muralla' : 'finca'}
+            initialHouseSlug={casaSlug}
             initialCheckIn={entradaParam}
+            initialCheckOut={salidaParam}
             initialNights={nightsParam}
             initialAdults={huespedesParam}
           />
