@@ -357,6 +357,8 @@ export const InteractiveMapPage: React.FC = () => {
   const selectedIdRef = useRef(selectedId);
   selectedIdRef.current = selectedId;
 
+  const glbHighlightMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
+
   const isTopDownRef = useRef(isTopDown);
   isTopDownRef.current = isTopDown;
 
@@ -812,7 +814,8 @@ export const InteractiveMapPage: React.FC = () => {
     // Carga automática de /models/casa.glb (prueba de 3 casas juntas con material/textura CristalVentana)
     let isDisposed = false;
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    dracoLoader.setDecoderPath('/draco/');
+    dracoLoader.preload();
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
@@ -835,6 +838,7 @@ export const InteractiveMapPage: React.FC = () => {
             const modelRoot = gltf.scene;
             const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
             const matchedWindowSet = new Set<THREE.MeshStandardMaterial>();
+            const glbHighlightSet = new Set<THREE.MeshStandardMaterial>();
 
             // Normalizamos escala y apoyamos la base exactamente sobre la cota de la finca
             const rawBox = new THREE.Box3().setFromObject(modelRoot);
@@ -896,7 +900,12 @@ export const InteractiveMapPage: React.FC = () => {
                   stdCandidate.roughnessMap.anisotropy = maxAniso;
                 }
 
-                if (!isCristalVentana) return origMat;
+                if (!isCristalVentana) {
+                  if (origMat instanceof THREE.MeshStandardMaterial) {
+                    glbHighlightSet.add(origMat);
+                  }
+                  return origMat;
+                }
 
                 let winMat: THREE.MeshStandardMaterial;
                 if (origMat instanceof THREE.MeshStandardMaterial) {
@@ -925,6 +934,7 @@ export const InteractiveMapPage: React.FC = () => {
             });
 
             scene.add(holder);
+            glbHighlightMatsRef.current = Array.from(glbHighlightSet);
 
             // Ocultamos los 3 cubos procedurales de las casas 1-3 y alineamos sus pines sobre cada una de las 3 casas del .glb
             const houseOffsets: Array<[string, number]> = [
@@ -1103,6 +1113,17 @@ export const InteractiveMapPage: React.FC = () => {
       const canvasH = container.clientHeight || window.innerHeight;
       const activeId = selectedIdRef.current;
       const visSet = visibleIdSetRef.current;
+      const isGlbGroupSelected =
+        activeId === 'malbec' || activeId === 'merlot' || activeId === 'bodegas-marcos';
+
+      for (const mat of glbHighlightMatsRef.current) {
+        if (isGlbGroupSelected) {
+          mat.emissive.setHex(0x2b7fff);
+          mat.emissiveIntensity = 0.85 + Math.sin(t * 3.5) * 0.2;
+        } else {
+          mat.emissiveIntensity = 0;
+        }
+      }
 
       for (const node of nodesRef.current) {
         const grp = nodeMeshes.get(node.id);
@@ -1114,9 +1135,25 @@ export const InteractiveMapPage: React.FC = () => {
           grp.visible = isVisible;
           const halo = grp.getObjectByName('halo') as THREE.Mesh | undefined;
           if (halo && halo.material instanceof THREE.MeshBasicMaterial) {
-            halo.material.opacity = isSelected ? 0.72 + Math.sin(t * 4) * 0.18 : 0.22;
-            const s = isSelected ? 1.18 + Math.sin(t * 3) * 0.06 : 1;
+            halo.material.color.setHex(isSelected ? 0x3898ff : 0xc5a572);
+            halo.material.opacity = isSelected ? 0.92 + Math.sin(t * 4) * 0.08 : 0.22;
+            const s = isSelected ? 1.32 + Math.sin(t * 3.2) * 0.08 : 1;
             halo.scale.set(s, s, 1);
+          }
+
+          const arch = grp.getObjectByName('placeholder-arch');
+          if (arch && arch.visible) {
+            arch.traverse((obj) => {
+              if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
+                if (obj.material.userData?.isWindow) return;
+                if (isSelected) {
+                  obj.material.emissive.setHex(0x2b7fff);
+                  obj.material.emissiveIntensity = 0.95 + Math.sin(t * 3.5) * 0.2;
+                } else {
+                  obj.material.emissiveIntensity = 0;
+                }
+              }
+            });
           }
         }
 
