@@ -84,9 +84,9 @@ const ATMOSPHERES: Record<AtmosphereId, AtmospherePreset> = {
     fogHex: 0x25292f,
     fogDensity: 0.024,
     ambientHex: 0xf8f5ef,
-    ambientIntensity: 1.25,
+    ambientIntensity: 1.0,
     sunHex: 0xfff8eb,
-    sunIntensity: 2.55,
+    sunIntensity: 4.15,
     sunPos: [0, 22, 0.35],
     rimHex: 0xc5a572,
     rimIntensity: 0.9,
@@ -118,9 +118,9 @@ const ATMOSPHERES: Record<AtmosphereId, AtmospherePreset> = {
     fogHex: 0x0e0d14,
     fogDensity: 0.036,
     ambientHex: 0x8ea0c2,
-    ambientIntensity: 0.75,
+    ambientIntensity: 1.0,
     sunHex: 0xb4c7ea,
-    sunIntensity: 1.25,
+    sunIntensity: 1.75,
     sunPos: [-5, 10, -7],
     rimHex: 0xc5a572,
     rimIntensity: 3.1,
@@ -161,10 +161,10 @@ interface SunControlValues {
 
 const DEFAULT_SUN_CONTROLS: Record<AtmosphereId, SunControlValues> = {
   dia: {
-    intensity: 2.55,
-    azimuthDeg: 0,
-    elevationDeg: 90,
-    ambientIntensity: 1.25,
+    intensity: 4.15,
+    azimuthDeg: 54,
+    elevationDeg: 30,
+    ambientIntensity: 1.0,
   },
   atardecer: {
     intensity: 5.1,
@@ -173,10 +173,10 @@ const DEFAULT_SUN_CONTROLS: Record<AtmosphereId, SunControlValues> = {
     ambientIntensity: 1.7,
   },
   noche: {
-    intensity: 1.25,
-    azimuthDeg: 215,
-    elevationDeg: 49,
-    ambientIntensity: 0.75,
+    intensity: 1.75,
+    azimuthDeg: 139,
+    elevationDeg: 36,
+    ambientIntensity: 1.0,
   },
 };
 
@@ -827,14 +827,9 @@ export const InteractiveMapPage: React.FC = () => {
       return hillRidge * 0.3 + castleMound + undulation;
     };
 
-    fetch('/models/casa.glb', { method: 'HEAD' })
-      .then((res) => {
-        const ct = (res.headers.get('content-type') || '').toLowerCase();
-        if (!res.ok || ct.includes('text/html')) return;
-
-        gltfLoader.load(
-          '/models/casa.glb',
-          (gltf) => {
+    gltfLoader.load(
+      '/models/casa.glb',
+      (gltf) => {
             if (isDisposed) return;
 
             const modelRoot = gltf.scene;
@@ -985,15 +980,11 @@ export const InteractiveMapPage: React.FC = () => {
             o.targetRadius = initialW < 768 ? 5.6 : 3.9;
             o.targetPolar = 1.02;
           },
-          undefined,
-          () => {
-            // Si el archivo está corrupto o aún escribiéndose, mantenemos la maqueta base sin romper la escena
-          },
-        );
-      })
-      .catch(() => {
-        // Sin casa.glb todavía: funciona la maqueta arquitectónica por defecto
-      });
+      undefined,
+      () => {
+        // Sin casa.glb todavía o archivo corrupto: funciona la maqueta arquitectónica por defecto
+      },
+    );
 
     // Controles táctiles + puntero (Orbit 1 dedo/mouse + Pinch 2 dedos + Wheel zoom)
     const el = renderer.domElement;
@@ -1289,7 +1280,7 @@ export const InteractiveMapPage: React.FC = () => {
           BARRA SUPERIOR FLOTANTE DE NAVEGACIÓN & FILTROS
           ========================================================================= */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-40 flex flex-col gap-2.5 p-3 sm:p-5">
-        <div className="pointer-events-auto flex items-center justify-between gap-2">
+        <div className="pointer-events-auto flex items-start sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/alojamientos"
@@ -1321,7 +1312,7 @@ export const InteractiveMapPage: React.FC = () => {
                   o.targetRadius = window.innerWidth < 768 ? 5.2 : 3.75;
                   o.targetPolar = 1.04;
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C5A572]/50 bg-[#4A1521]/85 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F6F3EE] backdrop-blur-xl transition hover:border-[#C5A572] cursor-pointer"
+                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C5A572]/50 bg-[#4A1521]/85 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F6F3EE] backdrop-blur-xl transition hover:border-[#C5A572] cursor-pointer"
                 title="Acercar cámara a las 3 casas 3D (casa.glb)"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#C5A572]" />
@@ -1330,7 +1321,7 @@ export const InteractiveMapPage: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -1338,7 +1329,7 @@ export const InteractiveMapPage: React.FC = () => {
                 setDrawerListOpen((v) => !v);
               }}
               aria-expanded={drawerListOpen}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
+              className={`inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full border px-3 sm:px-3.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
                 drawerListOpen
                   ? 'border-[#C5A572] bg-[#C5A572] text-[#141110]'
                   : 'border-[#F6F3EE]/20 bg-[#141110]/85 text-[#F6F3EE] hover:border-[#C5A572]'
@@ -1355,7 +1346,7 @@ export const InteractiveMapPage: React.FC = () => {
                 setMobileControlsOpen((v) => !v);
               }}
               aria-expanded={mobileControlsOpen}
-              className={`md:hidden inline-flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
+              className={`md:hidden inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
                 mobileControlsOpen || isAutoTour || isTopDown
                   ? 'border-[#C5A572] bg-[#4A1521] text-[#F6F3EE]'
                   : 'border-[#F6F3EE]/20 bg-[#141110]/85 text-[#F6F3EE]'
