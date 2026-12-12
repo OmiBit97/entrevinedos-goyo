@@ -8,13 +8,11 @@ import {
   ArrowUpRight,
   BedDouble,
   CalendarCheck,
-  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   Compass,
-  Copy,
   Layers,
   List,
   Maximize2,
@@ -210,23 +208,8 @@ export const InteractiveMapPage: React.FC = () => {
   );
   const [drawerListOpen, setDrawerListOpen] = useState(false);
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
-  const [sunEditorOpen, setSunEditorOpen] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
-  );
-  const [sunControlsByMode, setSunControlsByMode] = useState<Record<AtmosphereId, SunControlValues>>(
-    () => ({
-      dia: { ...DEFAULT_SUN_CONTROLS.dia },
-      atardecer: { ...DEFAULT_SUN_CONTROLS.atardecer },
-      noche: { ...DEFAULT_SUN_CONTROLS.noche },
-    }),
-  );
-  const [sunCopied, setSunCopied] = useState(false);
   const [glSupported, setGlSupported] = useState(true);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [glbLoadedInfo, setGlbLoadedInfo] = useState<{
-    loaded: boolean;
-    windowCount: number;
-  }>({ loaded: false, windowCount: 0 });
   const atmosphereRef = useRef<AtmosphereId>(atmosphere);
   atmosphereRef.current = atmosphere;
 
@@ -516,39 +499,12 @@ export const InteractiveMapPage: React.FC = () => {
     }
   };
 
-  const currentSun = sunControlsByMode[atmosphere];
-
-  const updateCurrentSun = (patch: Partial<SunControlValues>) => {
-    setSunControlsByMode((prev) => ({
-      ...prev,
-      [atmosphere]: {
-        ...prev[atmosphere],
-        ...patch,
-      },
-    }));
-  };
-
-  const resetCurrentSun = () => {
-    setSunControlsByMode((prev) => ({
-      ...prev,
-      [atmosphere]: { ...DEFAULT_SUN_CONTROLS[atmosphere] },
-    }));
-  };
-
-  const copyCurrentSunValues = () => {
-    const label = ATMOSPHERES[atmosphere].label;
-    const summary = `${label} -> Intensidad Sol: ${currentSun.intensity.toFixed(2)} | Perspectiva: ${Math.round(currentSun.azimuthDeg)}° | Elevación: ${Math.round(currentSun.elevationDeg)}° | Luz Ambiental: ${currentSun.ambientIntensity.toFixed(2)}`;
-    navigator.clipboard?.writeText(summary).catch(() => {});
-    setSunCopied(true);
-    window.setTimeout(() => setSunCopied(false), 1800);
-  };
-
-  // Aplicar atmósfera dinámica y controles en tiempo real del sol
+  // Aplicar atmósfera dinámica
   useEffect(() => {
     const ctrl = sceneControllersRef.current;
     if (!ctrl) return;
     const preset = ATMOSPHERES[atmosphere];
-    const sunCfg = sunControlsByMode[atmosphere];
+    const sunCfg = DEFAULT_SUN_CONTROLS[atmosphere];
     const computedPos = computeSunWorldPosition(sunCfg.azimuthDeg, sunCfg.elevationDeg);
 
     ctrl.scene.background = new THREE.Color(preset.skyHex);
@@ -567,7 +523,7 @@ export const InteractiveMapPage: React.FC = () => {
       mat.emissiveIntensity = preset.windowGlowIntensity;
     }
     applyCristalVentanaAtmosphere(ctrl.cristalVentanaMats, atmosphere);
-  }, [atmosphere, sunControlsByMode]);
+  }, [atmosphere]);
 
   // Inicialización de escena Three.js interactiva y proyección 3D->2D de marcadores
   useEffect(() => {
@@ -605,7 +561,7 @@ export const InteractiveMapPage: React.FC = () => {
     container.appendChild(renderer.domElement);
 
     // Iluminación del Terroir
-    const initSunCfg = sunControlsByMode[atmosphere];
+    const initSunCfg = DEFAULT_SUN_CONTROLS[atmosphere];
     const ambient = new THREE.AmbientLight(preset.ambientHex, initSunCfg.ambientIntensity);
     scene.add(ambient);
 
@@ -978,11 +934,6 @@ export const InteractiveMapPage: React.FC = () => {
 
             applyCristalVentanaAtmosphere(cristalVentanaMats, atmosphereRef.current);
 
-            setGlbLoadedInfo({
-              loaded: true,
-              windowCount: matchedWindowSet.size,
-            });
-
             // Encuadramos suavemente hacia la fachada frontal (+Z) del conjunto 3D recién cargado
             const o = orbitRef.current;
             o.targetLookAt.set(anchorX, groundY + 0.38, anchorZ);
@@ -1115,11 +1066,12 @@ export const InteractiveMapPage: React.FC = () => {
       const visSet = visibleIdSetRef.current;
       const isGlbGroupSelected =
         activeId === 'malbec' || activeId === 'merlot' || activeId === 'bodegas-marcos';
+      const blinkPulse = 0.5 + 0.5 * Math.sin(t * 4.5);
 
       for (const mat of glbHighlightMatsRef.current) {
         if (isGlbGroupSelected) {
           mat.emissive.setHex(0x2b7fff);
-          mat.emissiveIntensity = 0.85 + Math.sin(t * 3.5) * 0.2;
+          mat.emissiveIntensity = 0.12 + blinkPulse * 0.52;
         } else {
           mat.emissiveIntensity = 0;
         }
@@ -1136,8 +1088,8 @@ export const InteractiveMapPage: React.FC = () => {
           const halo = grp.getObjectByName('halo') as THREE.Mesh | undefined;
           if (halo && halo.material instanceof THREE.MeshBasicMaterial) {
             halo.material.color.setHex(isSelected ? 0x3898ff : 0xc5a572);
-            halo.material.opacity = isSelected ? 0.92 + Math.sin(t * 4) * 0.08 : 0.22;
-            const s = isSelected ? 1.32 + Math.sin(t * 3.2) * 0.08 : 1;
+            halo.material.opacity = isSelected ? 0.35 + blinkPulse * 0.6 : 0.22;
+            const s = isSelected ? 1.18 + blinkPulse * 0.2 : 1;
             halo.scale.set(s, s, 1);
           }
 
@@ -1148,7 +1100,7 @@ export const InteractiveMapPage: React.FC = () => {
                 if (obj.material.userData?.isWindow) return;
                 if (isSelected) {
                   obj.material.emissive.setHex(0x2b7fff);
-                  obj.material.emissiveIntensity = 0.95 + Math.sin(t * 3.5) * 0.2;
+                  obj.material.emissiveIntensity = 0.15 + blinkPulse * 0.55;
                 } else {
                   obj.material.emissiveIntensity = 0;
                 }
@@ -1336,26 +1288,6 @@ export const InteractiveMapPage: React.FC = () => {
                 Finca Entreviñedos &amp; La Muralla ({nodes.length} enclaves)
               </span>
             </div>
-
-            {glbLoadedInfo.loaded && (
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAutoTour(false);
-                  setIsTopDown(false);
-                  const o = orbitRef.current;
-                  o.targetLookAt.set(-2.85, 0.45, -0.85);
-                  o.targetAzimuth = 0.18;
-                  o.targetRadius = window.innerWidth < 768 ? 5.2 : 3.75;
-                  o.targetPolar = 1.04;
-                }}
-                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C5A572]/50 bg-[#4A1521]/85 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F6F3EE] backdrop-blur-xl transition hover:border-[#C5A572] cursor-pointer"
-                title="Acercar cámara a las 3 casas 3D (casa.glb)"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[#C5A572]" />
-                <span>3D Casas Activo</span>
-              </button>
-            )}
           </div>
 
           <div className="flex flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2 shrink-0">
@@ -1461,170 +1393,9 @@ export const InteractiveMapPage: React.FC = () => {
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setDrawerListOpen(false);
-                setSunEditorOpen((v) => !v);
-              }}
-              aria-expanded={sunEditorOpen}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xl transition cursor-pointer ${
-                sunEditorOpen
-                  ? 'border-[#C5A572] bg-[#C5A572] text-[#141110]'
-                  : 'border-[#C5A572]/40 bg-[#141110]/85 text-[#F6F3EE] hover:border-[#C5A572]'
-              }`}
-            >
-              <Sun className="h-3.5 w-3.5" />
-              <span>Editor Sol</span>
-            </button>
           </div>
         </div>
       </header>
-
-      {/* =========================================================================
-          EDITOR DE SOL EN TIEMPO REAl (INTENSIDAD, PERSPECTIVA Y ELEVACIÓN)
-          ========================================================================= */}
-      {sunEditorOpen && !drawerListOpen && (
-        <aside
-          aria-label="Editor del sol en tiempo real"
-          className="pointer-events-auto absolute right-3 top-16 md:right-5 md:top-[112px] z-30 w-[min(19.5rem,calc(100vw-1.5rem))] rounded-2xl border border-[#C5A572]/40 bg-[#181413]/94 p-3.5 shadow-2xl backdrop-blur-xl space-y-3"
-        >
-          <div className="flex items-center justify-between border-b border-[#F6F3EE]/10 pb-2">
-            <div className="flex items-center gap-1.5">
-              <Sun className="h-3.5 w-3.5 text-[#C5A572]" />
-              <span className="font-technical text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A572]">
-                Sol en vivo · {ATMOSPHERES[atmosphere].label}
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={resetCurrentSun}
-                title="Restablecer valores de este modo"
-                className="flex h-6 items-center gap-1 rounded-full bg-[#241E1C] px-2 text-[9px] font-semibold uppercase tracking-wider text-[#D8CFC2] hover:text-[#F6F3EE] cursor-pointer"
-              >
-                <RotateCcw className="h-2.5 w-2.5 text-[#C5A572]" />
-                <span>Reset</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSunEditorOpen(false)}
-                aria-label="Cerrar editor de sol"
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-[#241E1C] text-[#D8CFC2] hover:text-[#F6F3EE] cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            {/* 1. Intensidad Solar */}
-            <label className="block space-y-1">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[#E6DDD0]">Intensidad Sol</span>
-                <span className="font-technical text-[#C5A572]">
-                  {currentSun.intensity.toFixed(2)}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={6}
-                step={0.05}
-                value={currentSun.intensity}
-                onChange={(e) => updateCurrentSun({ intensity: parseFloat(e.target.value) })}
-                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
-              />
-            </label>
-
-            {/* 2. Perspectiva / Orientación Horizontal (Azimut 0-360°) */}
-            <label className="block space-y-1">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[#E6DDD0]">Perspectiva (Giro)</span>
-                <span className="font-technical text-[#C5A572]">
-                  {Math.round(currentSun.azimuthDeg)}°
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={360}
-                step={1}
-                value={currentSun.azimuthDeg}
-                onChange={(e) => updateCurrentSun({ azimuthDeg: parseFloat(e.target.value) })}
-                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
-              />
-              <div className="flex justify-between text-[9px] font-technical uppercase tracking-wider text-[#8C8175]">
-                <span>0° Frente</span>
-                <span>90° Este</span>
-                <span>180° Norte</span>
-                <span>270° Oeste</span>
-              </div>
-            </label>
-
-            {/* 3. Elevación Solar (2°-90°) */}
-            <label className="block space-y-1">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[#E6DDD0]">Elevación</span>
-                <span className="font-technical text-[#C5A572]">
-                  {Math.round(currentSun.elevationDeg)}°
-                </span>
-              </div>
-              <input
-                type="range"
-                min={2}
-                max={90}
-                step={1}
-                value={currentSun.elevationDeg}
-                onChange={(e) => updateCurrentSun({ elevationDeg: parseFloat(e.target.value) })}
-                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
-              />
-              <div className="flex justify-between text-[9px] font-technical uppercase tracking-wider text-[#8C8175]">
-                <span>2° Rasante</span>
-                <span>45° Media</span>
-                <span>90° Cenital</span>
-              </div>
-            </label>
-
-            {/* 4. Luz Ambiental (contraste de sombras) */}
-            <label className="block space-y-1 pt-0.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[#E6DDD0]">Luz Ambiental</span>
-                <span className="font-technical text-[#C5A572]">
-                  {currentSun.ambientIntensity.toFixed(2)}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={3}
-                step={0.05}
-                value={currentSun.ambientIntensity}
-                onChange={(e) => updateCurrentSun({ ambientIntensity: parseFloat(e.target.value) })}
-                className="h-1.5 w-full cursor-pointer accent-[#C5A572]"
-              />
-            </label>
-          </div>
-
-          <button
-            type="button"
-            onClick={copyCurrentSunValues}
-            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-xl border border-[#C5A572]/40 bg-[#241E1C] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:border-[#C5A572] hover:bg-[#2F2724] cursor-pointer"
-          >
-            {sunCopied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-[#C5A572]" />
-                <span>Valores copiados</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5 text-[#C5A572]" />
-                <span>Copiar valores para fijarlos</span>
-              </>
-            )}
-          </button>
-        </aside>
-      )}
 
       {/* =========================================================================
           POPOVER MINIMALISTA DE CONTROLES "VISTA" EN MÓVIL (< md)

@@ -68,9 +68,7 @@ function AppContent() {
   const { pathname } = useLocation();
   const isStandaloneChrome =
     pathname === '/mapa-finca' ||
-    pathname === '/alojamientos/mapa' ||
-    pathname === '/confirmacion' ||
-    pathname === '/confirmacion.html';
+    pathname === '/alojamientos/mapa';
 
   return (
     <div className="flex min-h-screen flex-col">

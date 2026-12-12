@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { SITE_METADATA } from '../data/siteMetadata';
 import '../styles/misterplan-theme.css';
 
@@ -51,62 +51,81 @@ export const MisterPlanConfirmationPage: React.FC = () => {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#F6F3EE] text-[#1A1615]">
-      {/* Barra superior limpia y sin interferencias para la página oficial de confirmación */}
-      <header className="border-b border-[#EAE3D9] bg-[#141110] px-4 py-3.5 text-[#F6F3EE] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-technical text-[11px] uppercase tracking-[0.15em] text-[#C5A572] transition hover:border-[#C5A572] hover:bg-[#C5A572] hover:text-[#141110]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Volver a Finca Entreviñedos
-            </Link>
-            <img
-              src={SITE_METADATA.assets.logoLight}
-              alt={SITE_METADATA.brandName}
-              className="hidden sm:block h-8 w-auto object-contain"
-            />
-          </div>
-
-          <div className="flex items-center gap-4 text-xs text-[#D8CFC2]/85">
-            <span className="hidden md:inline-flex items-center gap-1.5 text-[#C5A572]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Paso 2 · Confirmación y Pago Oficial Seguro
-            </span>
-            <a
-              href={`tel:${SITE_METADATA.contact.primaryPhone}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#C5A572]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#C5A572]" />
-              {SITE_METADATA.contact.primaryPhoneFormatted}
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Capa oficial exigida por MisterPlan enmarcada en tarjeta editorial limpia */}
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+    <main className="min-h-screen bg-[#F6F3EE] pt-24 sm:pt-28 pb-16 sm:pb-20 text-[#1A1615]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
+        {/* Cabecera idéntica a la página de reserva de alojamiento */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 border-b border-[#D8CFC2] pb-6">
           <div>
-            <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9A7B56]">
-              Finca Entreviñedos · Bodegas Marcos
-            </p>
-            <h1 className="mt-1 font-editorial text-3xl sm:text-4xl font-medium text-[#1A1615]">
+            <Link
+              to="/alojamientos"
+              className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-[0.16em] text-[#5C5349] hover:text-[#4A1521]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Volver a Alojamientos
+            </Link>
+            <h1 className="mt-3 font-editorial text-3xl sm:text-4xl font-medium md:text-5xl">
               Finaliza tu reserva directa
             </h1>
+            <p className="mt-1.5 text-sm text-[#5C5349]">
+              Confirmación oficial y pasarela segura · Sin comisiones de intermediarios.
+            </p>
           </div>
-          <span className="font-technical text-[11px] text-[#5C5349]">
-            Conexión cifrada oficial · Sin comisiones
-          </span>
+
+          <div className="flex flex-wrap items-center gap-2 rounded-full border border-[#D8CFC2] bg-white px-4 py-2 text-xs shadow-sm">
+            <span className="inline-flex items-center gap-1.5 text-[#5C5349]">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#C5A572] font-technical text-[10px] font-bold text-[#141110]">
+                ✓
+              </span>
+              Estancia
+            </span>
+            <span className="text-[#D8CFC2]">/</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#4A1521]">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#4A1521] font-technical text-[10px] font-bold text-[#F6F3EE]">
+                2
+              </span>
+              Datos y Pago Seguro
+            </span>
+          </div>
         </div>
 
-        <div className="fev-mrplan-confirmation-wrapper rounded-3xl border border-[#D8CFC2] bg-white p-4 sm:p-7 shadow-xl">
+        {/* Contenedor oficial MisterPlan con estética unificada Finca Entreviñedos (tarjetas sobre #F6F3EE) */}
+        <div className="mt-6 sm:mt-8 fev-mrplan-confirmation-wrapper">
           <div
             ref={containerRef}
             className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full"
           />
+        </div>
+
+        {/* Garantía y Asistencia Directa (idéntica a BookingPortalPage) */}
+        <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4 rounded-2xl border border-[#D8CFC2] bg-white p-5 text-xs text-[#5C5349] shadow-sm">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#4A1521]" />
+            <span>
+              ¿Necesitas ayuda para completar tu reserva o añadir una{' '}
+              <Link to="/catas" className="font-semibold text-[#4A1521] underline">
+                Cata con Magia
+              </Link>
+              ? Te atendemos personalmente:
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={`tel:${SITE_METADATA.contact.primaryPhone}`}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#1A1615] hover:text-[#4A1521]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#4A1521]" />
+              {SITE_METADATA.contact.primaryPhoneFormatted}
+            </a>
+            <a
+              href={`https://wa.me/${SITE_METADATA.contact.whatsappNumber}?text=${encodeURIComponent('Hola Finca Entreviñedos, necesito ayuda con mi reserva directa.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#4A1521] hover:underline"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp Recepción
+            </a>
+          </div>
         </div>
       </div>
     </main>
