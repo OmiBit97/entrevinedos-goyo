@@ -460,20 +460,34 @@
   font-family: var(--font-sans) !important;
 }
 
-/* Forzar nuestras tipografías en TODOS los nodos internos de MisterPlan */
-.fev-mrplan-confirmation-wrapper :where(*:not(i):not(.fa):not([class*="glyphicon"])) {
+/* Forzar nuestras tipografías en TODOS los nodos internos de MisterPlan (alta especificidad para vencer estilos inyectados) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion *:not(i):not(.fa):not([class*="glyphicon"]),
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .elp_Contenido *:not(i):not(.fa):not([class*="glyphicon"]) {
   font-family: var(--font-sans) !important;
 }
 
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper h1,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper h2,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper h3,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper h4,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg2_confirmacion_h3,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg2_cuadro_importe_total,
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [class*="importe"],
-.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [class*="precio"] {
+/* Serif editorial ONLY en títulos principales e importes (vence a la regla base por especificidad) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion h1.fev-dummy,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .page_2_head h3.bdg2_confirmacion_h3,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_fila_concepto .bdg_concepto_texto_titulo,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_capa_info_adicional .bdg_filahab_nombre,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_capa_info_adicional .bdg_filahab_nombre > span:first-child,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_padre_concepto_precio .bdg_texto_precio_final_conc,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .page2_sub_main1 #bdg_precio_final,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .page2_sub_main1 .price_pax,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve .bdg2_cuadro_importe_total {
   font-family: var(--font-serif) !important;
+}
+
+/* Mono técnico ONLY en etiquetas de campo, badges y micro-etiquetas (vence a la regla base) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion form.form-horizontal > .form-group > label,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_capa_info_adicional .bdg_filahab_nombre_agrupacion,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_capa_info_adicional .bdg_filahab_caracteristicas,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_capa_info_adicional .bdg_filainforeserva_t1,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_fila_concepto .bdg_btn_info_adicional,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_info_completo_anticipo .bdg_texto_info_precio_final_conc,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .page2_sub_main1 .pri_pax > span:first-child {
+  font-family: var(--font-mono) !important;
 }
 
 /* Formulario Datos personales: rejilla compacta 2–3 columnas sobre .form-horizontal (sin clipping) */
@@ -555,7 +569,7 @@
   border-radius: 0 !important;
 }
 
-/* Las 3 tarjetas principales (Conceptos, Datos personales, Modalidad de pago) con diseño 100% idéntico */
+/* Las 3 tarjetas principales (Conceptos, Datos personales, Modalidad de pago) con acabado boutique */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago,
@@ -565,14 +579,53 @@
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .panel-default {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  border: 1px solid #D8CFC2 !important;
+  border: 1px solid #E2D9CC !important;
   border-radius: 24px !important;
   overflow: hidden !important;
-  margin-bottom: 18px !important;
-  box-shadow: 0 8px 28px rgba(26, 22, 21, 0.04) !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 14px 40px -12px rgba(26, 22, 21, 0.08) !important;
   display: flow-root !important;
   float: none !important;
   width: 100% !important;
+}
+
+/* Badges numerados 01 / 02 / 03 en las cabeceras para dar ritmo y jerarquía editorial */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 h3.bdg2_confirmacion_h3::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente h3.bdg2_confirmacion_h3::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago h3.bdg2_confirmacion_h3::before {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: #F6F3EE !important;
+  border: 1px solid #D8CFC2 !important;
+  color: #4A1521 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  margin-right: 12px !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 h3.bdg2_confirmacion_h3::before {
+  content: "01" !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente h3.bdg2_confirmacion_h3::before {
+  content: "02" !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago h3.bdg2_confirmacion_h3::before {
+  content: "03" !important;
+}
+/* Estado completado (✓ dorado) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2.fev-step-done h3.bdg2_confirmacion_h3::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente.fev-step-done h3.bdg2_confirmacion_h3::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-done h3.bdg2_confirmacion_h3::before {
+  content: "✓" !important;
+  background: #C5A572 !important;
+  border-color: #C5A572 !important;
+  color: #141110 !important;
 }
 
 /* Padding interior uniforme en Datos personales y Modalidad de pago */
@@ -582,6 +635,135 @@
   padding: 20px 24px 22px 24px !important;
   display: flow-root !important;
   clear: both !important;
+}
+
+/* Acordeón progresivo en los 3 pasos (01, 02, 03) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago {
+  scroll-margin-top: 96px !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 > .page_2_head,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .page_2_head,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .page_2_head {
+  cursor: pointer !important;
+  user-select: none !important;
+  position: relative !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 > .page_2_head:hover h3.bdg2_confirmacion_h3,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .page_2_head:hover h3.bdg2_confirmacion_h3,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .page_2_head:hover h3.bdg2_confirmacion_h3 {
+  background-color: #FBF9F6 !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 > .page_2_head h3.bdg2_confirmacion_h3,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .page_2_head h3.bdg2_confirmacion_h3,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .page_2_head h3.bdg2_confirmacion_h3 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding-right: 22px !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 > .page_2_head h3.bdg2_confirmacion_h3::after,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .page_2_head h3.bdg2_confirmacion_h3::after,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .page_2_head h3.bdg2_confirmacion_h3::after {
+  content: "Ocultar ▴" !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #4A1521 !important;
+  background: #F6F3EE !important;
+  border: 1px solid #D8CFC2 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .fev-step-collapsed > .page_2_head h3.bdg2_confirmacion_h3 {
+  border-bottom-color: transparent !important;
+  border-radius: 24px !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2.fev-step-collapsed > .page_2_head h3.bdg2_confirmacion_h3::after {
+  content: "Ver resumen ▾" !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente.fev-step-collapsed > .page_2_head h3.bdg2_confirmacion_h3::after {
+  content: "Completar datos ▾" !important;
+  background: #4A1521 !important;
+  border-color: #4A1521 !important;
+  color: #F6F3EE !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-collapsed > .page_2_head h3.bdg2_confirmacion_h3::after {
+  content: "Abrir y pagar ▾" !important;
+  background: #4A1521 !important;
+  border-color: #4A1521 !important;
+  color: #F6F3EE !important;
+  box-shadow: 0 6px 18px rgba(74, 21, 33, 0.24) !important;
+}
+
+/* Cuerpos plegables de 01, 02 y 03 */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2.fev-step-collapsed > .page2_reserve_main,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2.fev-step-collapsed > .page2_sub_main1,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente.fev-step-collapsed > .reserve_form_main,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-collapsed > .reserve_form_main {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top-width: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Scroll interno contenido en 03 Modalidad de pago */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .reserve_form_main {
+  max-height: 540px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #C5A572 #F6F3EE !important;
+  opacity: 1 !important;
+  transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease !important;
+}
+@media (max-width: 768px) {
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .reserve_form_main {
+    max-height: 62dvh !important;
+  }
+}
+
+/* Botón "Continuar a tus datos →" en el pie de 01 Conceptos */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .fev-step1-next-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: #4A1521 !important;
+  color: #F6F3EE !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 11px 22px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  margin-right: auto !important;
+  box-shadow: 0 8px 20px rgba(74, 21, 33, 0.2) !important;
+  transition: background-color 0.2s ease !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .fev-step1-next-btn:hover {
+  background: #631D2C !important;
 }
 
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_capa_reservar_condiciones {
@@ -817,11 +999,14 @@
   background-color: #FFFFFF !important;
   border: 1px solid #D8CFC2 !important;
   border-radius: 999px !important;
-  padding: 5px 14px 5px 28px !important;
-  background-position: 10px center !important;
-  font-size: 11px !important;
+  padding: 6px 16px 6px 34px !important;
+  background-position: 12px center !important;
+  background-size: 12px auto !important;
+  background-repeat: no-repeat !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   color: #4A1521 !important;
   margin: 0 !important;
@@ -830,16 +1015,197 @@
 }
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_btn_info_adicional:hover {
   border-color: #4A1521 !important;
+  background-color: #FBF9F6 !important;
 }
 
+/* ==========================================================================
+   4C. DESPLEGABLE "+ INFO" DENTRO DE CONCEPTOS (#bdg_info_adicional_0)
+       Elimina scrollbars horizontales, iconos naranjas y cajas grises crudas.
+   ========================================================================== */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional {
+  float: none !important;
+  width: 100% !important;
+  clear: both !important;
+  margin-top: 12px !important;
+  overflow: visible !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional > div {
+  float: none !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+/* Sub-tarjetas limpias estilo Malbec (#FFFFFF + borde suave #E2D9CC) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_conceptos_individuales {
+  float: none !important;
+  width: 100% !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2D9CC !important;
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  margin: 0 !important;
+  color: #5C5349 !important;
+  box-shadow: 0 4px 16px rgba(26, 22, 21, 0.03) !important;
+  overflow: hidden !important;
+}
+
+/* Eliminar el scrollbar horizontal y alinear las celdas internas en columna limpia */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional table,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional tbody,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional tr,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional td {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+/* Fila de "👥👥👥👥 2 noches = 500,00€ x1" en una sola línea limpia */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional td[align="right"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  padding-top: 6px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1A1615 !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_capa_info_adicional .bloque_ {
+  margin-bottom: 0 !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filahab_nombre {
+  font-family: var(--font-serif) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: #1A1615 !important;
+  line-height: 1.25 !important;
+  margin-bottom: 4px !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filahab_nombre_agrupacion {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+  color: #9A7B56 !important;
+  margin-left: 6px !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filahab_caracteristicas {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  color: #9A7B56 !important;
+  margin-bottom: 8px !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_filahab_precios,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion .bdg_filahab_precios * {
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #5C5349 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filahab_precios {
+  padding-bottom: 10px !important;
+  margin-bottom: 8px !important;
+  border-bottom: 1px solid #EAE3D9 !important;
+}
+
+/* Iconos de personas naranjas -> tono burdeos/bronce discreto */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper img[src*="persona_ico"] {
+  filter: sepia(0.8) hue-rotate(-34deg) saturate(1.4) brightness(0.42) !important;
+  height: 14px !important;
+  width: auto !important;
+  vertical-align: middle !important;
+  margin-right: 2px !important;
+}
+
+/* Segunda sub-tarjeta: RESERVA DIRECTA - Pago directo a la empresa */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filainforeserva_z1 {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  color: #5C5349 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filainforeserva_z1 > div {
+  float: none !important;
+  width: 100% !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filainforeserva_t1 {
+  display: block !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+  color: #4A1521 !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid #EAE3D9 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_filainforeserva_z1 br:first-of-type {
+  display: none !important;
+}
+
+/* Enlace "+Info" de condiciones en burdeos (nunca azul) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .expf_texto_enlace,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_ver_condiciones_evnt {
+  color: #4A1521 !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(74, 21, 33, 0.4) !important;
+  cursor: pointer !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .expf_texto_enlace:hover,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_ver_condiciones_evnt:hover {
+  color: #9A7B56 !important;
+}
+
+/* Contenedor de precios inferior bien alineado (Total + Anticipo en líneas limpias) */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_padre_concepto_precio {
   float: none !important;
   margin-left: auto !important;
   max-width: none !important;
+  width: auto !important;
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: baseline !important;
-  gap: 8px 12px !important;
+  justify-content: flex-end !important;
+  gap: 6px 14px !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_info_completo_anticipo {
+  float: none !important;
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2D9CC !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_info_completo_anticipo .bdg_texto_info_precio_final_conc {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #9A7B56 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_info_completo_anticipo .bdg_texto_precio_final_conc {
+  font-family: var(--font-serif) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #4A1521 !important;
 }
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_texto_info_precio_final_conc {
   float: none !important;
@@ -856,7 +1222,7 @@
   margin: 0 !important;
 }
 
-/* Pie de Conceptos: Importe + Impuestos incluidos alineado y limpio */
+/* Pie de Conceptos: botón Continuar a la izquierda + Importe a la derecha */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .page2_sub_main1 {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
@@ -866,8 +1232,10 @@
   width: 100% !important;
   margin: 0 !important;
   display: flex !important;
-  justify-content: flex-end !important;
-  align-items: baseline !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px 16px !important;
 }
 
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .page2_sub_main1 .pri_pax {
@@ -945,15 +1313,33 @@
   font-weight: 600 !important;
 }
 
-/* Barra inferior de total (.sub_reserve) */
+/* Barra inferior de total (.sub_reserve) -> Remate editorial obsidiana + oro */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  border: 1px solid #D8CFC2 !important;
-  border-radius: 20px !important;
-  padding: 18px 24px !important;
-  margin-top: 14px !important;
-  box-shadow: 0 12px 32px rgba(26, 22, 21, 0.06) !important;
+  background: #141110 !important;
+  background-color: #141110 !important;
+  border: 1px solid rgba(197, 165, 114, 0.35) !important;
+  border-radius: 22px !important;
+  padding: 18px 26px !important;
+  margin-top: 16px !important;
+  box-shadow: 0 18px 40px -12px rgba(20, 17, 16, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve::before {
+  content: "TOTAL RESERVA DIRECTA · IVA INCL." !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.18em !important;
+  color: #C5A572 !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve .bdg2_cuadro_importe_total {
+  color: #F6F3EE !important;
+  font-family: var(--font-serif) !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  margin-left: auto !important;
 }
 
 /* Enlaces (+ Info, Ver condiciones) -> Burdeos noble, nunca azul navegador */
@@ -1080,21 +1466,40 @@
   width: 100% !important;
 }
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select.form-control {
-  appearance: auto !important;
-  -webkit-appearance: menulist !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  height: 44px !important;
+  line-height: 1.35 !important;
+  overflow: hidden !important;
+  background: #F6F3EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A1521' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 15px 15px !important;
+  padding-right: 40px !important;
+  cursor: pointer !important;
 }
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select.form-control::picker-icon {
+  display: none !important;
+  content: none !important;
+}
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion #bdg2DatosCliente .form-group::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion #bdg2DatosCliente .form-group::after,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion #bdg2DatosCliente .form-group *::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion #bdg2DatosCliente .form-group *::after,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .form-group::before,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .form-group::after,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .form-group label::before,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .form-group label::after,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select::before,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select::after {
   content: none !important;
   display: none !important;
+  border: 0 !important;
 }
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input:focus,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select:focus,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper textarea:focus {
   border-color: #4A1521 !important;
   background-color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(74, 21, 33, 0.1) !important;
   outline: none !important;
 }
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select + .caret,
@@ -1138,7 +1543,7 @@
     right: 8px !important;
   }
 
-  /* Blindaje responsive móvil para /confirmacion (TBudgetV2Inc) */
+  /* Blindaje y diseño boutique móvil para /confirmacion (TBudgetV2Inc) */
   .fev-mrplan-confirmation-wrapper {
     overflow-x: hidden !important;
     max-width: 100% !important;
@@ -1147,29 +1552,140 @@
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
-  .fev-mrplan-confirmation-wrapper .row {
-    margin-left: 0 !important;
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago {
+    border-radius: 20px !important;
+    margin-bottom: 14px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_contenido_confirmacion h3.bdg2_confirmacion_h3 {
+    font-size: 20px !important;
+    padding: 14px 16px !important;
+    gap: 8px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 h3.bdg2_confirmacion_h3::before,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente h3.bdg2_confirmacion_h3::before,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago h3.bdg2_confirmacion_h3::before {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 10px !important;
+    margin-right: 6px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2 > .page_2_head h3.bdg2_confirmacion_h3::after,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .page_2_head h3.bdg2_confirmacion_h3::after,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .page_2_head h3.bdg2_confirmacion_h3::after {
+    font-size: 9px !important;
+    padding: 5px 10px !important;
+    letter-spacing: 0.1em !important;
+  }
+  /* Conceptos en móvil: imagen panorámica limpia + texto aireado + botón full-width */
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .page2_reserve_main {
+    padding: 14px 14px 10px 14px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > div[style*="float: left"] {
+    float: none !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > div[style*="float: left"] table,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > div[style*="float: left"] tbody,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > div[style*="float: left"] tr,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > div[style*="float: left"] td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada td[width="80"] {
+    width: 100% !important;
+    height: 150px !important;
+    max-height: 150px !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada img.bdg_borde_redondo_10 {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 150px !important;
+    max-height: 150px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 12px !important;
+    display: block !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_concepto_texto_titulo {
+    font-size: 20px !important;
+    padding-right: 32px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > .bdg_espacio_top_10 > .capa_der {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada > .bdg_espacio_top_10 > .capa_der > .capa_der {
+    float: none !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .page2_sub_main1 {
+    padding: 14px 16px 16px 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .page2_sub_main1 .pri_pax {
+    order: 1 !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .fev-step1-next-btn {
+    order: 2 !important;
+    width: 100% !important;
+    padding: 14px 20px !important;
     margin-right: 0 !important;
   }
-  .fev-mrplan-confirmation-wrapper [class*="col-"] {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+  /* Datos personales y Modalidad de pago en móvil: padding táctil y campos de 46px (16px sin zoom iOS) */
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente > .reserve_form_main,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .reserve_form_main {
+    padding: 16px !important;
   }
-  .fev-mrplan-confirmation-wrapper label {
-    display: inline-block;
-    margin-bottom: 4px;
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper form.form-horizontal {
+    gap: 14px !important;
   }
-  .fev-mrplan-confirmation-wrapper input[type="text"],
-  .fev-mrplan-confirmation-wrapper input[type="email"],
-  .fev-mrplan-confirmation-wrapper input[type="tel"],
-  .fev-mrplan-confirmation-wrapper select,
-  .fev-mrplan-confirmation-wrapper textarea {
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input[type="text"],
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input[type="email"],
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input[type="tel"],
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper select,
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper textarea {
+    min-height: 46px !important;
     font-size: 16px !important;
     width: 100% !important;
   }
-  .fev-mrplan-confirmation-wrapper table {
-    display: block;
-    width: 100% !important;
-    overflow-x: auto;
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input[type="checkbox"],
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper input[type="radio"] {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve {
+    padding: 14px 18px !important;
+    flex-wrap: wrap !important;
+    gap: 6px 12px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve::before {
+    font-size: 10px !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .sub_reserve .bdg2_cuadro_importe_total {
+    font-size: 28px !important;
   }
 }

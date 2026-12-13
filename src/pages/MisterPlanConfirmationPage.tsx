@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BookOpen, KeyRound, MessageCircle, Phone, ShieldCheck, Wifi } from 'lucide-react';
 import { SITE_METADATA } from '../data/siteMetadata';
 import '../styles/misterplan-theme.css';
 
@@ -15,6 +15,141 @@ const MRPLAN_CONFIRM_SCRIPT_ID = 'fev-mrplan-confirm-loader';
 
 export const MisterPlanConfirmationPage: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const host = containerRef.current;
+    if (!host) return;
+
+    const boundHeaders = new WeakSet<HTMLElement>();
+    const boundInputs = new WeakSet<HTMLElement>();
+    let autoOpenedStep3 = false;
+
+    const setCollapsed = (section: HTMLElement, collapsed: boolean) => {
+      section.classList.toggle('fev-step-collapsed', collapsed);
+      const head = section.querySelector<HTMLElement>(':scope > .page_2_head');
+      head?.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    };
+
+    const bindAccordionSection = (section: HTMLElement, defaultCollapsed: boolean) => {
+      const head = section.querySelector<HTMLElement>(':scope > .page_2_head');
+      if (!head || boundHeaders.has(head)) return;
+      boundHeaders.add(head);
+
+      setCollapsed(section, defaultCollapsed);
+      head.setAttribute('role', 'button');
+      head.setAttribute('tabindex', '0');
+
+      const toggle = () => {
+        const nextCollapsed = !section.classList.contains('fev-step-collapsed');
+        setCollapsed(section, nextCollapsed);
+        if (!nextCollapsed) {
+          window.setTimeout(() => {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      };
+
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    };
+
+    const setupProgressiveSteps = () => {
+      const step1 = host.querySelector<HTMLElement>('#bdg2PreViewInc_V2');
+      const step2 = host.querySelector<HTMLElement>('#bdg2DatosCliente');
+      const step3 = host.querySelector<HTMLElement>('#bdg2ModoPago');
+
+      // 01 Conceptos empieza abierto; 02 Datos personales y 03 Modalidad de pago empiezan cerrados
+      if (step1) bindAccordionSection(step1, false);
+      if (step2) bindAccordionSection(step2, true);
+      if (step3) bindAccordionSection(step3, true);
+
+      // Botón rápido "Continuar a Datos personales" en el pie de 01 Conceptos
+      if (step1 && step2 && !step1.querySelector('.fev-step1-next-btn')) {
+        const footer = step1.querySelector<HTMLElement>('.page2_sub_main1');
+        if (footer) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fev-step1-next-btn';
+          btn.textContent = 'Continuar a tus datos →';
+          btn.addEventListener('click', () => {
+            step1.classList.add('fev-step-done');
+            setCollapsed(step1, true);
+            setCollapsed(step2, false);
+            window.setTimeout(() => {
+              step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+          });
+          footer.prepend(btn);
+        }
+      }
+
+      // En Modalidad de pago dejamos únicamente el compromiso de pago (sin horarios de check-in/out ni normas de la casa)
+      if (step3) {
+        step3
+          .querySelectorAll<HTMLElement>('.bdg_condiciones_tarjeta')
+          .forEach((box) => {
+            if (box.dataset.fevTrimmed === '1') return;
+            const raw = box.textContent || '';
+            const cutRegex = /Horario\s+de\s+(?:recepci[oó]n\s+)?Check-?in|Horario\s+de\s+Check-?out|NORMAS\s+DE\s+LA\s+CASA/i;
+            const match = cutRegex.exec(raw);
+            if (match && match.index > 0) {
+              box.textContent = raw.slice(0, match.index).trim();
+              box.dataset.fevTrimmed = '1';
+            }
+          });
+      }
+
+      // Al completar los campos obligatorios (*) de 02 Datos personales, abrir 03 Modalidad de pago
+      if (step2 && step3) {
+        const requiredInputs: HTMLInputElement[] = [];
+        step2.querySelectorAll<HTMLElement>('form.form-horizontal > .form-group').forEach((grp) => {
+          const labelText = grp.querySelector('label')?.textContent || '';
+          const input = grp.querySelector<HTMLInputElement>('input');
+          if (input && labelText.includes('(*)')) {
+            requiredInputs.push(input);
+          }
+        });
+
+        const checkStep2Complete = () => {
+          if (requiredInputs.length === 0) return;
+          const allFilled = requiredInputs.every((inp) => {
+            const val = inp.value.trim();
+            if (inp.type === 'email' || inp.id.toLowerCase().includes('email')) {
+              return val.includes('@') && val.includes('.');
+            }
+            return val.length >= 2;
+          });
+
+          step2.classList.toggle('fev-step-done', allFilled);
+          if (allFilled && !autoOpenedStep3) {
+            autoOpenedStep3 = true;
+            setCollapsed(step3, false);
+            window.setTimeout(() => {
+              step3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+          }
+        };
+
+        requiredInputs.forEach((inp) => {
+          if (boundInputs.has(inp)) return;
+          boundInputs.add(inp);
+          inp.addEventListener('input', checkStep2Complete);
+          inp.addEventListener('blur', checkStep2Complete);
+        });
+      }
+    };
+
+    const observer = new MutationObserver(setupProgressiveSteps);
+    observer.observe(host, { childList: true, subtree: true });
+    setupProgressiveSteps();
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const host = containerRef.current;
@@ -94,6 +229,49 @@ export const MisterPlanConfirmationPage: React.FC = () => {
             ref={containerRef}
             className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full"
           />
+        </div>
+
+        {/* Acceso directo a Portal de Huéspedes, Check-In y Normas de la Casa */}
+        <div className="mt-8 rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6 shadow-sm">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#9A7B56]">
+                Portal Digital del Huésped · Tras confirmar tu estancia
+              </p>
+              <p className="mt-1 text-sm text-[#1A1615] font-medium">
+                Accede a los horarios de Check-In/Out, normas de la casa y guía completa de llegada
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/huespedes"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1521] px-4 py-2 font-technical text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
+              >
+                <KeyRound className="h-3.5 w-3.5 text-[#C5A572]" />
+                Portal Huéspedes
+              </Link>
+              <Link
+                to="/check-in"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-2 font-technical text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A1615] transition hover:border-[#4A1521] hover:text-[#4A1521]"
+              >
+                Guía Check-In
+              </Link>
+              <Link
+                to="/normas"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-2 font-technical text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A1615] transition hover:border-[#4A1521] hover:text-[#4A1521]"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-[#9A7B56]" />
+                Normas
+              </Link>
+              <Link
+                to="/clave-wifi"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8CFC2] bg-[#F6F3EE] px-4 py-2 font-technical text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A1615] transition hover:border-[#4A1521] hover:text-[#4A1521]"
+              >
+                <Wifi className="h-3.5 w-3.5 text-[#9A7B56]" />
+                Wi-Fi
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Garantía y Asistencia Directa (idéntica a BookingPortalPage) */}
