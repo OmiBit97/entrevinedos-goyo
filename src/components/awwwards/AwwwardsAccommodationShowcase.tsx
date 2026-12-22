@@ -83,7 +83,7 @@ export const AwwwardsAccommodationShowcase: React.FC<AwwwardsAccommodationShowca
             }
             className="mt-4 rounded-full bg-[#4A1521] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] cursor-pointer"
           >
-            Mostrar las 10 estancias
+            Mostrar las {ACCOMMODATIONS.length} estancias
           </button>
         </div>
       ) : (

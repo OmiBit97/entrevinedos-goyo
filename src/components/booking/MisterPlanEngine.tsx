@@ -39,14 +39,37 @@ interface JQueryLike {
   (selector: string | Element): JQueryChain;
 }
 
+interface MrPlanBudgetInstance {
+  setModuloOrigen?: (modulo: string) => void;
+  setMiniPreview?: (version: number) => void;
+  setFuncV2?: (active: boolean, urlConfirmacion: string) => void;
+  bdg2_setBudget?: (active: boolean) => void;
+}
+
+type MrPlanBudgetConstructor = new (
+  rutaRaiz: string,
+  idIdioma: number,
+  sideLayerHtml: string,
+  extra: string,
+  modulo: string,
+) => MrPlanBudgetInstance;
+
 declare global {
   interface Window {
-    jQuery?: unknown;
+    jQuery?: JQueryLike;
     TWidget?: unknown;
+    TindexDB?: unknown;
+    TBudget?: MrPlanBudgetConstructor;
     iCl?: JQueryLike;
     ews_IniciarExperiencias?: () => void;
+    TSS_setActivarBudget?: (active: boolean) => void;
     BuscarDisponibilidadCasa?: (idCasa: number) => void;
     TSS_en_proceso_de_carga?: boolean;
+    usar_cesta_compra?: boolean;
+    ews_usar_cesta_compra?: boolean;
+    WDG_usar_cesta_compra?: boolean;
+    TSS_usar_cesta_compra?: boolean;
+    expb_usar_cesta_compra?: boolean;
     ExperienceSystem?: unknown;
     Budget?: unknown;
   }
@@ -88,7 +111,16 @@ interface ParsedLiveHouse {
 const MRPLAN_SCRIPT_ID = 'fev-mrplan-twidget-loader';
 const MRPLAN_JQUERY_ID = 'fev-mrplan-jquery-preload';
 const MRPLAN_JQUERY_URL =
-  'https://www.mrplan.es/experiencias/lib/jquery/lib/jquery-3.3.1.min.js';
+  'https://www.mrplan.es/experiencias/lib/jquery/lib/jquery-3.7.1-migrate.min.js';
+const MRPLAN_TINDEXDB_ID = 'fev-mrplan-tindexdb-preload';
+const MRPLAN_TINDEXDB_URL =
+  'https://www.mrplan.es/experiencias/modulos/TindexDB/lib/class.TindexDB.min.js';
+const MRPLAN_SIDELAYER_ID = 'fev-mrplan-sidelayer-preload';
+const MRPLAN_SIDELAYER_URL =
+  'https://www.mrplan.es/scr/modulos/side_layer/lib/TSideLayer.js';
+const MRPLAN_TBUDGET_ID = 'fev-mrplan-tbudget-preload';
+const MRPLAN_TBUDGET_URL =
+  'https://www.mrplan.es/scr/modulos/budget/lib/class.TBudget.min.js';
 
 function formatIsoDate(date: Date): string {
   const y = date.getFullYear();
@@ -124,22 +156,100 @@ function computeNights(inIso: string, outIso: string): number {
   return diff >= 1 ? diff : 1;
 }
 
-function ensureJQuery(onReady: () => void): void {
-  if (typeof window.jQuery === 'function') {
-    onReady();
+function loadExternalScriptOnce(
+  id: string,
+  src: string,
+  isReady: () => boolean,
+  onDone: () => void,
+): void {
+  if (isReady()) {
+    onDone();
     return;
   }
-  const existing = document.getElementById(MRPLAN_JQUERY_ID) as HTMLScriptElement | null;
+  const existing = document.getElementById(id) as HTMLScriptElement | null;
   if (existing) {
-    existing.addEventListener('load', onReady, { once: true });
+    existing.addEventListener('load', () => onDone(), { once: true });
+    existing.addEventListener('error', () => onDone(), { once: true });
     return;
   }
   const s = document.createElement('script');
-  s.id = MRPLAN_JQUERY_ID;
-  s.src = MRPLAN_JQUERY_URL;
+  s.id = id;
+  s.type = 'text/javascript';
+  s.src = src;
   s.async = true;
-  s.addEventListener('load', onReady, { once: true });
+  s.addEventListener('load', () => onDone(), { once: true });
+  s.addEventListener('error', () => onDone(), { once: true });
   document.head.appendChild(s);
+}
+
+function ensureActiveBudget(confirmationUrl: string): void {
+  window.usar_cesta_compra = true;
+  window.ews_usar_cesta_compra = true;
+  window.WDG_usar_cesta_compra = true;
+  window.TSS_usar_cesta_compra = true;
+  window.expb_usar_cesta_compra = true;
+  window.TSS_setActivarBudget?.(true);
+
+  if (
+    (typeof window.Budget === 'undefined' || window.Budget === null) &&
+    typeof window.TBudget === 'function'
+  ) {
+    try {
+      const budgetInstance = new window.TBudget('https://www.mrplan.es/scr/', 0, '', '', 'TPack');
+      budgetInstance.setModuloOrigen?.('TPack');
+      budgetInstance.setMiniPreview?.(2);
+      budgetInstance.setFuncV2?.(true, confirmationUrl);
+      budgetInstance.bdg2_setBudget?.(true);
+      window.Budget = budgetInstance;
+    } catch {
+      // ignore
+    }
+  }
+}
+
+function ensureMrPlanCoreDeps(confirmationUrl: string, onReady: () => void): void {
+  loadExternalScriptOnce(
+    MRPLAN_JQUERY_ID,
+    MRPLAN_JQUERY_URL,
+    () => typeof window.jQuery === 'function' || typeof window.iCl === 'function',
+    () => {
+      if (typeof window.jQuery === 'function' && typeof window.iCl !== 'function') {
+        window.iCl = window.jQuery;
+      } else if (typeof window.iCl === 'function' && typeof window.jQuery !== 'function') {
+        window.jQuery = window.iCl;
+      }
+
+      loadExternalScriptOnce(
+        MRPLAN_TINDEXDB_ID,
+        MRPLAN_TINDEXDB_URL,
+        () => typeof window.TindexDB !== 'undefined',
+        () => {
+          loadExternalScriptOnce(
+            MRPLAN_SIDELAYER_ID,
+            MRPLAN_SIDELAYER_URL,
+            () => Boolean(document.getElementById(MRPLAN_SIDELAYER_ID)),
+            () => {
+              if (typeof window.iCl === 'function' && typeof window.jQuery !== 'function') {
+                window.jQuery = window.iCl;
+              }
+              loadExternalScriptOnce(
+                MRPLAN_TBUDGET_ID,
+                MRPLAN_TBUDGET_URL,
+                () => typeof window.TBudget === 'function',
+                () => {
+                  if (typeof window.iCl === 'function' && typeof window.jQuery !== 'function') {
+                    window.jQuery = window.iCl;
+                  }
+                  ensureActiveBudget(confirmationUrl);
+                  onReady();
+                },
+              );
+            },
+          );
+        },
+      );
+    },
+  );
 }
 
 function normalizeText(str: string): string {
@@ -171,6 +281,9 @@ function matchCatalogHouse(rawName: string): Accommodation | undefined {
     return ACCOMMODATIONS.find((a) => a.slug === 'cabernet-sauvignon');
   }
   if (norm.includes('albillo')) return ACCOMMODATIONS.find((a) => a.slug === 'albillo');
+  if (norm.includes('entrevinedos') || norm.includes('entre vinedos')) {
+    return ACCOMMODATIONS.find((a) => a.slug === 'entrevinedos');
+  }
   return undefined;
 }
 
@@ -397,6 +510,10 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
   const resultsLayerHostRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const pendingSearchRef = useRef<boolean>(autoLoadResults || Boolean(initialHouseSlug));
+  const latestQueryRef = useRef({ checkIn, checkOut, guests, promoCode });
+  const searchWatchdogRef = useRef<{ retry?: number; fail?: number }>({});
+
+  latestQueryRef.current = { checkIn, checkOut, guests, promoCode };
 
   const nights = useMemo(() => computeNights(checkIn, checkOut), [checkIn, checkOut]);
 
@@ -404,13 +521,28 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
     setEnvironment(initialEnvironment);
   }, [initialEnvironment]);
 
+  const clearSearchWatchdogs = useCallback(() => {
+    if (searchWatchdogRef.current.retry) {
+      window.clearTimeout(searchWatchdogRef.current.retry);
+    }
+    if (searchWatchdogRef.current.fail) {
+      window.clearTimeout(searchWatchdogRef.current.fail);
+    }
+    searchWatchdogRef.current = {};
+  }, []);
+
   // Sincroniza nuestros campos con el DOM oculto de MisterPlan y ejecuta la búsqueda real
   const triggerMisterPlanSearch = useCallback(
     (inIso: string, outIso: string, numGuests: number, promo: string) => {
       const searchHost = searchLayerHostRef.current;
       const resultsHost = resultsLayerHostRef.current;
       const $ = window.iCl;
-      if (!searchHost || !resultsHost || typeof $ !== 'function') {
+      if (
+        !searchHost ||
+        !resultsHost ||
+        typeof $ !== 'function' ||
+        typeof window.TSS_setActivarBudget !== 'function'
+      ) {
         pendingSearchRef.current = true;
         return;
       }
@@ -421,7 +553,11 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
         return;
       }
 
+      const confirmationUrl = `${window.location.origin}${SITE_METADATA.bookingWidget.confirmationPath}`;
+      ensureActiveBudget(confirmationUrl);
+
       pendingSearchRef.current = false;
+      clearSearchWatchdogs();
       setIsSearching(true);
       setMrPlanError(null);
 
@@ -464,13 +600,41 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
       // Reiniciamos flag de bloqueo por si una petición previa quedó colgada
       window.TSS_en_proceso_de_carga = false;
 
-      if (typeof window.BuscarDisponibilidadCasa === 'function') {
-        window.BuscarDisponibilidadCasa(Number(idCasa));
-      } else {
-        $(btn).click();
-      }
+      const runOfficialSearch = () => {
+        ensureActiveBudget(confirmationUrl);
+        window.TSS_en_proceso_de_carga = false;
+        if (typeof window.BuscarDisponibilidadCasa === 'function') {
+          window.BuscarDisponibilidadCasa(Number(idCasa));
+        } else {
+          $(btn).click();
+        }
+      };
+
+      runOfficialSearch();
+
+      // Watchdog: si una petición previa en vuelo hizo que MisterPlan ignorase el disparo, reintentamos una vez
+      searchWatchdogRef.current.retry = window.setTimeout(() => {
+        const hasContent =
+          Boolean(resultsTarget?.querySelector('.TSS8_capa_habitacion_padre')) ||
+          Boolean(resultsTarget?.querySelector('#TSS_capa_error'));
+        if (!hasContent) {
+          runOfficialSearch();
+        }
+      }, 6500);
+
+      searchWatchdogRef.current.fail = window.setTimeout(() => {
+        const hasContent =
+          Boolean(resultsTarget?.querySelector('.TSS8_capa_habitacion_padre')) ||
+          Boolean(resultsTarget?.querySelector('#TSS_capa_error'));
+        if (!hasContent) {
+          setIsSearching(false);
+          setMrPlanError(
+            'La consulta al servidor de disponibilidad ha tardado más de lo habitual. Pulsa «Disponibilidad» para volver a consultar.',
+          );
+        }
+      }, 15000);
     },
-    [],
+    [clearSearchWatchdogs],
   );
 
   // Montaje e inicialización única del motor oficial oculto
@@ -545,16 +709,29 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
     const resultsTarget = resultsHost.querySelector('#TEwsResultCoreSearch-1-1-584391-');
 
     let parseDebounce: number | undefined;
+    let readyCheckTimer: number | undefined;
+
+    const checkAndRunPendingSearch = () => {
+      const hasBtn = Boolean(searchTarget?.querySelector('.expf_comprar_ticket_CASA_evnt'));
+      const canSearch =
+        hasBtn &&
+        typeof window.iCl === 'function' &&
+        typeof window.TSS_setActivarBudget === 'function';
+      if (!canSearch) return false;
+
+      ensureActiveBudget(confirmationUrl);
+      setEngineReady(true);
+      if (pendingSearchRef.current) {
+        const q = latestQueryRef.current;
+        window.setTimeout(() => {
+          triggerMisterPlanSearch(q.checkIn, q.checkOut, q.guests, q.promoCode);
+        }, 80);
+      }
+      return true;
+    };
 
     const searchObserver = new MutationObserver(() => {
-      if (searchTarget && searchTarget.querySelector('.expf_comprar_ticket_CASA_evnt')) {
-        setEngineReady(true);
-        if (pendingSearchRef.current) {
-          window.setTimeout(() => {
-            triggerMisterPlanSearch(checkIn, checkOut, guests, promoCode);
-          }, 120);
-        }
-      }
+      checkAndRunPendingSearch();
     });
     if (searchTarget) {
       searchObserver.observe(searchTarget, { childList: true, subtree: true });
@@ -574,6 +751,7 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
           return;
         }
 
+        clearSearchWatchdogs();
         const parsed = parseMisterPlanResultsDom(resultsTarget);
         setMrPlanError(parsed.errorMessage);
         setLiveHouses(parsed.houses);
@@ -588,6 +766,18 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
     let cancelled = false;
     let pollTimer: number | undefined;
 
+    const startReadyPoll = () => {
+      let ticks = 0;
+      const tick = () => {
+        if (cancelled) return;
+        ticks += 1;
+        if (!checkAndRunPendingSearch() && ticks < 75) {
+          readyCheckTimer = window.setTimeout(tick, 200);
+        }
+      };
+      readyCheckTimer = window.setTimeout(tick, 200);
+    };
+
     const bootWidget = () => {
       if (cancelled) return;
       if (
@@ -596,24 +786,29 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
         typeof window.ews_IniciarExperiencias === 'function'
       ) {
         try {
-          window.Budget = null;
+          ensureActiveBudget(confirmationUrl);
           window.ews_IniciarExperiencias();
         } catch {
           // ignore
         }
+        startReadyPoll();
         return;
       }
 
       const existingScript = document.getElementById(MRPLAN_SCRIPT_ID);
       if (!existingScript) {
-        ensureJQuery(() => {
-          if (cancelled || document.getElementById(MRPLAN_SCRIPT_ID)) return;
+        ensureMrPlanCoreDeps(confirmationUrl, () => {
+          if (cancelled || document.getElementById(MRPLAN_SCRIPT_ID)) {
+            startReadyPoll();
+            return;
+          }
           const script = document.createElement('script');
           script.id = MRPLAN_SCRIPT_ID;
           script.type = 'text/javascript';
           script.src = SITE_METADATA.bookingWidget.widgetScriptUrl;
           script.async = true;
           document.head.appendChild(script);
+          startReadyPoll();
         });
       } else {
         let attempts = 0;
@@ -626,11 +821,13 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
             typeof window.ews_IniciarExperiencias === 'function'
           ) {
             try {
+              ensureActiveBudget(confirmationUrl);
               window.ews_IniciarExperiencias();
             } catch {
               // ignore
             }
-          } else if (attempts < 45) {
+            startReadyPoll();
+          } else if (attempts < 60) {
             pollTimer = window.setTimeout(waitReady, 200);
           }
         };
@@ -642,7 +839,9 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
 
     return () => {
       cancelled = true;
+      clearSearchWatchdogs();
       if (pollTimer) window.clearTimeout(pollTimer);
+      if (readyCheckTimer) window.clearTimeout(readyCheckTimer);
       if (parseDebounce) window.clearTimeout(parseDebounce);
       searchObserver.disconnect();
       resultsObserver.disconnect();
@@ -695,6 +894,9 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
 
     const targetRow = document.getElementById(tariff.rowId);
     if (!targetRow) return;
+
+    const confirmationUrl = `${window.location.origin}${SITE_METADATA.bookingWidget.confirmationPath}`;
+    ensureActiveBudget(confirmationUrl);
 
     setRedirectingRowId(tariff.rowId);
 
@@ -1048,8 +1250,7 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
           <div className="col-span-2 xl:col-span-2 min-w-0">
             <button
               type="submit"
-              disabled={isSearching && panelOpen}
-              className="flex h-full min-h-[46px] sm:min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#4A1521] px-4 py-2.5 sm:py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] shadow-lg transition hover:bg-[#631D2C] disabled:opacity-70 cursor-pointer"
+              className="flex h-full min-h-[46px] sm:min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#4A1521] px-4 py-2.5 sm:py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] shadow-lg transition hover:bg-[#631D2C] cursor-pointer"
             >
               {isSearching && panelOpen ? (
                 <>
@@ -1157,7 +1358,11 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8CFC2] bg-[#EAE3D9]/75 px-5 sm:px-7 py-4">
             <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#4A1521]">
-                Disponibilidad en Tiempo Real · Finca Entreviñedos
+                {environment === 'muralla'
+                  ? 'Disponibilidad en Tiempo Real · Alojamientos La Muralla'
+                  : environment === 'finca'
+                    ? 'Disponibilidad en Tiempo Real · Finca Entreviñedos'
+                    : 'Disponibilidad en Tiempo Real · Entreviñedos & La Muralla'}
               </span>
               <span className="hidden sm:inline text-[#9A7B56]">·</span>
               <span className="font-technical display-numeral text-xs text-[#5C5349]">
@@ -1231,20 +1436,36 @@ export const MisterPlanEngine: React.FC<MisterPlanEngineProps> = ({
             !mrPlanError &&
             liveHouses.length > 0 &&
             filteredHouses.length === 0 && (
-              <div className="p-8 text-center space-y-3">
+              <div className="p-8 text-center space-y-4">
                 <p className="font-editorial text-2xl text-[#1A1615]">
-                  No hay estancias libres en este entorno concreto para las fechas seleccionadas,
-                  pero sí tenemos {liveHouses.length}{' '}
-                  {liveHouses.length === 1 ? 'alojamiento disponible' : 'alojamientos disponibles'}{' '}
-                  en el resto de nuestras casas.
+                  {environment === 'muralla'
+                    ? `Para las fechas ${isoToDdMmYyyy(checkIn)} → ${isoToDdMmYyyy(checkOut)} no figuran plazas online en La Muralla, pero sí disponemos de ${liveHouses.length} ${liveHouses.length === 1 ? 'alojamiento libre' : 'alojamientos libres'} en Finca Entreviñedos.`
+                    : `No hay estancias libres en este entorno concreto para las fechas seleccionadas, pero sí tenemos ${liveHouses.length} ${liveHouses.length === 1 ? 'alojamiento disponible' : 'alojamientos disponibles'} en el resto de nuestras casas.`}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setEnvironment('all')}
-                  className="rounded-full bg-[#4A1521] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] cursor-pointer"
-                >
-                  Ver todas las estancias disponibles ({liveHouses.length})
-                </button>
+                {environment === 'muralla' && (
+                  <p className="mx-auto max-w-xl text-xs sm:text-sm text-[#5C5349]">
+                    Si deseas reservar <strong>La Muralla I o II</strong> (o ambas juntas para grupos de hasta 16 personas), consúltanos disponibilidad directa por WhatsApp o explora las casas disponibles en la Finca:
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setEnvironment('all')}
+                    className="rounded-full bg-[#4A1521] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:bg-[#631D2C] cursor-pointer"
+                  >
+                    Ver estancias disponibles ({liveHouses.length})
+                  </button>
+                  {environment === 'muralla' && (
+                    <a
+                      href={`https://wa.me/${SITE_METADATA.contact.whatsappNumber}?text=${encodeURIComponent(`Hola Finca Entreviñedos, consulto disponibilidad en La Muralla (casco histórico) del ${isoToDdMmYyyy(checkIn)} al ${isoToDdMmYyyy(checkOut)} para ${guests} personas.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-[#4A1521] bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4A1521] transition hover:bg-[#4A1521] hover:text-[#F6F3EE]"
+                    >
+                      Consultar La Muralla por WhatsApp
+                    </a>
+                  )}
+                </div>
               </div>
             )}
 

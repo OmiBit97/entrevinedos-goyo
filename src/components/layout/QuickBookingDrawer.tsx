@@ -19,7 +19,7 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
   const matchingHouses = useMemo(() => {
     return ACCOMMODATIONS.filter((acc) => {
       if (zone !== 'all' && acc.location !== zone) return false;
-      if (guests > 8) return acc.location === 'muralla' || acc.maxGuests >= 6;
+      if (guests > 8) return acc.location === 'muralla' || acc.maxGuests >= 8;
       return guests >= 1 && guests <= acc.maxGuests;
     });
   }, [guests, zone]);
@@ -155,9 +155,16 @@ export const QuickBookingDrawer: React.FC<QuickBookingDrawerProps> = ({ isOpen, 
 
           {/* Cuadrícula de Tarjetas Grandes Recomendadas */}
           <div className="p-4 sm:p-6 space-y-3.5">
-            <p className="font-technical text-[11px] uppercase tracking-[0.18em] text-[#5C5349]">
-              Estancias recomendadas ({matchingHouses.length})
-            </p>
+            <div className="space-y-1">
+              <p className="font-technical text-[11px] uppercase tracking-[0.18em] text-[#5C5349]">
+                Estancias recomendadas ({matchingHouses.length})
+              </p>
+              {guests > 8 && (
+                <p className="text-xs text-[#9A7B56]">
+                  Para grupos de {guests} personas recomendamos combinar La Muralla I + II (hasta 16 plazas juntas) o varias casas contiguas en la Finca.
+                </p>
+              )}
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {matchingHouses.map((house) => {
                 const cleanName = house.name.replace(/^\d+\.\s*/, '');

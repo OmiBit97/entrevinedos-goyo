@@ -26,6 +26,20 @@ export interface Accommodation {
   bookingRoute: '/reserva-finca' | '/reserva-muralla';
   heroImage: string;
   gallery: string[];
+  /** Etiqueta destacada opcional (ej. modalidad especial de habitaciones + cocina común opcional) */
+  specialBadge?: string;
+  /** Bloque explicativo destacado para la ficha del alojamiento */
+  specialHighlight?: {
+    eyebrow: string;
+    title: string;
+    pillars: {
+      title: string;
+      description: string;
+    }[];
+    footnote?: string;
+  };
+  /** Aviso sutil cuando las fotografías son provisionales */
+  isProvisionalGallery?: boolean;
   sections: {
     capacityAndDistribution: string[];
     kitchenAndInterior: string[];
@@ -64,9 +78,9 @@ export const ALOJAMIENTOS_PAGE_COPY = {
     '/media/DpXHyZgJ905Zcp8xse7K7wsqc.webp',
   ],
   introParagraphs: [
-    'En Finca Entreviñedos disponemos de un conjunto de 8 estancias en nuestra propia finca, concebidas para el descanso tranquilo y el contacto directo con la cultura del vino y la tierra de Peñafiel, en pleno corazón de la Ribera del Duero.',
-    'Asimismo, completamos la colección con 2 amplios alojamientos en pleno casco histórico de Peñafiel —La Muralla I y La Muralla II—, alcanzando un total de 10 casas rurales y una capacidad conjunta en el centro histórico de hasta 16 personas.',
-    'Las casas de la finca gozan de un enclave natural privilegiado con vistas abiertas al imponente Castillo de Peñafiel, piscina exterior en temporada de verano, jardines, merenderos con barbacoa y zona infantil.',
+    'En Finca Entreviñedos disponemos de un conjunto de 9 alojamientos en nuestra propia finca (8 casas rurales completas y el alojamiento 9. Entreviñedos con 5 habitaciones con baño en suite y cocina común opcional), concebidos para el descanso tranquilo y el contacto directo con la cultura del vino en Peñafiel, corazón de la Ribera del Duero.',
+    'Asimismo, completamos la colección con 2 amplios alojamientos en pleno casco histórico de Peñafiel —La Muralla I y La Muralla II—, alcanzando un total de 11 alojamientos y una capacidad conjunta en el centro histórico de hasta 16 personas.',
+    'Las estancias de la finca gozan de un enclave natural privilegiado con vistas abiertas al imponente Castillo de Peñafiel, piscina exterior en temporada de verano, jardines, merenderos con barbacoa y zona infantil.',
   ],
   reserveFincaLabel: 'Reserva en la Finca',
   reserveMurallaLabel: 'Reserva en La Muralla',
@@ -706,6 +720,94 @@ export const ACCOMMODATIONS: Accommodation[] = [
       { label: 'Barbacoa', iconUrl: AMENITY_ICONS.bbq },
       { label: 'Prohibido Fumar', iconUrl: AMENITY_ICONS.noSmoking },
       { label: 'Cocina Americana equipada', iconUrl: AMENITY_ICONS.kitchen },
+    ],
+  },
+  {
+    slug: 'entrevinedos',
+    name: '9. Entreviñedos',
+    shortDescription:
+      'Alojamiento Entreviñedos: 5 habitaciones independientes con baño privado en suite y acceso opcional de pago a una cocina común compartida totalmente equipada.',
+    location: 'finca',
+    locationLabel: 'Finca Entreviñedos · Peñafiel',
+    startingPrice: 95,
+    startingPriceLabel: 'Desde 95 € / noche',
+    areaSqm: 140,
+    areaLabel: '5 Suites + Cocina Común',
+    bedsLabel: '5 Hab. Independientes · Baño en Suite',
+    capacityLabel: '2 a 10 Personas',
+    minGuests: 2,
+    maxGuests: 10,
+    roomsLabel: '5 Habitaciones en Suite',
+    isPmrAdapted: false,
+    hasDishwasher: true,
+    bathroomsCount: 5,
+    hasPrivateBarbecue: false,
+    hasPoolAccess: true,
+    bookingRoute: '/reserva-finca',
+    specialBadge: '5 Suites · Cocina común opcional',
+    specialHighlight: {
+      eyebrow: 'Modalidad Flexible · Alojamiento Nº 9',
+      title: '¿Cómo funciona 9. Entreviñedos?',
+      pillars: [
+        {
+          title: '5 habitaciones independientes con baño en suite',
+          description:
+            'Dentro de 9. Entreviñedos dispones de 5 habitaciones luminosas e independientes, cada una equipada con su propio cuarto de baño privado en suite, TV, calefacción y Wi-Fi gratuito.',
+        },
+        {
+          title: 'Cocina común compartida (alquiler aparte)',
+          description:
+            'Las 5 habitaciones comparten una cocina común completamente equipada. Su uso es opcional: se contrata y abona aparte como suplemento para obtener acceso exclusivo a la cocina durante la estancia.',
+        },
+      ],
+      footnote:
+        'Ideal tanto para escapadas en pareja por habitación como para familias o grupos que deseen reservar varias habitaciones juntas con acceso a la cocina común.',
+    },
+    isProvisionalGallery: true,
+    // TODO: Sustituir por las imágenes definitivas de 9. Entreviñedos cuando el propietario las envíe
+    heroImage: '/media/XCCYIxWSN8AvmNHGeXGqGGDBGU.jpg',
+    gallery: [
+      '/media/XCCYIxWSN8AvmNHGeXGqGGDBGU.jpg',
+      '/media/GhpsHSD3U627zresHG0lm5Pg34.jpg',
+      '/media/DpXHyZgJ905Zcp8xse7K7wsqc.webp',
+      '/media/FTUxZdwDip2AFulVHj1Fjisznc.jpg',
+      '/media/UVRsFuOnBKlJIsOjqBKldLqXd4.jpg',
+    ],
+    sections: {
+      capacityAndDistribution: [
+        '9. Entreviñedos es nuestro nuevo espacio en la finca compuesto por 5 habitaciones independientes, cada una con su propio cuarto de baño privado en suite, diseñado para ofrecer máxima privacidad y confort tanto a parejas como a grupos de hasta 10 personas.',
+        'Cada baño en suite dispone de secador de pelo, artículos de aseo gratuitos, toallas y lencería completa de cama.',
+      ],
+      kitchenAndInterior: [
+        'El alojamiento cuenta con una cocina común compartida para las 5 habitaciones, totalmente equipada con menaje, frigorífico, placa de inducción, microondas, cafetera y lavavajillas.',
+        'Importante: el acceso a la cocina común NO está incluido en la tarifa base de la habitación; se trata de un servicio opcional que puedes alquilar y abonar aparte para disponer de acceso a ella durante tu estancia.',
+      ],
+      exteriorsAndCommonAreas: [
+        'Situado dentro de Finca Entreviñedos, incluye parking exterior gratuito, jardines, merenderos con barbacoa, zona infantil y vistas panorámicas a los viñedos y al Castillo de Peñafiel. La piscina exterior de temporada es de uso compartido para los huéspedes de la finca.',
+      ],
+      includedServices: [
+        'Cada habitación incluye baño privado en suite, WIFI gratuito, TV, calefacción, ropa de cama, toallas y acceso a las zonas comunes y piscina de temporada de la finca.',
+      ],
+      conditionsAndSupplements: [
+        'Cocina común compartida (para las 5 habitaciones): acceso opcional disponible mediante alquiler y pago aparte.',
+        'Posibilidad de reservar habitaciones individuales o varias habitaciones juntas dentro de 9. Entreviñedos.',
+        'Mascotas permitidas con suplemento (consultar disponibilidad).',
+        'Niños menores de 2 años se alojan gratis.',
+      ],
+    },
+    amenities: [
+      { label: 'WIFI Gratuito', iconUrl: AMENITY_ICONS.wifi },
+      { label: '5 Habitaciones Independientes', iconUrl: AMENITY_ICONS.beds },
+      { label: '5 Baños Privados en Suite', iconUrl: AMENITY_ICONS.bath },
+      { label: 'Cocina Común Opcional (de pago)', iconUrl: AMENITY_ICONS.kitchen },
+      { label: 'Secador en cada baño', iconUrl: AMENITY_ICONS.hairdryer },
+      { label: 'TV en habitaciones', iconUrl: AMENITY_ICONS.tv },
+      { label: 'Calefacción', iconUrl: AMENITY_ICONS.heating },
+      { label: 'Se admiten mascotas', iconUrl: AMENITY_ICONS.pets },
+      { label: 'Parking Gratuito', iconUrl: AMENITY_ICONS.parking },
+      { label: 'Piscina de temporada', iconUrl: AMENITY_ICONS.pool },
+      { label: 'Zona de Barbacoas', iconUrl: AMENITY_ICONS.bbq },
+      { label: 'Prohibido Fumar', iconUrl: AMENITY_ICONS.noSmoking },
     ],
   },
   {

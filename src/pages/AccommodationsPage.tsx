@@ -36,13 +36,13 @@ export const AccommodationsPage: React.FC = () => {
               <p className="font-technical text-[10px] uppercase tracking-widest text-[#C5A572]">
                 Estancias
               </p>
-              <p className="font-editorial text-xl sm:text-2xl font-medium">10 Casas</p>
+              <p className="font-editorial text-xl sm:text-2xl font-medium">11 Estancias</p>
             </div>
             <div className="min-w-0">
               <p className="font-technical text-[10px] uppercase tracking-widest text-[#C5A572]">
                 Superficie
               </p>
-              <p className="font-editorial text-xl sm:text-2xl font-medium">30–120 m²</p>
+              <p className="font-editorial text-xl sm:text-2xl font-medium">30–140 m²</p>
             </div>
             <div className="min-w-0">
               <p className="font-technical text-[10px] uppercase tracking-widest text-[#C5A572]">
@@ -54,7 +54,7 @@ export const AccommodationsPage: React.FC = () => {
               <p className="font-technical text-[10px] uppercase tracking-widest text-[#C5A572]">
                 Tarifas
               </p>
-              <p className="font-editorial text-xl sm:text-2xl font-medium">Desde 130 €/noche</p>
+              <p className="font-editorial text-xl sm:text-2xl font-medium">Desde 95 €/noche</p>
             </div>
           </div>
 
@@ -115,10 +115,10 @@ export const AccommodationsPage: React.FC = () => {
               Enclave 01 · Naturaleza &amp; Piscina
             </span>
             <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#1A1615]">
-              Finca Entreviñedos (8 Casas · 2 a 8 plazas)
+              Finca Entreviñedos (9 Estancias · 2 a 10 plazas)
             </h2>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#5C5349]">
-              Casas 1 a 8 (Malbec, Merlot, Bodegas Marcos, Tempranillo, Verdejo PMR, Garnacha, Cabernet Sauvignon y Albillo). A 1,8 km del centro de Peñafiel, con vistas abiertas al Castillo, piscina exterior de temporada, jardines, columpios y merenderos con barbacoa.
+              Casas 1 a 8 (Malbec, Merlot, Bodegas Marcos, Tempranillo, Verdejo PMR, Garnacha, Cabernet Sauvignon y Albillo) más el nuevo alojamiento <strong>9. Entreviñedos</strong> (5 habitaciones independientes con baño en suite y cocina común compartida de alquiler opcional). A 1,8 km del centro de Peñafiel, con vistas al Castillo, piscina de temporada, jardines y merenderos.
             </p>
           </div>
           <div className="rounded-2xl border border-[#D8CFC2] bg-white p-5 sm:p-6">
@@ -146,7 +146,7 @@ export const AccommodationsPage: React.FC = () => {
                 Explora la ubicación exacta de cada villa, bodega y piscina
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed text-[#D8CFC2]/85">
-                Abre nuestro mapa espacial interactivo en una página independiente con gestos táctiles, vista 3D panorámica o plano cenital, luz solar de amanecer a noche y tour guiado por las 10 estancias.
+                Abre nuestro mapa espacial interactivo en una página independiente con gestos táctiles, vista 3D panorámica o plano cenital, luz solar de amanecer a noche y tour guiado por las 11 estancias.
               </p>
             </div>
             <Link

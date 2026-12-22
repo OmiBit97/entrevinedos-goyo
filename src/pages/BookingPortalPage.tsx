@@ -61,7 +61,7 @@ export const BookingPortalPage: React.FC<BookingPortalPageProps> = ({ mode }) =>
                 ? `Consultando disponibilidad en tiempo real · Estancia de referencia: ${preselectedHouse.name.replace(/^\d+\.\s*/, '')} (${preselectedHouse.capacityLabel} · ${preselectedHouse.startingPriceLabel}).`
                 : isMuralla
                   ? 'Muralla I y Muralla II en el centro histórico de Peñafiel (capacidad conjunta hasta 16 personas).'
-                  : '8 estancias en nuestra propia finca en Peñafiel, con vistas abiertas al Castillo y acceso a piscina de temporada.'}
+                  : '9 estancias en nuestra propia finca en Peñafiel (8 casas completas y 9. Entreviñedos con 5 habitaciones en suite), con vistas al Castillo y piscina de temporada.'}
             </p>
           </div>
 

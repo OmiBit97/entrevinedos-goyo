@@ -30,8 +30,8 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
       {/* Pestañas sutiles de entorno (1 sola línea deslizable en móvil) */}
       <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
         {[
-          { id: 'all', label: 'Todas (10)' },
-          { id: 'finca', label: 'Entreviñedos (8)' },
+          { id: 'all', label: 'Todas (11)' },
+          { id: 'finca', label: 'Entreviñedos (9)' },
           { id: 'muralla', label: 'La Muralla (2)' },
         ].map((opt) => {
           const active = filters.location === opt.id;
@@ -113,7 +113,7 @@ export const AccommodationFilterBar: React.FC<AccommodationFilterBarProps> = ({
               : 'border-[#D8CFC2] bg-white/80 text-[#5C5349] hover:border-[#9A7B56] hover:text-[#1A1615]'
           }`}
         >
-          2 Baños
+          2+ Baños
         </button>
 
         {hasActiveFilter && (

@@ -43,7 +43,7 @@ const NotFoundPage: React.FC = () => (
     <p className="font-technical text-xs uppercase tracking-[0.24em] text-[#9A7B56]">404</p>
     <h1 className="mt-2 font-editorial text-5xl font-medium">Estancia no encontrada</h1>
     <p className="mt-3 max-w-md text-sm text-[#5C5349]">
-      La ruta solicitada no está disponible. Regresa al inicio o explora nuestros 10 alojamientos
+      La ruta solicitada no está disponible. Regresa al inicio o explora nuestros 11 alojamientos
       en Peñafiel.
     </p>
     <div className="mt-7 flex gap-3">

@@ -64,6 +64,11 @@ export const AccommodationCard: React.FC<AccommodationCardProps> = ({
           </span>
 
           <div className="flex items-center gap-1.5">
+            {accommodation.specialBadge && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#C5A572] px-2.5 py-1 font-technical text-[10px] font-semibold uppercase tracking-wider text-[#141110] shadow">
+                {accommodation.specialBadge}
+              </span>
+            )}
             {accommodation.isPmrAdapted && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#4A1521] px-2.5 py-1 font-technical text-[10px] uppercase tracking-wider text-[#F6F3EE] shadow">
                 <Accessibility className="h-3 w-3" />

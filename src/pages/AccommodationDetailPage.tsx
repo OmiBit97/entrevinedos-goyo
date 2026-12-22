@@ -7,12 +7,15 @@ import {
   BedDouble,
   CalendarCheck,
   CheckCircle2,
+  KeyRound,
   MapPin,
   Maximize2,
   MessageCircle,
   Phone,
   ShieldCheck,
+  Sparkles,
   Users,
+  UtensilsCrossed,
 } from 'lucide-react';
 import {
   ACCOMMODATIONS,
@@ -78,6 +81,12 @@ export const AccommodationDetailPage: React.FC = () => {
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
                 {accommodation.locationLabel}
               </span>
+              {accommodation.specialBadge && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C5A572] px-3 sm:px-3.5 py-1 font-technical text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141110]">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  {accommodation.specialBadge}
+                </span>
+              )}
               {accommodation.isPmrAdapted && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1521] px-3 sm:px-3.5 py-1 font-technical text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#F6F3EE]">
                   <Accessibility className="h-3.5 w-3.5 shrink-0" />
@@ -219,6 +228,58 @@ export const AccommodationDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-10 lg:gap-12 lg:grid-cols-12">
           {/* Columna Izquierda: 100% Descripción Original */}
           <div className="lg:col-span-8 space-y-10">
+            {/* Bloque Destacado Especial (ej. 9. Entreviñedos: 5 habitaciones con baño en suite + cocina común opcional de pago) */}
+            {accommodation.specialHighlight && (
+              <div className="rounded-3xl border border-[#C5A572]/55 bg-white p-5 sm:p-7 shadow-md">
+                <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9A7B56]">
+                  {accommodation.specialHighlight.eyebrow}
+                </p>
+                <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#1A1615]">
+                  {accommodation.specialHighlight.title}
+                </h2>
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {accommodation.specialHighlight.pillars.map((pillar, idx) => (
+                    <div
+                      key={pillar.title}
+                      className={`rounded-2xl border p-4 sm:p-5 ${
+                        idx === 1
+                          ? 'border-[#4A1521]/25 bg-[#F6F3EE]'
+                          : 'border-[#EAE3D9] bg-[#FBF9F6]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                            idx === 1
+                              ? 'bg-[#4A1521] text-[#C5A572]'
+                              : 'bg-[#141110] text-[#C5A572]'
+                          }`}
+                        >
+                          {idx === 1 ? (
+                            <UtensilsCrossed className="h-4 w-4" />
+                          ) : (
+                            <KeyRound className="h-4 w-4" />
+                          )}
+                        </span>
+                        <h3 className="font-editorial text-lg font-semibold leading-snug text-[#1A1615]">
+                          {pillar.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#5C5349]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {accommodation.specialHighlight.footnote && (
+                  <p className="mt-4 border-t border-[#EAE3D9] pt-3.5 text-xs leading-relaxed text-[#5C5349]">
+                    <strong className="text-[#4A1521]">Nota:</strong>{' '}
+                    {accommodation.specialHighlight.footnote}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div>
               <h2 className="font-editorial text-3xl font-medium text-[#1A1615]">Descripción</h2>
               <div className="mt-6 space-y-7">
@@ -321,7 +382,9 @@ export const AccommodationDetailPage: React.FC = () => {
                     Galería de fotos
                   </h2>
                   <p className="mt-1 text-sm text-[#5C5349]">
-                    Pulsa cualquier fotografía para ampliar en alta resolución.
+                    {accommodation.isProvisionalGallery
+                      ? 'Fotografías orientativas de la finca · Próximamente galería exclusiva de esta estancia.'
+                      : 'Pulsa cualquier fotografía para ampliar en alta resolución.'}
                   </p>
                 </div>
               </div>

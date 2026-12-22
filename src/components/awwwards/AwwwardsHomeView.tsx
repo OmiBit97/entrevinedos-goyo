@@ -182,6 +182,113 @@ export const AwwwardsHomeView: React.FC<AwwwardsHomeViewProps> = ({ onOpenBookin
       </section>
 
       {/* =========================================================================
+          01B · EXPERIENCIA PROTAGONISTA: MAPA INTERACTIVO 3D DE LA FINCA
+          ========================================================================= */}
+      <section className="cv-auto border-y border-[#D8CFC2] bg-[#EAE3D9]/55 py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#C5A572]/45 bg-[#141110] text-[#F6F3EE] shadow-[0_28px_70px_-24px_rgba(20,17,16,0.55)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
+              {/* Contenido Editorial */}
+              <div className="relative z-10 p-6 sm:p-10 lg:col-span-7 lg:p-12 space-y-5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A572]/40 bg-[#C5A572]/10 px-3.5 py-1.5 font-technical text-[10px] uppercase tracking-[0.22em] text-[#C5A572]">
+                  <Compass className="h-3.5 w-3.5 shrink-0" />
+                  Cartografía Interactiva 3D · Experiencia Exclusiva
+                </div>
+
+                <h2 className="font-editorial text-3xl sm:text-5xl font-medium leading-[1.06] text-[#F6F3EE]">
+                  Recorre Finca Entreviñedos en{' '}
+                  <span className="italic text-[#C5A572]">3D</span> antes de llegar
+                </h2>
+
+                <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#D8CFC2]/85">
+                  Descubre la orientación real de cada alojamiento frente al Castillo de Peñafiel,
+                  ubica la piscina de temporada, las zonas de barbacoa, los viñedos y Bodegas
+                  Marcos. Cambia entre luz de día, atardecer o noche y selecciona tu casa
+                  directamente sobre el plano.
+                </p>
+
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg pt-1">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                    <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#C5A572]">
+                      11
+                    </p>
+                    <p className="font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D8CFC2]/75">
+                      Estancias 3D
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                    <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#C5A572]">
+                      360°
+                    </p>
+                    <p className="font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D8CFC2]/75">
+                      Vista Libre
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                    <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#C5A572]">
+                      3 Luces
+                    </p>
+                    <p className="font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D8CFC2]/75">
+                      Día · Noche
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                  <Link
+                    to="/mapa-finca"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C5A572] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#141110] shadow-lg transition hover:bg-[#d8b885]"
+                  >
+                    <Compass className="h-4 w-4 shrink-0" />
+                    Abrir Mapa Interactivo 3D
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                  <Link
+                    to="/alojamientos"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:border-[#C5A572] hover:text-[#C5A572]"
+                  >
+                    Comparar Estancias
+                  </Link>
+                </div>
+              </div>
+
+              {/* Preview Visual Cinematográfico del Mapa */}
+              <Link
+                to="/mapa-finca"
+                aria-label="Abrir Mapa Interactivo 3D de Finca Entreviñedos"
+                className="group relative block h-64 sm:h-80 lg:col-span-5 lg:h-full lg:min-h-[420px] overflow-hidden border-t border-white/10 lg:border-t-0 lg:border-l"
+              >
+                <OptimizedImage
+                  src={SITE_METADATA.assets.heroPosterUrl}
+                  alt="Vista aérea interactiva 3D de Finca Entreviñedos frente al Castillo de Peñafiel"
+                  aspectClassName="h-full w-full"
+                  className="opacity-75 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141110] via-[#141110]/30 to-[#141110]/20 lg:bg-gradient-to-r lg:from-[#141110]/85 lg:via-[#141110]/20 lg:to-transparent" />
+
+                {/* Pines flotantes decorativos evocando el mapa 3D */}
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="flex flex-col items-center gap-2 rounded-2xl border border-[#C5A572]/55 bg-[#141110]/80 px-5 py-3.5 backdrop-blur-md shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#4A1521] text-[#C5A572] ring-4 ring-[#C5A572]/20">
+                      <Compass className="h-5 w-5" />
+                    </span>
+                    <span className="font-technical text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6F3EE]">
+                      Entrar al Mapa 3D
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pointer-events-none absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-technical uppercase tracking-[0.16em] text-[#C5A572]/90">
+                  <span>41°35′51″N · 4°07′22″O</span>
+                  <span>Peñafiel · Ribera del Duero</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           02 · LA FINCA, BODEGA, CATAS Y EVENTOS (4 PILARES SIN REPETICIONES)
           ========================================================================= */}
       <section className="cv-auto bg-[#141110] py-16 sm:py-22 text-[#F6F3EE]">

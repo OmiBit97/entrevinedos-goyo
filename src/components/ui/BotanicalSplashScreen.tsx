@@ -110,7 +110,7 @@ export const BotanicalSplashScreen: React.FC<BotanicalSplashScreenProps> = ({
         <span className="absolute top-3 left-4 font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#6B543D]/75">
           LÁM. I · VITIS VINIFERA
         </span>
-        <span className="absolute top-3 right-4 font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#6B543D]/75">
+        <span className="absolute top-3 right-4 hidden sm:inline font-technical text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#6B543D]/75">
           PEÑAFIEL · RIBERA DEL DUERO
         </span>
         <span className="absolute bottom-3 left-4 hidden sm:inline font-technical text-[9px] uppercase tracking-[0.2em] text-[#6B543D]/65">

@@ -455,9 +455,22 @@
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #mrp_contenedor,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .TCCompleta {
+  position: relative;
+  z-index: 1;
   background: transparent !important;
   color: #1A1615 !important;
   font-family: var(--font-sans) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
 }
 
 /* Forzar nuestras tipografías en TODOS los nodos internos de MisterPlan (alta especificidad para vencer estilos inyectados) */
@@ -577,6 +590,7 @@
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_apartado,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .panel,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .panel-default {
+  position: relative !important;
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   border: 1px solid #E2D9CC !important;
@@ -587,6 +601,9 @@
   display: flow-root !important;
   float: none !important;
   width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
 /* Badges numerados 01 / 02 / 03 en las cabeceras para dar ritmo y jerarquía editorial */
@@ -714,31 +731,25 @@
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2.fev-step-collapsed > .page2_sub_main1,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente.fev-step-collapsed > .reserve_form_main,
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-collapsed > .reserve_form_main {
-  max-height: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  border-top-width: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+  display: none !important;
 }
 
-/* Scroll interno contenido en 03 Modalidad de pago */
+/* 03 Modalidad de pago desplegado: altura natural completa (sin normas ni horarios) para que el iframe Redsys jamás sobresalga sobre Total */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .reserve_form_main {
-  max-height: 540px !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch !important;
-  scrollbar-width: thin !important;
-  scrollbar-color: #C5A572 #F6F3EE !important;
+  position: relative !important;
+  max-height: none !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
   opacity: 1 !important;
-  transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease !important;
 }
-@media (max-width: 768px) {
-  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago > .reserve_form_main {
-    max-height: 62dvh !important;
-  }
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
 /* Botón "Continuar a tus datos →" en el pie de 01 Conceptos */
@@ -929,6 +940,8 @@
   width: 132px !important;
   padding-right: 16px !important;
   vertical-align: middle !important;
+  background-image: none !important;
+  background: transparent !important;
 }
 
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_cabecera_imagen img {
@@ -1388,12 +1401,88 @@
   border-radius: 16px !important;
 }
 
-/* Evitar solape del contenedor Redsys sobre "Datos del comercio" */
+/* Contención limpia de floats y ancho 100% en Modalidad de pago y pasarela Redsys InSite (respetando display:none de capas internas de estado de MisterPlan) */
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2_capa_reservar_condiciones,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg_presupuesto_condiciones_padre,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg_capa_padre_tarjeta_garantia,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="bdg_capa_MrPayment_"]:not(.bdg_capa_oculta):not([style*="display: none"]):not([style*="display:none"]),
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_condiciones_tarjeta,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="bdg_div_form_pago_MrPayment_"] {
+  position: relative !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="bdg_div_form_pago_MrPayment_"] > div,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="bdg_div_form_pago_MrPayment_"] form {
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="bdg_capa_MrPayment_"] {
+  padding: 4px 6px !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_condiciones_tarjeta {
+  margin-bottom: 16px !important;
+  padding-right: 8px !important;
+  line-height: 1.65 !important;
+  font-size: 13.5px !important;
+  color: #5C5349 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+/* Evitar colapso lateral o desborde vertical del iframe Redsys sobre Total / Portal Huésped */
 .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="payment-form"] {
   position: relative !important;
-  margin-bottom: 20px !important;
+  inset: auto !important;
+  float: none !important;
+  clear: both !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 300px !important;
+  margin: 12px 0 20px 0 !important;
+  padding: 0 !important;
   border-radius: 14px !important;
   overflow: hidden !important;
+  contain: layout paint !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper [id^="payment-form"] iframe,
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper iframe#redsys-hosted-pay-button {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 260px !important;
+  max-height: 300px !important;
+  border: 0 !important;
+}
+
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-collapsed [id^="payment-form"],
+.fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2ModoPago.fev-step-collapsed iframe {
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Botones principales */
@@ -1546,11 +1635,26 @@
   /* Blindaje y diseño boutique móvil para /confirmacion (TBudgetV2Inc) */
   .fev-mrplan-confirmation-wrapper {
     overflow-x: hidden !important;
+    width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
   }
   .fev-mrplan-confirmation-wrapper * {
     max-width: 100% !important;
+    min-width: 0 !important;
     box-sizing: border-box !important;
+  }
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper table:not([style*="display: none"]):not([style*="display:none"]),
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper tbody:not([style*="display: none"]):not([style*="display:none"]),
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper tr:not([style*="display: none"]):not([style*="display:none"]),
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper td:not([style*="display: none"]):not([style*="display:none"]),
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper th:not([style*="display: none"]):not([style*="display:none"]) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
   }
   .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2PreViewInc_V2,
   .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper #bdg2DatosCliente,
@@ -1599,13 +1703,16 @@
     width: 100% !important;
     padding: 0 !important;
   }
-  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada td[width="80"] {
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada td[width="80"],
+  .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada td.bdg_cabecera_imagen {
     width: 100% !important;
-    height: 150px !important;
+    height: auto !important;
     max-height: 150px !important;
     overflow: hidden !important;
     border-radius: 12px !important;
     margin-bottom: 12px !important;
+    background-image: none !important;
+    background: transparent !important;
   }
   .fev-mrplan-confirmation-wrapper.fev-mrplan-confirmation-wrapper .bdg_fila_concepto_centrada img.bdg_borde_redondo_10 {
     width: 100% !important;

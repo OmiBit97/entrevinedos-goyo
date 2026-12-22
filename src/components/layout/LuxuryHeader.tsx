@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Compass, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Compass, Menu, Phone, X } from 'lucide-react';
 import { MAIN_NAV_LINKS } from '../../data/navigationTree';
 import { ACCOMMODATIONS } from '../../data/accommodations';
 import { SITE_METADATA } from '../../data/siteMetadata';
@@ -90,42 +90,76 @@ export const LuxuryHeader: React.FC<LuxuryHeaderProps> = ({ onOpenBooking }) => 
                   </Link>
 
                   {housesOpen && (
-                    <div className="absolute left-0 top-full pt-3">
-                      <div className="w-[460px] rounded-2xl border border-[#D8CFC2] bg-[#F6F3EE] p-5 text-[#1A1615] shadow-2xl">
-                        <div className="mb-3 flex items-center justify-between border-b border-[#D8CFC2] pb-2">
-                          <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-[#9A7B56]">
-                            Nuestras 10 Estancias en Peñafiel
-                          </span>
+                    <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+                      <div className="w-[332px] overflow-hidden rounded-2xl border border-[#D8CFC2]/90 bg-[#F6F3EE]/98 p-2.5 text-[#1A1615] shadow-[0_24px_56px_-16px_rgba(20,17,16,0.28)] backdrop-blur-xl">
+                        <div className="space-y-1">
                           <Link
                             to="/alojamientos"
-                            className="text-xs font-medium text-[#4A1521] hover:underline"
+                            className="group flex items-center justify-between rounded-xl px-3.5 py-2.5 transition hover:bg-white"
                           >
-                            Explorar todas →
+                            <div>
+                              <p className="font-editorial text-base font-semibold leading-tight text-[#1A1615] group-hover:text-[#4A1521]">
+                                Todos los alojamientos
+                              </p>
+                              <p className="mt-0.5 font-technical text-[10px] uppercase tracking-[0.14em] text-[#9A7B56]">
+                                11 estancias en Peñafiel
+                              </p>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9A7B56] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4A1521]" />
+                          </Link>
+
+                          <div className="mx-3 border-t border-[#EAE3D9]" />
+
+                          <Link
+                            to="/reserva-finca"
+                            className="group flex items-center justify-between rounded-xl px-3.5 py-2.5 transition hover:bg-white"
+                          >
+                            <div>
+                              <p className="text-xs font-semibold text-[#1A1615] group-hover:text-[#4A1521]">
+                                Finca Entreviñedos
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-[#5C5349]">
+                                9 estancias · Piscina y vistas al Castillo
+                              </p>
+                            </div>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9A7B56] group-hover:text-[#4A1521]" />
+                          </Link>
+
+                          <Link
+                            to="/reserva-muralla"
+                            className="group flex items-center justify-between rounded-xl px-3.5 py-2.5 transition hover:bg-white"
+                          >
+                            <div>
+                              <p className="text-xs font-semibold text-[#1A1615] group-hover:text-[#4A1521]">
+                                Alojamientos La Muralla
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-[#5C5349]">
+                                2 casas · Casco histórico (hasta 16 pax)
+                              </p>
+                            </div>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9A7B56] group-hover:text-[#4A1521]" />
                           </Link>
                         </div>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {ACCOMMODATIONS.map((acc) => (
-                            <Link
-                              key={acc.slug}
-                              to={`/alojamientos/${acc.slug}`}
-                              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition hover:bg-[#EAE3D9]"
-                            >
-                              <span className="font-medium text-[#1A1615]">
-                                {acc.name.replace(/^\d+\.\s*/, '')}
-                              </span>
-                              <span className="font-technical text-[10px] text-[#9A7B56]">
-                                {acc.capacityLabel.replace(' Personas', 'p')}
-                              </span>
-                            </Link>
-                          ))}
-                        </div>
-                        <div className="mt-3 border-t border-[#D8CFC2] pt-3">
+
+                        <div className="mt-2 pt-2 border-t border-[#D8CFC2]/80">
                           <Link
                             to="/mapa-finca"
-                            className="flex items-center justify-center gap-2 rounded-xl bg-[#141110] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#C5A572] transition hover:bg-[#4A1521] hover:text-[#F6F3EE]"
+                            className="group flex items-center justify-between gap-3 rounded-xl bg-[#141110] px-3.5 py-3 text-[#F6F3EE] transition hover:bg-[#4A1521]"
                           >
-                            <Compass className="h-3.5 w-3.5" />
-                            Ver mapa interactivo de la finca
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C5A572]/15 text-[#C5A572]">
+                                <Compass className="h-4 w-4" />
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-technical text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C5A572]">
+                                  Mapa Interactivo 3D
+                                </p>
+                                <p className="truncate text-[11px] text-[#EAE3D9]/85">
+                                  Explora la finca, casas y piscina
+                                </p>
+                              </div>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#C5A572] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </Link>
                         </div>
                       </div>

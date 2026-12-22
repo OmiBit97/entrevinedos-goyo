@@ -3,7 +3,7 @@ export const SITE_METADATA = {
   wineryName: 'Bodegas Marcos',
   fullTitle: 'Finca Entreviñedos | Alojamientos, Catas de Vino y Eventos en Peñafiel',
   metaDescription:
-    'Complejo enoturístico con 10 alojamientos rurales en Peñafiel (8 casas en Finca Entreviñedos y 2 en el casco histórico), con vistas al Castillo de Peñafiel, piscina de temporada, bodega propia con catas de vino con magia y espacios para eventos.',
+    'Complejo enoturístico con 11 alojamientos rurales en Peñafiel (9 estancias en Finca Entreviñedos y 2 en el casco histórico), con vistas al Castillo de Peñafiel, piscina de temporada, bodega propia con catas de vino con magia y espacios para eventos.',
   canonicalUrl: 'https://www.fincaentrevinedos.com/',
   copyright: 'Finca Entreviñedos de Bodegas Marcos, 2026 © Todos los derechos reservados',
   tourismRegistryNote: 'Alojamientos de Turismo Rural en Castilla y León · Peñafiel (Valladolid)',

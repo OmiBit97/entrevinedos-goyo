@@ -12,6 +12,8 @@ declare global {
 }
 
 const MRPLAN_CONFIRM_SCRIPT_ID = 'fev-mrplan-confirm-loader';
+const REDSYS_INSITE_SCRIPT_ID = 'fev-redsys-insite-preload';
+const REDSYS_INSITE_SCRIPT_URL = 'https://sis.redsys.es/sis/NC/redsysV3.js';
 
 export const MisterPlanConfirmationPage: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -177,6 +179,18 @@ export const MisterPlanConfirmationPage: React.FC = () => {
     }
 
     window.Budget = null;
+
+    // Precargamos el SDK oficial Redsys InSite V3 antes de TBudgetV2Inc para que window.getInSiteForm
+    // esté disponible en cuanto MisterPlan inyecte por AJAX el contenedor MrPayment (#bdg_div_form_pago_MrPayment_*)
+    if (!document.getElementById(REDSYS_INSITE_SCRIPT_ID)) {
+      const redsysScript = document.createElement('script');
+      redsysScript.id = REDSYS_INSITE_SCRIPT_ID;
+      redsysScript.type = 'text/javascript';
+      redsysScript.src = REDSYS_INSITE_SCRIPT_URL;
+      redsysScript.async = true;
+      document.head.appendChild(redsysScript);
+    }
+
     const script = document.createElement('script');
     script.id = MRPLAN_CONFIRM_SCRIPT_ID;
     script.type = 'text/javascript';
@@ -186,8 +200,8 @@ export const MisterPlanConfirmationPage: React.FC = () => {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#F6F3EE] pt-24 sm:pt-28 pb-16 sm:pb-20 text-[#1A1615]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
+    <main className="min-h-screen overflow-x-hidden bg-[#F6F3EE] pt-24 sm:pt-28 pb-16 sm:pb-20 text-[#1A1615]">
+      <div className="mx-auto max-w-6xl min-w-0 px-4 sm:px-6 md:px-8">
         {/* Cabecera idéntica a la página de reserva de alojamiento */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 border-b border-[#D8CFC2] pb-6">
           <div>
@@ -224,10 +238,10 @@ export const MisterPlanConfirmationPage: React.FC = () => {
         </div>
 
         {/* Contenedor oficial MisterPlan con estética unificada Finca Entreviñedos (tarjetas sobre #F6F3EE) */}
-        <div className="mt-6 sm:mt-8 fev-mrplan-confirmation-wrapper">
+        <div className="mt-6 sm:mt-8 min-w-0 max-w-full overflow-x-hidden fev-mrplan-confirmation-wrapper">
           <div
             ref={containerRef}
-            className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full"
+            className="elp_Contenido TBudgetV2Inc_Confirmacion_evnt min-h-[60vh] w-full min-w-0 max-w-full"
           />
         </div>
 

@@ -140,6 +140,7 @@ const ACCOMMODATION_LAYOUT: Record<
   garnacha: { code: '06', coords: [-0.95, 0.42, 1.95], size: [0.88, 0.4, 0.62] },
   'cabernet-sauvignon': { code: '07', coords: [0.55, 0.42, -1.15], size: [0.95, 0.44, 0.65] },
   albillo: { code: '08', coords: [0.45, 0.38, 0.25], size: [0.88, 0.38, 0.6] },
+  entrevinedos: { code: '09', coords: [1.55, 0.44, 0.95], size: [1.15, 0.5, 0.78] },
   'la-muralla-i': { code: 'M1', coords: [1.9, 1.12, -3.55], size: [1.05, 0.56, 0.76] },
   'la-muralla-ii': { code: 'M2', coords: [3.2, 1.15, -3.25], size: [1.05, 0.56, 0.76] },
 };
