@@ -7,10 +7,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  KeyRound,
   MapPin,
   Maximize2,
   Sparkles,
   Users,
+  UtensilsCrossed,
 } from 'lucide-react';
 import type { Accommodation } from '../../data/accommodations';
 import { OptimizedImage } from '../ui/OptimizedImage';
@@ -171,6 +173,55 @@ export const AccommodationCard: React.FC<AccommodationCardProps> = ({
               </span>
             </div>
           </div>
+
+          {/* Espacios reservables de forma individual (ej. 5 habitaciones + cocina común en Entreviñedos) */}
+          {accommodation.subUnits && accommodation.subUnits.length > 0 && (
+            <div className="mt-3.5 space-y-2 rounded-2xl border border-[#EAE3D9] bg-[#FBF9F6] p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-technical text-[9px] uppercase tracking-[0.16em] text-[#9A7B56]">
+                  Espacios reservables por separado
+                </span>
+                <Link
+                  to={`/alojamientos/${accommodation.slug}#espacios-individuales`}
+                  className="font-technical text-[9px] font-semibold uppercase tracking-[0.12em] text-[#4A1521] hover:underline"
+                >
+                  Elegir →
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {accommodation.subUnits
+                  .filter((u) => u.kind === 'room')
+                  .map((unit) => (
+                    <Link
+                      key={unit.id}
+                      to={`${accommodation.bookingRoute}?casa=${accommodation.slug}&unidad=${unit.id}`}
+                      title={`Reservar ${unit.name} (${unit.badge})`}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#D8CFC2] bg-white px-2.5 py-1 font-technical text-[10px] font-medium text-[#1A1615] transition hover:border-[#4A1521] hover:bg-[#4A1521] hover:text-[#F6F3EE]"
+                    >
+                      <KeyRound className="h-2.5 w-2.5 text-[#9A7B56]" />
+                      {unit.code}
+                    </Link>
+                  ))}
+              </div>
+              {accommodation.subUnits
+                .filter((u) => u.kind === 'kitchen')
+                .map((kitchen) => (
+                  <Link
+                    key={kitchen.id}
+                    to={`${accommodation.bookingRoute}?casa=${accommodation.slug}&unidad=${kitchen.id}`}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[#4A1521]/20 bg-[#F6F3EE] px-2.5 py-1.5 text-[11px] transition hover:border-[#4A1521]"
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#4A1521]">
+                      <UtensilsCrossed className="h-3 w-3 shrink-0" />
+                      {kitchen.name}
+                    </span>
+                    <span className="font-technical text-[9px] uppercase tracking-[0.12em] text-[#9A7B56]">
+                      Alquiler aparte →
+                    </span>
+                  </Link>
+                ))}
+            </div>
+          )}
         </div>
 
         {/* Botones de Acción */}

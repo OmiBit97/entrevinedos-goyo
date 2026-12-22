@@ -30,7 +30,7 @@ export function RouteSeoManager(): null {
     if (pathname === '/alojamientos') {
       title = 'Alojamientos Rurales en Peñafiel (11 Estancias) | Finca Entreviñedos';
       description =
-        'Descubre nuestros 11 alojamientos en Peñafiel: 9 estancias en Finca Entreviñedos (8 casas completas y 9. Entreviñedos con 5 habitaciones en suite y cocina común opcional) y 2 casas en La Muralla (hasta 16 plazas).';
+        'Descubre nuestros 11 alojamientos en Peñafiel: 9 estancias en Finca Entreviñedos (8 casas completas y Entreviñedos con 5 habitaciones en suite y cocina común opcional) y 2 casas en La Muralla (hasta 16 plazas).';
     } else if (pathname.startsWith('/alojamientos/') && pathname !== '/alojamientos/mapa') {
       const slug = pathname.replace('/alojamientos/', '');
       const house = ACCOMMODATIONS.find((a) => a.slug === slug);

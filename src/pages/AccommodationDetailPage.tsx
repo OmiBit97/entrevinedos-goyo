@@ -228,8 +228,134 @@ export const AccommodationDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-10 lg:gap-12 lg:grid-cols-12">
           {/* Columna Izquierda: 100% Descripción Original */}
           <div className="lg:col-span-8 space-y-10">
-            {/* Bloque Destacado Especial (ej. 9. Entreviñedos: 5 habitaciones con baño en suite + cocina común opcional de pago) */}
-            {accommodation.specialHighlight && (
+            {/* Bloque de Reserva Individual por Estancias (5 Habitaciones + Cocina Común en Entreviñedos) */}
+            {accommodation.subUnits && accommodation.subUnits.length > 0 && (
+              <div
+                id="espacios-individuales"
+                className="scroll-mt-28 rounded-3xl border border-[#C5A572]/55 bg-white p-5 sm:p-7 shadow-md space-y-6"
+              >
+                <div>
+                  <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9A7B56]">
+                    {accommodation.specialHighlight?.eyebrow || 'Reserva Individual o Conjunta'}
+                  </p>
+                  <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#1A1615]">
+                    {accommodation.specialHighlight?.title ||
+                      `Espacios independientes en ${accommodation.name}`}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#5C5349]">
+                    Dentro de <strong>{accommodation.name}</strong> puedes reservar cada una de las{' '}
+                    <strong>5 habitaciones con baño privado en suite</strong> de forma individual o
+                    conjunta, y añadir aparte el acceso a la <strong>cocina común</strong> si deseas
+                    utilizarla.
+                  </p>
+                </div>
+
+                {/* Bloque 1: Las 5 Habitaciones Independientes con baño en suite */}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE3D9] pb-2">
+                    <span className="inline-flex items-center gap-1.5 font-technical text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A1521]">
+                      <KeyRound className="h-3.5 w-3.5 text-[#9A7B56]" />
+                      5 Habitaciones con baño en suite (reserva individual)
+                    </span>
+                    <span className="font-technical text-[10px] uppercase tracking-[0.14em] text-[#9A7B56]">
+                      1–2 pers. por habitación
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {accommodation.subUnits
+                      .filter((u) => u.kind === 'room')
+                      .map((room) => (
+                        <div
+                          key={room.id}
+                          className="flex flex-col justify-between rounded-2xl border border-[#E2D9CC] bg-[#FBF9F6] p-4 transition hover:border-[#9A7B56] hover:bg-white hover:shadow-sm"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="font-editorial text-xl font-semibold text-[#1A1615]">
+                                {room.name}
+                              </h3>
+                              <span className="shrink-0 rounded-full bg-[#EAE3D9] px-2.5 py-0.5 font-technical text-[9px] font-semibold uppercase tracking-[0.12em] text-[#4A1521]">
+                                {room.badge}
+                              </span>
+                            </div>
+                            <p className="mt-1 font-technical text-[10px] uppercase tracking-[0.14em] text-[#9A7B56]">
+                              {room.capacityLabel} · TV · Calefacción · Wi-Fi
+                            </p>
+                            <p className="mt-2 text-xs leading-relaxed text-[#5C5349]">
+                              {room.description}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 pt-3 border-t border-[#EAE3D9]">
+                            <Link
+                              to={`${accommodation.bookingRoute}?casa=${accommodation.slug}&unidad=${room.id}`}
+                              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#4A1521] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6F3EE] transition hover:bg-[#631D2C]"
+                            >
+                              Reservar {room.name}
+                              <ArrowUpRight className="h-3.5 w-3.5 text-[#C5A572]" />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Bloque 2: Cocina Común Compartida (espacio aparte opcional de pago) */}
+                {accommodation.subUnits
+                  .filter((u) => u.kind === 'kitchen')
+                  .map((kitchen) => (
+                    <div
+                      key={kitchen.id}
+                      className="rounded-2xl border border-[#4A1521]/30 bg-[#F6F3EE] p-4 sm:p-5"
+                    >
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4A1521] text-[#C5A572]">
+                              <UtensilsCrossed className="h-4 w-4" />
+                            </span>
+                            <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#1A1615]">
+                              {kitchen.name}
+                            </h3>
+                            <span className="rounded-full bg-[#C5A572] px-2.5 py-0.5 font-technical text-[9px] font-semibold uppercase tracking-[0.14em] text-[#141110]">
+                              {kitchen.badge}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm leading-relaxed text-[#5C5349]">
+                            {kitchen.description}
+                          </p>
+                          <p className="font-technical text-[10px] uppercase tracking-[0.12em] text-[#9A7B56]">
+                            {kitchen.bookingHint}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col gap-2 sm:w-56 shrink-0">
+                          <Link
+                            to={`${accommodation.bookingRoute}?casa=${accommodation.slug}&unidad=${kitchen.id}`}
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141110] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#C5A572] transition hover:bg-[#4A1521] hover:text-[#F6F3EE]"
+                          >
+                            Alquilar Cocina Común
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                          <a
+                            href={`https://wa.me/${SITE_METADATA.contact.whatsappNumber}?text=${encodeURIComponent('Hola Finca Entreviñedos, me gustaría consultar/añadir el alquiler de la Cocina Común del alojamiento Entreviñedos.')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#4A1521]/35 bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#4A1521] transition hover:bg-[#4A1521] hover:text-[#F6F3EE]"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            Consultar por WhatsApp
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {/* Bloque Destacado Especial (solo si no tiene subUnits) */}
+            {!accommodation.subUnits && accommodation.specialHighlight && (
               <div className="rounded-3xl border border-[#C5A572]/55 bg-white p-5 sm:p-7 shadow-md">
                 <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9A7B56]">
                   {accommodation.specialHighlight.eyebrow}

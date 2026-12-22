@@ -20,6 +20,7 @@ function computeNightsFromParams(inDate?: string, outDate?: string): number {
 export const BookingPortalPage: React.FC<BookingPortalPageProps> = ({ mode }) => {
   const [searchParams] = useSearchParams();
   const casaSlug = searchParams.get('casa') || undefined;
+  const unidadId = searchParams.get('unidad') || undefined;
   const entradaParam = searchParams.get('entrada') || undefined;
   const salidaParam = searchParams.get('salida') || undefined;
   const huespedesRaw = searchParams.get('huespedes');
@@ -34,6 +35,10 @@ export const BookingPortalPage: React.FC<BookingPortalPageProps> = ({ mode }) =>
   const preselectedHouse = casaSlug
     ? ACCOMMODATIONS.find((a) => a.slug === casaSlug)
     : undefined;
+  const preselectedUnit =
+    unidadId && preselectedHouse?.subUnits
+      ? preselectedHouse.subUnits.find((u) => u.id === unidadId)
+      : undefined;
 
   const zoneHouses = ACCOMMODATIONS.filter((a) =>
     isMuralla ? a.location === 'muralla' : a.location === 'finca',
@@ -58,10 +63,10 @@ export const BookingPortalPage: React.FC<BookingPortalPageProps> = ({ mode }) =>
             </h1>
             <p className="mt-1.5 text-sm text-[#5C5349]">
               {preselectedHouse
-                ? `Consultando disponibilidad en tiempo real · Estancia de referencia: ${preselectedHouse.name.replace(/^\d+\.\s*/, '')} (${preselectedHouse.capacityLabel} · ${preselectedHouse.startingPriceLabel}).`
+                ? `Consultando disponibilidad en tiempo real · Estancia de referencia: ${preselectedHouse.name.replace(/^\d+\.\s*/, '')}${preselectedUnit ? ` — ${preselectedUnit.name} (${preselectedUnit.badge})` : ` (${preselectedHouse.capacityLabel} · ${preselectedHouse.startingPriceLabel})`}.`
                 : isMuralla
                   ? 'Muralla I y Muralla II en el centro histórico de Peñafiel (capacidad conjunta hasta 16 personas).'
-                  : '9 estancias en nuestra propia finca en Peñafiel (8 casas completas y 9. Entreviñedos con 5 habitaciones en suite), con vistas al Castillo y piscina de temporada.'}
+                  : '9 estancias en nuestra propia finca en Peñafiel (8 casas completas y Entreviñedos con 5 habitaciones en suite y cocina común opcional), con vistas al Castillo y piscina de temporada.'}
             </p>
           </div>
 
